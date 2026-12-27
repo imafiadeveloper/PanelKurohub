@@ -15,8 +15,13 @@ async function redis(cmd) {
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  if (req.method === "OPTIONS") return res.status(200).end();
+
+  // Browser GET test ke liye friendly msg
   if (req.method !== "POST") {
-    return res.status(405).json({ status: false, reason: "Method not allowed" });
+    return res.status(200).json({ status: false, reason: "Use POST method with game, user_key, serial" });
   }
 
   const { game, user_key, serial } = req.body || {};
@@ -24,26 +29,19 @@ export default async function handler(req, res) {
     return res.status(200).json({ status: false, reason: "PASTE YOUR KEY!!" });
   }
 
-  // Maintenance check
   const srvRaw = await redis(["GET", "sx_server"]);
   const srv = JSON.parse(srvRaw?.result || "{}");
   if (srv.status === "off") {
     return res.status(200).json({ status: false, reason: srv.offlineMsg || "Server maintenance" });
   }
 
-  // Keys load
   const keysRaw = await redis(["GET", "sx_keys"]);
   const keys = JSON.parse(keysRaw?.result || "[]");
   const k = keys.find(x => x.user_key === user_key && x.game === game);
 
-  if (!k) {
-    return res.status(200).json({ status: false, reason: "WRONG KEY!!" });
-  }
-  if (k.status !== 1) {
-    return res.status(200).json({ status: false, reason: "KEY BANNED!!" });
-  }
+  if (!k) return res.status(200).json({ status: false, reason: "WRONG KEY!!" });
+  if (k.status !== 1) return res.status(200).json({ status: false, reason: "KEY BANNED!!" });
 
-  // Expiry
   let exp = k.expired_date;
   if (!exp) {
     exp = new Date(Date.now() + k.duration * 86400000).toISOString();
@@ -52,7 +50,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ status: false, reason: "KEY EXPIRED!!" });
   }
 
-  // Devices
   let devs = k.devices ? k.devices.split(",").filter(Boolean) : [];
   if (!devs.includes(serial)) {
     if (devs.length >= k.max_devices) {
@@ -61,16 +58,14 @@ export default async function handler(req, res) {
     devs.push(serial);
     k.devices = devs.join(",");
   }
-
   await redis(["SET", "sx_keys", JSON.stringify(keys)]);
 
-  // Token MD5
   const real = `${game}-${user_key}-${serial}-${SW}`;
   const token = crypto.createHash("md5").update(real).digest("hex");
   const now = Math.floor(Date.now() / 1000);
   const expUnix = Math.floor(new Date(exp).getTime() / 1000);
 
-  // FLAT RESPONSE (dost ke panel jaisa)
+  // ✅ FLAT + NESTED data dono (APK kisi bhi format me dhoondhe, kaam kare)
   return res.status(200).json({
     status: true,
     message: "Login Success",
@@ -95,6 +90,16 @@ export default async function handler(req, res) {
     Floating: srv.floatingtexts ? "on" : "off",
     Memory: srv.memory ? "on" : "off",
     Setting: srv.settings ? "on" : "off",
-    rng: now
+    rng: now,
+    data: {
+      SLOT: k.max_devices,
+      EXP: exp,
+      modname: srv.modname || "@SepaxYt",
+      mod_status: srv.ftextStatus || "Safe",
+      credit: srv.ftextCredit || "Welcome to SepaxYt",
+      token,
+      key: k.id,
+      rng: now
+    }
   });
 }
