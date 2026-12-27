@@ -13,13 +13,20 @@ async function redis(cmd) {
   return r.json();
 }
 
+// Paid panel jaisa exact format: "YYYY-MM-DD HH:MM:SS" (IST)
+function formatExpDate(input) {
+  const ms = typeof input === "number" ? input : new Date(input).getTime();
+  const dt = new Date(ms + 5.5 * 3600000);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${dt.getUTCFullYear()}-${p(dt.getUTCMonth() + 1)}-${p(dt.getUTCDate())} ${p(dt.getUTCHours())}:${p(dt.getUTCMinutes())}:${p(dt.getUTCSeconds())}`;
+}
+
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  // Browser GET test ke liye friendly msg
   if (req.method !== "POST") {
     return res.status(200).json({ status: false, reason: "Use POST method with game, user_key, serial" });
   }
@@ -42,13 +49,15 @@ export default async function handler(req, res) {
   if (!k) return res.status(200).json({ status: false, reason: "WRONG KEY!!" });
   if (k.status !== 1) return res.status(200).json({ status: false, reason: "KEY BANNED!!" });
 
-  let exp = k.expired_date;
-  if (!exp) {
-    exp = new Date(Date.now() + k.duration * 86400000).toISOString();
-    k.expired_date = exp;
-  } else if (new Date(exp).getTime() < Date.now()) {
+  let expMs = k.expired_date ? new Date(k.expired_date).getTime() : 0;
+  if (!expMs || isNaN(expMs)) {
+    expMs = Date.now() + (k.duration || 1) * 86400000;
+    k.expired_date = formatExpDate(expMs);
+  } else if (expMs < Date.now()) {
     return res.status(200).json({ status: false, reason: "KEY EXPIRED!!" });
   }
+
+  const expStr = formatExpDate(expMs);
 
   let devs = k.devices ? k.devices.split(",").filter(Boolean) : [];
   if (!devs.includes(serial)) {
@@ -63,41 +72,64 @@ export default async function handler(req, res) {
   const real = `${game}-${user_key}-${serial}-${SW}`;
   const token = crypto.createHash("md5").update(real).digest("hex");
   const now = Math.floor(Date.now() / 1000);
-  const expUnix = Math.floor(new Date(exp).getTime() / 1000);
+  const expUnix = Math.floor(expMs / 1000);
 
-  // ✅ FLAT + NESTED data dono (APK kisi bhi format me dhoondhe, kaam kare)
+  const modname = srv.modname || "@SepaxYt";
+  const mod_status = srv.ftextStatus || "Safe";
+  const credit = srv.ftextCredit || "Welcome to SepaxYt";
+  const esp = srv.esp ? "on" : "off";
+  const item = srv.items ? "on" : "off";
+  const aim = srv.aimbot ? "on" : "off";
+  const silent = srv.silentaim ? "on" : "off";
+  const bullet = srv.bullettrack ? "on" : "off";
+  const floating = srv.floatingtexts ? "on" : "off";
+  const memory = srv.memory ? "on" : "off";
+  const setting = srv.settings ? "on" : "off";
+
   return res.status(200).json({
     status: true,
     message: "Login Success",
     reason: "SUCCESS",
-    device: devs.length,
+    device: String(k.max_devices),
     max_devices: k.max_devices,
-    expiry: exp,
+    expiry: expStr,
     exp: expUnix,
-    expired_date: exp,
-    EXP: exp,
-    exdate: exp,
+    expired_date: expStr,
+    EXP: expStr,
+    exdate: expStr,
     token,
     real,
-    modname: srv.modname || "@SepaxYt",
-    mod_status: srv.ftextStatus || "Safe",
-    credit: srv.ftextCredit || "Welcome to SepaxYt",
-    ESP: srv.esp ? "on" : "off",
-    Item: srv.items ? "on" : "off",
-    AIM: srv.aimbot ? "on" : "off",
-    SilentAim: srv.silentaim ? "on" : "off",
-    BulletTrack: srv.bullettrack ? "on" : "off",
-    Floating: srv.floatingtexts ? "on" : "off",
-    Memory: srv.memory ? "on" : "off",
-    Setting: srv.settings ? "on" : "off",
+    modname,
+    mod_status,
+    credit,
+    ESP: esp,
+    Item: item,
+    AIM: aim,
+    SilentAim: silent,
+    BulletTrack: bullet,
+    Floating: floating,
+    Memory: memory,
+    Setting: setting,
     rng: now,
     data: {
-      SLOT: k.max_devices,
-      EXP: exp,
-      modname: srv.modname || "@SepaxYt",
-      mod_status: srv.ftextStatus || "Safe",
-      credit: srv.ftextCredit || "Welcome to SepaxYt",
+      real,
       token,
+      modname,
+      mod_status,
+      credit,
+      ESP: esp,
+      Item: item,
+      AIM: aim,
+      SilentAim: silent,
+      BulletTrack: bullet,
+      Floating: floating,
+      Memory: memory,
+      Setting: setting,
+      expired_date: expStr,
+      EXP: expStr,
+      exdate: expStr,
+      SLOT: k.max_devices,
+      device: String(k.max_devices),
       key: k.id,
       rng: now
     }
