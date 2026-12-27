@@ -11,6 +11,7 @@
     { "source": "/generate", "destination": "/generate.html" },
     { "source": "/settings", "destination": "/settings.html" },
     { "source": "/admin/users", "destination": "/users.html" },
-    { "source": "/admin/referral", "destination": "/referral.html" }
+    { "source": "/admin/referral", "destination": "/refferal.html" },
+    { "source": "/referral", "destination": "/refferal.html" }
   ]
 }
