@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/connect", "destination": "/api/connect" },
+    { "source": "/:owner/connect", "destination": "/api/connect?owner=:owner" },
     { "source": "/login", "destination": "/index.html" },
     { "source": "/register", "destination": "/register.html" },
     { "source": "/dashboard", "destination": "/dashboard.html" },
