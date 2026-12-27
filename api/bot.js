@@ -1,8 +1,7 @@
-// api/bot.js — SepaxYt Telegram Bot Webhook (Synced with /api/kv)
+// api/bot.js — SepaxYt Telegram Bot with Inline Control Panel
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const ADMIN_ID = String(process.env.ADMIN_ID || "8167337368");
-
 const TG_API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 
 function randKey(len = 20) {
@@ -13,22 +12,50 @@ function randKey(len = 20) {
 }
 
 function fmtDateTime(ms) {
-  // IST (UTC +5:30) format: YYYY-MM-DD HH:MM:SS
+  // IST (UTC +5:30): YYYY-MM-DD HH:MM:SS
   const dt = new Date(ms + 5.5 * 3600000);
   const p = (n) => String(n).padStart(2, "0");
   return `${dt.getUTCFullYear()}-${p(dt.getUTCMonth() + 1)}-${p(dt.getUTCDate())} ${p(dt.getUTCHours())}:${p(dt.getUTCMinutes())}:${p(dt.getUTCSeconds())}`;
 }
 
-async function sendMsg(chatId, text) {
-  await fetch(`${TG_API}/sendMessage`, {
+function mainMenu(serverOn = true) {
+  return {
+    inline_keyboard: [
+      [
+        { text: "➕ 1D Key", callback_data: "gen_1_1" },
+        { text: "➕ 7D Key", callback_data: "gen_1_7" },
+        { text: "➕ 30D Key", callback_data: "gen_1_30" },
+      ],
+      [
+        { text: "📊 Live Stats", callback_data: "stats" },
+        { text: serverOn ? "🟢 Server: ON" : "🔴 Server: OFF", callback_data: "toggle_srv" },
+      ],
+      [
+        { text: "🧹 Clean Expired", callback_data: "clean_exp" },
+        { text: "ℹ️ Commands", callback_data: "help" },
+      ],
+    ],
+  };
+}
+
+async function tgCall(method, body) {
+  await fetch(`${TG_API}/${method}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      chat_id: chatId,
-      text,
-      parse_mode: "HTML",
-    }),
+    body: JSON.stringify(body),
   });
+}
+
+async function sendMsg(chatId, text, replyMarkup = null) {
+  const payload = { chat_id: chatId, text, parse_mode: "HTML" };
+  if (replyMarkup) payload.reply_markup = replyMarkup;
+  await tgCall("sendMessage", payload);
+}
+
+async function editMsg(chatId, msgId, text, replyMarkup = null) {
+  const payload = { chat_id: chatId, message_id: msgId, text, parse_mode: "HTML" };
+  if (replyMarkup) payload.reply_markup = replyMarkup;
+  await tgCall("editMessageText", payload);
 }
 
 async function getKv(baseUrl) {
@@ -52,6 +79,142 @@ export default async function handler(req, res) {
 
   try {
     const update = req.body;
+    const proto = req.headers["x-forwarded-proto"] || "https";
+    const host = req.headers["x-forwarded-host"] || req.headers.host;
+    const baseUrl = `${proto}://${host}`;
+
+    // === 1. HANDLE INLINE BUTTON CLICKS ===
+    if (update?.callback_query) {
+      const cq = update.callback_query;
+      const fromId = String(cq.from?.id || "");
+      const chatId = cq.message?.chat?.id;
+      const msgId = cq.message?.message_id;
+      const data = cq.data || "";
+
+      if (fromId !== ADMIN_ID) {
+        await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: "⛔ Access Denied!", show_alert: true });
+        return res.status(200).json({ ok: true });
+      }
+
+      const d = await getKv(baseUrl);
+      const keys = Array.isArray(d.keys) ? d.keys : [];
+      const users = Array.isArray(d.users) ? d.users : [];
+      const srv = d.server || {};
+      const isOn = (srv.status || "on") === "on";
+
+      // Quick Random Key
+      if (data.startsWith("gen_")) {
+        const [, devStr, dayStr] = data.split("_");
+        const maxDevices = parseInt(devStr, 10) || 1;
+        const days = parseInt(dayStr, 10) || 30;
+        const keyVal = randKey(20);
+        const expMs = Date.now() + days * 86400000;
+        const expStr = fmtDateTime(expMs);
+
+        keys.push({
+          id: Date.now(),
+          game: "PUBG",
+          user_key: keyVal,
+          custom_name: "RANDOM",
+          duration: days,
+          max_devices: maxDevices,
+          devices: "",
+          expired_date: expStr,
+          status: 1,
+          registrator: "CHAUDHARY",
+        });
+        await saveKv(baseUrl, "sx_keys", keys);
+        await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: `✅ ${days}D Key Generated!` });
+        await sendMsg(
+          chatId,
+          `🎉 <b>Key Generated!</b>\n\n🔑 Key: <code>${keyVal}</code>\n⏳ Expires: <b>${expStr}</b>\n📱 Devices: <b>${maxDevices}</b>\n🗓 Duration: <b>${days} Days</b>`,
+          mainMenu(isOn)
+        );
+        return res.status(200).json({ ok: true });
+      }
+
+      // Live Stats
+      if (data === "stats") {
+        const active = keys.filter((k) => k.status === 1 && (!k.expired_date || new Date(k.expired_date).getTime() > Date.now())).length;
+        const expired = keys.length - active;
+        await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: "📊 Stats updated" });
+        await editMsg(
+          chatId,
+          msgId,
+          `📊 <b>SepaxYt Live Stats</b>\n\n` +
+          `🔑 Total Keys: <b>${keys.length}</b>\n` +
+          `✅ Active: <b>${active}</b>\n` +
+          `⏳ Expired/Banned: <b>${expired}</b>\n` +
+          `👥 Users: <b>${users.length}</b>\n` +
+          `🌐 Server: <b>${isOn ? "ONLINE" : "OFFLINE"}</b>`,
+          mainMenu(isOn)
+        );
+        return res.status(200).json({ ok: true });
+      }
+
+      // Toggle Server ON/OFF
+      if (data === "toggle_srv") {
+        srv.status = isOn ? "off" : "on";
+        await saveKv(baseUrl, "sx_server", srv);
+        const nowOn = srv.status === "on";
+        await tgCall("answerCallbackQuery", {
+          callback_query_id: cq.id,
+          text: nowOn ? "🟢 Server ONLINE!" : "🔴 Server OFFLINE!",
+          show_alert: true,
+        });
+        await editMsg(
+          chatId,
+          msgId,
+          `⚡ <b>SepaxYt Control Panel</b>\n\n🌐 Server status changed to: <b>${nowOn ? "ONLINE 🟢" : "OFFLINE 🔴"}</b>`,
+          mainMenu(nowOn)
+        );
+        return res.status(200).json({ ok: true });
+      }
+
+      // Clean Expired Keys
+      if (data === "clean_exp") {
+        const now = Date.now();
+        const kept = keys.filter((k) => !k.expired_date || new Date(k.expired_date).getTime() > now);
+        const removed = keys.length - kept.length;
+        if (removed > 0) await saveKv(baseUrl, "sx_keys", kept);
+        await tgCall("answerCallbackQuery", {
+          callback_query_id: cq.id,
+          text: removed ? `🧹 Deleted ${removed} expired keys!` : "✨ No expired keys!",
+          show_alert: true,
+        });
+        await editMsg(
+          chatId,
+          msgId,
+          `🧹 <b>Cleanup Done</b>\n\nDeleted: <b>${removed}</b> expired keys\nRemaining: <b>${kept.length}</b> keys`,
+          mainMenu(isOn)
+        );
+        return res.status(200).json({ ok: true });
+      }
+
+      // Help
+      if (data === "help") {
+        await tgCall("answerCallbackQuery", { callback_query_id: cq.id });
+        await editMsg(
+          chatId,
+          msgId,
+          `ℹ️ <b>Text Commands</b>\n\n` +
+          `• <code>/panel</code> — Button menu\n` +
+          `• <code>/gen 1 30</code> — Random key\n` +
+          `• <code>/custom NAME 100 30</code> — Custom key\n` +
+          `• <code>/ban KEY</code> — Ban/Pause key\n` +
+          `• <code>/unban KEY</code> — Resume key\n` +
+          `• <code>/del KEY</code> — Delete key\n` +
+          `• <code>/stats</code> — Quick stats`,
+          mainMenu(isOn)
+        );
+        return res.status(200).json({ ok: true });
+      }
+
+      await tgCall("answerCallbackQuery", { callback_query_id: cq.id });
+      return res.status(200).json({ ok: true });
+    }
+
+    // === 2. HANDLE TEXT COMMANDS ===
     const msg = update?.message;
     if (!msg || !msg.text) return res.status(200).json({ ok: true });
 
@@ -59,36 +222,23 @@ export default async function handler(req, res) {
     const fromId = String(msg.from?.id || "");
     const text = msg.text.trim();
 
-    // Admin lock — sirf tumhari User ID par kaam karega
     if (fromId !== ADMIN_ID) {
       await sendMsg(chatId, "⛔ <b>Access Denied!</b>\nYeh bot sirf Owner ke liye hai.");
       return res.status(200).json({ ok: true });
     }
 
-    const proto = req.headers["x-forwarded-proto"] || "https";
-    const host = req.headers["x-forwarded-host"] || req.headers.host;
-    const baseUrl = `${proto}://${host}`;
-
     const parts = text.split(/\s+/);
     const cmd = parts[0].toLowerCase().split("@")[0];
 
-    // /start or /help
-    if (cmd === "/start" || cmd === "/help") {
-      const help = [
-        "⚡ <b>SepaxYt Key Bot — Commands</b>",
-        "",
-        "🎲 <b>Random Key:</b>",
-        "<code>/gen &lt;devices&gt; &lt;days&gt;</code>",
-        "Example: <code>/gen 1 30</code>",
-        "",
-        "✨ <b>Custom Key:</b>",
-        "<code>/custom &lt;NAME&gt; &lt;devices&gt; &lt;days&gt;</code>",
-        "Example: <code>/custom FREEVIPLOADER 100 30</code>",
-        "",
-        "📊 <b>Stats:</b> <code>/stats</code>",
-        "🗑 <b>Delete Key:</b> <code>/del &lt;KEY&gt;</code>",
-      ].join("\n");
-      await sendMsg(chatId, help);
+    // /start, /panel, /help
+    if (cmd === "/start" || cmd === "/panel" || cmd === "/help") {
+      const d = await getKv(baseUrl);
+      const isOn = ((d.server || {}).status || "on") === "on";
+      await sendMsg(
+        chatId,
+        `⚡ <b>SepaxYt Control Panel</b>\nNeeche buttons se 1 tap mein manage karo:`,
+        mainMenu(isOn)
+      );
       return res.status(200).json({ ok: true });
     }
 
@@ -97,16 +247,13 @@ export default async function handler(req, res) {
       const d = await getKv(baseUrl);
       const keys = Array.isArray(d.keys) ? d.keys : [];
       const users = Array.isArray(d.users) ? d.users : [];
-      const active = keys.filter((k) => k.status === 1 && (!k.expired_date || k.expired_date > Date.now())).length;
-      const expired = keys.length - active;
+      const isOn = ((d.server || {}).status || "on") === "on";
+      const active = keys.filter((k) => k.status === 1 && (!k.expired_date || new Date(k.expired_date).getTime() > Date.now())).length;
 
       await sendMsg(
         chatId,
-        `📊 <b>SepaxYt Panel Stats</b>\n\n` +
-        `🔑 Total Keys: <b>${keys.length}</b>\n` +
-        `✅ Active Keys: <b>${active}</b>\n` +
-        `⏳ Expired Keys: <b>${expired}</b>\n` +
-        `👥 Total Users: <b>${users.length}</b>`
+        `📊 <b>SepaxYt Panel Stats</b>\n\n🔑 Total Keys: <b>${keys.length}</b>\n✅ Active: <b>${active}</b>\n⏳ Expired/Banned: <b>${keys.length - active}</b>\n👥 Users: <b>${users.length}</b>`,
+        mainMenu(isOn)
       );
       return res.status(200).json({ ok: true });
     }
@@ -116,8 +263,7 @@ export default async function handler(req, res) {
       const maxDevices = parseInt(parts[1], 10) || 1;
       const days = parseInt(parts[2], 10) || 30;
       const keyVal = randKey(20);
-      const expMs = Date.now() + days * 86400000;
-      const expStr = fmtDateTime(expMs);
+      const expStr = fmtDateTime(Date.now() + days * 86400000);
 
       const d = await getKv(baseUrl);
       const keys = Array.isArray(d.keys) ? d.keys : [];
@@ -129,7 +275,7 @@ export default async function handler(req, res) {
         duration: days,
         max_devices: maxDevices,
         devices: "",
-        expired_date: expMs,
+        expired_date: expStr,
         status: 1,
         registrator: "CHAUDHARY",
       });
@@ -137,11 +283,7 @@ export default async function handler(req, res) {
 
       await sendMsg(
         chatId,
-        `🎉 <b>Key Generated Successfully!</b> 🎊\n\n` +
-        `👤 Custom Name: <b>RANDOM</b>\n` +
-        `🔑 Your Key: <code>${keyVal}</code>\n` +
-        `⏳ Expires: <b>${expStr}</b>\n` +
-        `📱 Devices: <b>${maxDevices}</b>`
+        `🎉 <b>Key Generated!</b>\n\n🔑 Key: <code>${keyVal}</code>\n⏳ Expires: <b>${expStr}</b>\n📱 Devices: <b>${maxDevices}</b>`
       );
       return res.status(200).json({ ok: true });
     }
@@ -164,8 +306,7 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      const expMs = Date.now() + days * 86400000;
-      const expStr = fmtDateTime(expMs);
+      const expStr = fmtDateTime(Date.now() + days * 86400000);
       keys.push({
         id: Date.now(),
         game: "PUBG",
@@ -174,7 +315,7 @@ export default async function handler(req, res) {
         duration: days,
         max_devices: maxDevices,
         devices: "",
-        expired_date: expMs,
+        expired_date: expStr,
         status: 1,
         registrator: "CHAUDHARY",
       });
@@ -182,11 +323,32 @@ export default async function handler(req, res) {
 
       await sendMsg(
         chatId,
-        `🎉 <b>Custom Key Generated Successfully!</b> 🎊\n\n` +
-        `👤 Custom Name: <b>${customName}</b>\n` +
-        `🔑 Your Key: <code>${customName}</code>\n` +
-        `⏳ Expires: <b>${expStr}</b>\n` +
-        `📱 Devices: <b>${maxDevices}</b>`
+        `🎉 <b>Custom Key Generated!</b>\n\n👤 Name: <b>${customName}</b>\n🔑 Key: <code>${customName}</code>\n⏳ Expires: <b>${expStr}</b>\n📱 Devices: <b>${maxDevices}</b>`
+      );
+      return res.status(200).json({ ok: true });
+    }
+
+    // /ban <KEY> & /unban <KEY>
+    if (cmd === "/ban" || cmd === "/unban") {
+      const target = parts[1];
+      if (!target) {
+        await sendMsg(chatId, `⚠️ Format: <code>${cmd} KEYNAME</code>`);
+        return res.status(200).json({ ok: true });
+      }
+      const d = await getKv(baseUrl);
+      const keys = Array.isArray(d.keys) ? d.keys : [];
+      const k = keys.find((x) => x.user_key === target);
+      if (!k) {
+        await sendMsg(chatId, `❌ Key <code>${target}</code> nahi mili.`);
+        return res.status(200).json({ ok: true });
+      }
+      k.status = cmd === "/ban" ? 0 : 1;
+      await saveKv(baseUrl, "sx_keys", keys);
+      await sendMsg(
+        chatId,
+        cmd === "/ban"
+          ? `⛔ Key <code>${target}</code> <b>BANNED</b> kar di gayi.`
+          : `✅ Key <code>${target}</code> <b>UNBANNED</b> kar di gayi.`
       );
       return res.status(200).json({ ok: true });
     }
@@ -210,7 +372,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    await sendMsg(chatId, "❓ Unknown command. <code>/help</code> bhejo.");
+    await sendMsg(chatId, "❓ Unknown command. <code>/panel</code> bhejo.");
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("BOT ERROR:", err);
