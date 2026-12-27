@@ -1,6 +1,6 @@
-// middleware.js — SepaxYt Access Restricted Gate
+// middleware.js — SepaxYt Access Restricted Gate + Multi-Admin Connect Bypass
 
-const SECRET_KEY = process.env.PANEL_SECRET || "CHAUDHARY786";
+const SECRET_KEY = process.env.PANEL_SECRET || "CHAUDHARYPATEL";
 const COOKIE_NAME = "sx_access";
 const TG_URL = "https://t.me/SepaxYt";
 
@@ -77,12 +77,12 @@ export default function middleware(request) {
   const url = new URL(request.url);
   const path = url.pathname;
 
-  // API aur /connect ko hamesha allow rakho
-  if (path.startsWith("/api") || path.startsWith("/connect")) {
+  // API, /connect, aur /:owner/connect ko hamesha allow rakho
+  if (path.startsWith("/api") || path === "/connect" || path.endsWith("/connect")) {
     return;
   }
 
-  // Agar URL me secret key hai to cookie set karke redirect karo
+  // Secret key se unlock karke cookie set karo
   const key = url.searchParams.get("key");
   if (key === SECRET_KEY) {
     url.searchParams.delete("key");
@@ -95,14 +95,12 @@ export default function middleware(request) {
     });
   }
 
-  // Check cookie
+  // Cookie check
   const cookieHeader = request.headers.get("cookie") || "";
-  const hasAccess = cookieHeader.includes(`${COOKIE_NAME}=${SECRET_KEY}`);
-  if (hasAccess) {
+  if (cookieHeader.includes(`${COOKIE_NAME}=${SECRET_KEY}`)) {
     return;
   }
 
-  // Baaki sabko Restricted Access page dikhao
   return new Response(RESTRICTED_HTML, {
     status: 403,
     headers: { "Content-Type": "text/html; charset=utf-8" },
