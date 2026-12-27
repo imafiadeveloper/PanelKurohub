@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Generate Keys</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="/nav.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -154,10 +155,10 @@ pre{white-space:pre-wrap;font-family:'Orbitron',monospace;font-size:11px;color:v
 <script>
 function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
 const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
-if(!ses)location.href="/login";
+if(!ses)location.href=window.sxUrl("/");
 function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
 function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
-function logout(){localStorage.removeItem("sx_session");location.href="/login";}
+function logout(){localStorage.removeItem("sx_session");location.href=window.sxUrl("/");}
 async function kvLoad(){try{const r=await fetch("/api/kv");const d=await r.json();
 if(d.users?.length)localStorage.setItem("sx_users",JSON.stringify(d.users));
 if(d.keys?.length)localStorage.setItem("sx_keys",JSON.stringify(d.keys));}catch(e){}}
@@ -186,7 +187,7 @@ async function init(){
   await kvLoad();
   const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
   user=users.find(x=>x.id===ses.id);
-  if(!user){location.href="/login";return;}
+  if(!user){location.href=window.sxUrl("/");return;}
   const admin=user.level===1;
   document.getElementById("balBadge").textContent="₹"+(user.saldo||0).toLocaleString("en-IN");
   document.getElementById("menu").innerHTML=`
@@ -196,7 +197,7 @@ async function init(){
     <a href="/server">🎮 Online System</a>
     <a href="/lib">📚 Online LIB</a>
     <a href="/settings">⚙️ Settings</a>
-    ${admin?`<a href="/users">👥 Manage Users</a><a href="/refferal">🤝 Create Referral</a>`:""}
+    ${admin?`<a href="/users">👥 Manage Users</a><a href="/referral">🤝 Create Referral</a>`:""}
     <a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
     <div class="mi lo" onclick="logout()">🚪 Logout</div>`;
   calc();

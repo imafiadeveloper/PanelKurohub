@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Register</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="/nav.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -159,7 +160,7 @@ input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
           <p style="font-size:13px;color:var(--mut)">Welcome, <b id="okUser" style="color:var(--txt)"></b>! Your personal loader API URL is ready:</p>
           <div class="api-box" id="okApi"></div>
           <button type="button" class="btn-sec" onclick="copyApi()">COPY API URL</button>
-          <button type="button" class="btn" onclick="location.href='/'">GO TO LOGIN</button>
+          <button type="button" class="btn" onclick="location.href=window.sxUrl('/')">GO TO LOGIN</button>
         </div>
       </div>
     </div>

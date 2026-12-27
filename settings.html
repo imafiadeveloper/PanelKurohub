@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Settings</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="/nav.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -288,10 +289,10 @@ label:first-of-type{margin-top:0}
 
 <script>
 function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
-const ses=JSON.parse(localStorage.getItem("sx_session")||"null");if(!ses)location.href="/login";
+const ses=JSON.parse(localStorage.getItem("sx_session")||"null");if(!ses)location.href=window.sxUrl("/");
 function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
 function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
-function logout(){localStorage.removeItem("sx_session");location.href="/login";}
+function logout(){localStorage.removeItem("sx_session");location.href=window.sxUrl("/");}
 function tog(id,btn){
   const el=document.getElementById(id);
   const show=el.type==="password";
@@ -320,7 +321,7 @@ async function init(){
   await kvLoad();
   users=JSON.parse(localStorage.getItem("sx_users")||"[]");
   user=users.find(x=>x.id===ses.id);
-  if(!user){location.href="/login";return;}
+  if(!user){location.href=window.sxUrl("/");return;}
   const admin=user.level===1;
 
   document.getElementById("av").textContent=(user.username||"U").slice(0,2).toUpperCase();

@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Neon VIP Login</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="/nav.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -442,7 +443,7 @@ async function doLogin(){
     time:Date.now()+(stay?7*86400000:86400000)
   }));
   toast("Access Granted 🚀");
-  setTimeout(()=>location.href="/dashboard",450);
+  setTimeout(()=>location.href=window.sxUrl("/dashboard"),450);
 }
 
 seed();
