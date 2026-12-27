@@ -5,59 +5,129 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Create Referral</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --neon:#00ff9d;--cyan:#00e5ff;--bg:#030508;--glass:rgba(10,16,24,.74);
-  --inp:rgba(6,10,16,.88);--txt:#f2fff9;--mut:#7d919d;--red:#ff2e63;--bd:rgba(0,255,157,.18)
+  --neon:#00ff9d;--cyan:#00e5ff;--purple:#a855f7;--red:#ff2e63;
+  --bg:#020407;--glass:rgba(8,14,22,.74);--inp:rgba(5,10,16,.9);
+  --txt:#f2fff9;--mut:#7b909e;--bd:rgba(0,255,157,.2)
 }
-body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:84px;overflow-x:hidden}
-.bg-grid{position:fixed;inset:0;z-index:-3;background-image:linear-gradient(rgba(0,255,157,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);animation:gridDrift 20s linear infinite}
-@keyframes gridDrift{0%{background-position:0 0}100%{background-position:42px 42px}}
-.orb{position:fixed;border-radius:50%;filter:blur(80px);z-index:-2;pointer-events:none;opacity:.36}
-.orb-1{width:260px;height:260px;background:var(--neon);top:-80px;left:-90px}
-.orb-2{width:240px;height:240px;background:var(--cyan);bottom:-60px;right:-80px}
+html,body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+body{padding-bottom:44px}
 
-.top{position:sticky;top:0;z-index:100;background:rgba(5,9,14,.85);backdrop-filter:blur(22px);border-bottom:1px solid rgba(0,255,157,.18);padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
-.top .brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:19px;letter-spacing:4px;background:linear-gradient(90deg,var(--neon),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.top button{background:rgba(0,255,157,.1);border:1px solid rgba(0,255,157,.35);color:var(--neon);font-size:19px;padding:7px 13px;border-radius:11px;cursor:pointer}
+/* === CYBER BACKGROUND === */
+.bg-grid{
+  position:fixed;inset:0;z-index:-4;
+  background-image:linear-gradient(rgba(0,255,157,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);
+  background-size:40px 40px;mask-image:radial-gradient(ellipse at 50% 35%,#000 28%,transparent 82%);
+  animation:gridDrift 18s linear infinite;
+}
+@keyframes gridDrift{0%{background-position:0 0}100%{background-position:40px 40px}}
+.orb{position:fixed;border-radius:50%;filter:blur(85px);z-index:-3;pointer-events:none;opacity:.38;animation:orbFloat 12s ease-in-out infinite alternate}
+.orb-1{width:290px;height:290px;background:var(--neon);top:-90px;left:-100px}
+.orb-2{width:270px;height:270px;background:var(--cyan);bottom:-70px;right:-90px;animation-delay:-4s}
+.orb-3{width:210px;height:210px;background:var(--purple);top:45%;left:55%;opacity:.16;animation-delay:-7s}
+@keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(24px,22px) scale(1.12)}}
+.scanlines{position:fixed;inset:0;z-index:-2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px)}
 
-.drawer{position:fixed;top:0;left:-300px;width:285px;height:100%;background:rgba(7,12,18,.97);backdrop-filter:blur(24px);z-index:1000;transition:.38s cubic-bezier(.22,1,.36,1);padding:22px 0;border-right:1px solid var(--bd);overflow-y:auto}
-.drawer.open{left:0;box-shadow:20px 0 60px rgba(0,0,0,.85)}
+/* === TOP BAR === */
+.top{
+  position:sticky;top:0;z-index:100;background:rgba(4,8,14,.78);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(0,255,157,.18);padding:13px 18px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.top-left{display:flex;align-items:center;gap:10px}
+.brand{
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:19px;letter-spacing:4px;
+  background:linear-gradient(90deg,var(--neon),#e6fff5,var(--cyan));background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;filter:drop-shadow(0 0 14px rgba(0,255,157,.4));
+}
+@keyframes shine{to{background-position:220% center}}
+.live-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:9px;font-weight:700;letter-spacing:1.4px;color:var(--neon);background:rgba(0,255,157,.1);border:1px solid rgba(0,255,157,.32)}
+.live-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+.menu-btn{width:42px;height:40px;border-radius:12px;cursor:pointer;background:rgba(0,255,157,.09);border:1px solid rgba(0,255,157,.35);color:var(--neon);font-size:19px;display:flex;align-items:center;justify-content:center;transition:.22s}
+.menu-btn:active{transform:scale(.9)}
+
+/* === DRAWER === */
+.drawer{position:fixed;top:0;left:-300px;width:288px;height:100%;background:rgba(5,10,16,.97);backdrop-filter:blur(26px);z-index:1000;transition:.38s cubic-bezier(.22,1,.36,1);padding:22px 0;border-right:1px solid var(--bd);overflow-y:auto}
+.drawer.open{left:0;box-shadow:24px 0 70px rgba(0,0,0,.9)}
 .drawer .db{padding:0 22px 18px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:21px;letter-spacing:4px;background:linear-gradient(90deg,var(--neon),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
 .drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 22px;color:#dff7ec;text-decoration:none;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:.2s;font-weight:500}
 .drawer a:hover,.drawer .mi:hover{background:rgba(0,255,157,.09);color:var(--neon);padding-left:28px}
 .drawer .lo{color:var(--red)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:900;opacity:0;pointer-events:none;transition:.3s}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(5px);z-index:900;opacity:0;pointer-events:none;transition:.3s}
 .ov.show{opacity:1;pointer-events:auto}
 
-.ctn{max-width:760px;margin:0 auto;padding:18px}
-.card-outer{border-radius:20px;padding:1.2px;background:linear-gradient(135deg,rgba(0,255,157,.45),rgba(0,229,255,.12),rgba(0,255,157,.28));margin-bottom:18px;box-shadow:0 16px 42px rgba(0,0,0,.55)}
-.card{background:var(--glass);backdrop-filter:blur(20px);border-radius:18.8px;overflow:hidden}
-.ch{padding:13px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(90deg,rgba(0,255,157,.1),transparent);font-family:'Orbitron',sans-serif;font-weight:800;color:var(--neon);font-size:12px;letter-spacing:2.5px}
-.ch .badge{padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.1);color:var(--cyan);font-size:9.5px;letter-spacing:1.5px}
+/* === CONTAINER === */
+.ctn{max-width:760px;margin:0 auto;padding:18px 16px;animation:fadeUp .65s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* === MINI STATS HERO === */
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.ms{
+  background:linear-gradient(155deg,rgba(0,255,157,.1),rgba(6,12,20,.88));
+  border:1px solid rgba(0,255,157,.24);border-radius:16px;padding:14px 10px;text-align:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+}
+.ms.cyan{background:linear-gradient(155deg,rgba(0,229,255,.1),rgba(6,12,20,.88));border-color:rgba(0,229,255,.26)}
+.ms.red{background:linear-gradient(155deg,rgba(255,46,99,.11),rgba(6,12,20,.88));border-color:rgba(255,46,99,.26)}
+.ms .lb{font-size:9.5px;color:var(--mut);letter-spacing:1.3px;text-transform:uppercase;font-weight:600}
+.ms .vl{font-family:'Orbitron',sans-serif;font-size:21px;font-weight:900;color:var(--neon);margin-top:3px;text-shadow:0 0 12px rgba(0,255,157,.45)}
+.ms.cyan .vl{color:var(--cyan);text-shadow:0 0 12px rgba(0,229,255,.45)}
+.ms.red .vl{color:var(--red);text-shadow:0 0 12px rgba(255,46,99,.45)}
+
+/* === SECTION CARD === */
+.card-outer{
+  border-radius:21px;padding:1.2px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(0,255,157,.52),rgba(0,229,255,.14),rgba(168,85,247,.28));
+  box-shadow:0 18px 44px rgba(0,0,0,.55);
+}
+.card{background:var(--glass);backdrop-filter:blur(22px);border-radius:19.8px;overflow:hidden}
+.ch{
+  padding:13px 18px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(90deg,rgba(0,255,157,.11),transparent);
+  font-family:'Orbitron',sans-serif;font-weight:800;color:var(--neon);font-size:11.5px;letter-spacing:2.4px;
+}
+.ch .badge{padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.1);color:var(--cyan);font-size:9px;letter-spacing:1.4px}
 .cb{padding:18px}
 
 label{display:block;font-size:10.5px;color:var(--mut);margin:10px 0 6px;text-transform:uppercase;letter-spacing:1.6px;font-weight:600}
-input{width:100%;padding:13px 15px;background:var(--inp);border:1.5px solid rgba(255,255,255,.1);border-radius:13px;color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.25s}
+label:first-of-type{margin-top:0}
+input{
+  width:100%;padding:13px 15px;background:var(--inp);border:1.5px solid rgba(255,255,255,.1);
+  border-radius:13px;color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.25s;
+}
 input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
 
-.btn{width:100%;padding:14px;border:none;border-radius:13px;color:#02100a;font-weight:800;font-size:13px;font-family:'Orbitron',sans-serif;letter-spacing:2px;cursor:pointer;margin-top:16px;background:linear-gradient(90deg,var(--neon),var(--cyan));box-shadow:0 8px 26px rgba(0,255,157,.28);transition:.2s}
+.btn{
+  width:100%;padding:14px;border:none;border-radius:13px;color:#02100a;
+  font-weight:800;font-size:12.5px;font-family:'Orbitron',sans-serif;letter-spacing:2.2px;
+  cursor:pointer;margin-top:16px;background:linear-gradient(90deg,var(--neon),var(--cyan));
+  box-shadow:0 8px 26px rgba(0,255,157,.28);transition:.2s;
+}
+.btn:hover{box-shadow:0 10px 32px rgba(0,255,157,.42)}
 .btn:active{transform:scale(.97)}
 
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:580px}
 th,td{padding:12px 9px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;white-space:nowrap}
 th{color:var(--neon);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:1.3px}
+tbody tr:hover{background:rgba(0,255,157,.04)}
 .code-chip{font-family:'Orbitron',sans-serif;color:var(--cyan);font-weight:700;letter-spacing:1px}
-.status-ok{padding:3px 9px;border-radius:6px;background:rgba(0,255,157,.14);color:var(--neon);font-size:10px;font-weight:700}
-.status-used{padding:3px 9px;border-radius:6px;background:rgba(255,46,99,.14);color:var(--red);font-size:10px;font-weight:700}
-.btn-s{padding:5px 10px;border:1px solid rgba(0,255,157,.3);border-radius:7px;background:rgba(0,255,157,.08);color:var(--neon);font-size:11px;cursor:pointer;margin-right:4px;font-weight:600}
-.btn-s.d{border-color:rgba(255,46,99,.35);background:rgba(255,46,99,.09);color:var(--red)}
-.empty{text-align:center;color:var(--mut);padding:26px 0;font-size:13px}
+.status-ok{padding:4px 9px;border-radius:6px;background:rgba(0,255,157,.14);color:var(--neon);border:1px solid rgba(0,255,157,.28);font-size:10px;font-weight:700}
+.status-used{padding:4px 9px;border-radius:6px;background:rgba(255,46,99,.14);color:var(--red);border:1px solid rgba(255,46,99,.28);font-size:10px;font-weight:700}
+.btn-s{padding:5px 10px;border:1px solid rgba(0,255,157,.3);border-radius:8px;background:rgba(0,255,157,.08);color:var(--neon);font-size:11px;cursor:pointer;margin-right:4px;font-weight:600;transition:.2s}
+.btn-s:hover{background:rgba(0,255,157,.18)}
+.btn-s.d{border-color:rgba(255,46,99,.38);background:rgba(255,46,99,.1);color:#ff6b8b}
+.btn-s.d:hover{background:rgba(255,46,99,.24);color:#fff}
+.empty{text-align:center;color:var(--mut);padding:28px 0;font-size:13px}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(36px);background:rgba(10,18,26,.95);padding:13px 22px;border-radius:13px;font-size:13px;border:1px solid rgba(0,255,157,.3);border-left:4px solid var(--neon);opacity:0;pointer-events:none;transition:.35s;z-index:9999}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(36px);background:rgba(8,15,24,.96);padding:12px 22px;border-radius:13px;font-size:13px;border:1px solid rgba(0,255,157,.32);border-left:4px solid var(--neon);opacity:0;pointer-events:none;transition:.35s;z-index:9999}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{border-left-color:var(--red)}
 </style>
@@ -66,23 +136,41 @@ th{color:var(--neon);font-weight:700;font-size:10px;text-transform:uppercase;let
 <div class="bg-grid"></div>
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="scanlines"></div>
 
-<div class="top"><div class="brand">SEPAXYT</div><button onclick="openD()">☰</button></div>
+<div class="top">
+  <div class="top-left">
+    <div class="brand">SEPAXYT</div>
+    <span class="live-pill"><span class="dot"></span>REFERRAL</span>
+  </div>
+  <button class="menu-btn" onclick="openD()" aria-label="Menu">☰</button>
+</div>
+
 <div class="drawer" id="drawer"><div class="db">SEPAXYT</div><div id="menu"></div></div>
 <div class="ov" id="ov" onclick="closeD()"></div>
 
 <div class="ctn">
+  <!-- MINI STATS -->
+  <div class="mini-stats">
+    <div class="ms"><div class="lb">Total</div><div class="vl" id="stTotal">0</div></div>
+    <div class="ms cyan"><div class="lb">Active</div><div class="vl" id="stActive">0</div></div>
+    <div class="ms red"><div class="lb">Used</div><div class="vl" id="stUsed">0</div></div>
+  </div>
+
+  <!-- CREATE REFERRAL -->
   <div class="card-outer">
     <div class="card">
       <div class="ch"><span>CREATE REFERRAL</span><span class="badge">ADMIN</span></div>
       <div class="cb">
-        <label>Saldo Amount ($)</label>
-        <input id="saldo" type="number" value="5" min="0" placeholder="Enter saldo">
+        <label>Saldo Amount (₹)</label>
+        <input id="saldo" type="number" value="500" min="0" placeholder="Enter saldo amount">
         <button class="btn" onclick="genRef()">🎁 GENERATE CODE</button>
       </div>
     </div>
   </div>
 
+  <!-- REFERRAL HISTORY -->
   <div class="card-outer">
     <div class="card">
       <div class="ch"><span>REFERRAL HISTORY</span><span class="badge" id="cnt">0</span></div>
@@ -128,13 +216,18 @@ async function init(){
 
 function render(){
   const refs=JSON.parse(localStorage.getItem("sx_ref")||"[]");
+  const usedCount=refs.filter(r=>!!r.used_by).length;
+  document.getElementById("stTotal").textContent=refs.length;
+  document.getElementById("stActive").textContent=refs.length-usedCount;
+  document.getElementById("stUsed").textContent=usedCount;
   document.getElementById("cnt").textContent=refs.length;
+
   const tb=document.getElementById("tb");
   if(!refs.length){tb.innerHTML='<tr><td colspan="7" class="empty">No referrals created yet</td></tr>';return;}
   tb.innerHTML=refs.slice().reverse().map(r=>`<tr>
     <td>${r.id}</td>
     <td><span class="code-chip">${r.code}</span></td>
-    <td>$${r.set_saldo}</td>
+    <td>₹${r.set_saldo}</td>
     <td><span class="${r.used_by?"status-used":"status-ok"}">${r.used_by?"USED":"ACTIVE"}</span></td>
     <td>${r.used_by||"-"}</td>
     <td>${r.created_by}</td>
