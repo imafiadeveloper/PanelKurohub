@@ -2,7 +2,6 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/connect", "destination": "/api/connect" },
-    { "source": "/:owner/connect", "destination": "/api/connect?owner=:owner" },
     { "source": "/login", "destination": "/" },
     { "source": "/register", "destination": "/register.html" },
     { "source": "/dashboard", "destination": "/dashboard.html" },
@@ -14,6 +13,19 @@
     { "source": "/users", "destination": "/users.html" },
     { "source": "/referral", "destination": "/referral.html" },
     { "source": "/admin/users", "destination": "/users.html" },
-    { "source": "/admin/referral", "destination": "/referral.html" }
+    { "source": "/admin/referral", "destination": "/referral.html" },
+
+    { "source": "/:owner/connect", "destination": "/api/connect?owner=:owner" },
+    { "source": "/:owner/login", "destination": "/index.html" },
+    { "source": "/:owner/register", "destination": "/register.html" },
+    { "source": "/:owner/dashboard", "destination": "/dashboard.html" },
+    { "source": "/:owner/server", "destination": "/server.html" },
+    { "source": "/:owner/lib", "destination": "/lib.html" },
+    { "source": "/:owner/keys", "destination": "/keys.html" },
+    { "source": "/:owner/generate", "destination": "/generate.html" },
+    { "source": "/:owner/settings", "destination": "/settings.html" },
+    { "source": "/:owner/users", "destination": "/users.html" },
+    { "source": "/:owner/referral", "destination": "/referral.html" },
+    { "source": "/:owner", "destination": "/index.html" }
   ]
 }
