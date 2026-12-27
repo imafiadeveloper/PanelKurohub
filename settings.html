@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SepaxYt - Settings</title>
+<style>
+:root{--g:#00e676;--gd:#00b359;--bg:#070707;--card:#141414;--card2:#1e1e1e;--txt:#fff;--mut:#9e9e9e;--red:#ff1744;--bd:#262626}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:70px}
+.top{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,var(--g),var(--gd));padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.top .b{font-weight:800;color:#000;font-size:18px}
+.top button{background:rgba(0,0,0,.2);border:none;color:#000;font-size:22px;padding:6px 12px;border-radius:8px;cursor:pointer}
+.drawer{position:fixed;top:0;left:-290px;width:280px;height:100%;background:var(--card);z-index:1000;transition:.3s;padding:20px 0;border-right:1px solid var(--bd);overflow-y:auto}
+.drawer.open{left:0}
+.drawer .db{padding:0 20px 18px;font-size:20px;font-weight:800;color:var(--g);border-bottom:1px solid var(--bd)}
+.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 20px;color:var(--txt);text-decoration:none;font-size:15px;border-bottom:1px solid rgba(255,255,255,.03);cursor:pointer}
+.drawer a:hover,.drawer .mi:hover{background:var(--card2);color:var(--g)}
+.drawer .lo{color:var(--red)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:900;display:none}
+.ov.show{display:block}
+.ctn{max-width:720px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:20px}
+.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:12px 18px;font-weight:800;color:#000;font-size:15px}
+.cb{padding:18px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 6px}
+input{width:100%;padding:12px 14px;background:var(--card2);border:1px solid var(--bd);border-radius:10px;color:var(--txt);font-size:15px;outline:none}
+input:focus{border-color:var(--g)}
+.btn{width:100%;padding:13px;background:linear-gradient(90deg,var(--g),var(--gd));border:none;border-radius:10px;color:#000;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+.btn:active{transform:scale(.98)}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);padding:12px 22px;border-radius:10px;font-size:14px;border-left:4px solid var(--g);opacity:0;pointer-events:none;transition:.3s;z-index:9999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-left-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="top"><div class="b">⚡ SepaxYt</div><button onclick="openD()">☰</button></div>
+<div class="drawer" id="drawer"><div class="db">⚡ SepaxYt</div><div id="menu"></div></div>
+<div class="ov" id="ov" onclick="closeD()"></div>
+
+<div class="ctn">
+  <div class="card"><div class="ch">Change Password</div><div class="cb">
+    <label>Current Password</label><input id="cp" type="password">
+    <label>New Password</label><input id="np" type="password">
+    <label>Confirm Password</label><input id="cp2" type="password">
+    <button class="btn" onclick="chPass()">Change Password</button>
+  </div></div>
+
+  <div class="card"><div class="ch">Account Information</div><div class="cb">
+    <label>Full Name</label><input id="fn" placeholder="Full name">
+    <button class="btn" onclick="saveName()">Update Account</button>
+  </div></div>
+</div>
+
+<script>
+const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
+if(!ses) location.href="/login";
+const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
+const user=users.find(x=>x.id===ses.id);
+if(!user) location.href="/login";
+function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
+function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
+const admin=user.level===1;
+document.getElementById("menu").innerHTML=`
+<a href="/dashboard">🏠 Dashboard</a><a href="/keys">🔑 Keys</a><a href="/generate">➕ Generate</a>
+<a href="/server">🎮 Online System</a><a href="/lib">📚 Online LIB</a><a href="/settings">⚙️ Settings</a>
+${admin?`<a href="/admin/users">👥 Manage Users</a><a href="/admin/referral">🤝 Create Referral</a>`:""}
+<a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
+<div class="mi lo" onclick="logout()">🚪 Logout</div>`;
+function logout(){localStorage.removeItem("sx_session");location.href="/login";}
+function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
+
+document.getElementById("fn").value=user.fullname||"";
+
+function chPass(){
+  const c=document.getElementById("cp").value, n=document.getElementById("np").value, n2=document.getElementById("cp2").value;
+  if(!c||!n||!n2) return toast("Fill all fields",1);
+  if(c!==user.password) return toast("Wrong current password",1);
+  if(n.length<6) return toast("Password min 6 chars",1);
+  if(n!==n2) return toast("Passwords not match",1);
+  if(c===n) return toast("Nothing to change",1);
+  user.password=n;
+  localStorage.setItem("sx_users",JSON.stringify(users));
+  toast("Password changed");
+  document.getElementById("cp").value=document.getElementById("np").value=document.getElementById("cp2").value="";
+}
+function saveName(){
+  const f=document.getElementById("fn").value.trim();
+  if(!f) return toast("Enter full name",1);
+  user.fullname=f;
+  localStorage.setItem("sx_users",JSON.stringify(users));
+  toast("Account updated");
+}
+</script>
+</body>
+</html>

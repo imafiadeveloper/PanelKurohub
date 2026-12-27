@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SepaxYt - Dashboard</title>
+<style>
+:root{--g:#00e676;--gd:#00b359;--bg:#070707;--card:#141414;--card2:#1e1e1e;--txt:#fff;--mut:#9e9e9e;--red:#ff1744;--bd:#262626}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:70px}
+.top{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,var(--g),var(--gd));padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 14px rgba(0,230,118,.25)}
+.top .b{font-weight:800;color:#000;font-size:18px}
+.top button{background:rgba(0,0,0,.2);border:none;color:#000;font-size:22px;padding:6px 12px;border-radius:8px;cursor:pointer}
+.drawer{position:fixed;top:0;left:-290px;width:280px;height:100%;background:var(--card);z-index:1000;transition:.3s;padding:20px 0;border-right:1px solid var(--bd);overflow-y:auto}
+.drawer.open{left:0}
+.drawer .db{padding:0 20px 18px;font-size:20px;font-weight:800;color:var(--g);border-bottom:1px solid var(--bd)}
+.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 20px;color:var(--txt);text-decoration:none;font-size:15px;border-bottom:1px solid rgba(255,255,255,.03);cursor:pointer}
+.drawer a:hover,.drawer .mi:hover{background:var(--card2);color:var(--g)}
+.drawer .lo{color:var(--red)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:900;display:none}
+.ov.show{display:block}
+.ctn{max-width:720px;margin:0 auto;padding:18px}
+.wel{background:var(--card);border-left:4px solid var(--g);padding:14px 18px;border-radius:10px;margin-bottom:18px;font-size:15px}
+.wel b{color:var(--g)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:12px 18px;font-weight:800;color:#000;font-size:15px}
+.cb{padding:18px}
+.exp{text-align:center;font-size:22px;font-weight:800;color:var(--g);padding:14px;background:rgba(0,230,118,.08);border-radius:10px;letter-spacing:1px}
+.dr{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.dr:last-child{border:none}
+.val{font-weight:800}
+.g{color:var(--g)}.r{color:var(--red)}
+.ft{text-align:center;padding:16px;font-size:12px;color:var(--mut);border-top:1px solid var(--bd);margin-top:20px}
+</style>
+</head>
+<body>
+<div class="top"><div class="b">⚡ SepaxYt</div><button onclick="openD()">☰</button></div>
+<div class="drawer" id="drawer"><div class="db">⚡ SepaxYt</div><div id="menu"></div></div>
+<div class="ov" id="ov" onclick="closeD()"></div>
+
+<div class="ctn">
+  <div class="wel">Welcome <b id="un"></b></div>
+  <div class="card"><div class="ch">Expiration</div><div class="cb"><div class="exp" id="exp">Loading...</div></div></div>
+  <div class="card"><div class="ch">Details</div><div class="cb">
+    <div class="dr"><span>Total Keys</span><span class="val g" id="tk">0</span></div>
+    <div class="dr"><span>Used Keys</span><span class="val g" id="uk">0</span></div>
+    <div class="dr"><span>Unused Keys</span><span class="val r" id="unused">0</span></div>
+    <div class="dr"><span>Total Users</span><span class="val r" id="tu">0</span></div>
+  </div></div>
+</div>
+
+<script>
+const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
+if(!ses){location.href="/login";}
+const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
+const user=users.find(x=>x.id===ses.id);
+if(!user) location.href="/login";
+
+function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
+function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
+
+const admin=user.level===1;
+document.getElementById("menu").innerHTML=`
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/keys">🔑 Keys</a>
+<a href="/generate">➕ Generate</a>
+<a href="/server">🎮 Online System</a>
+<a href="/lib">📚 Online LIB</a>
+<a href="/settings">⚙️ Settings</a>
+${admin?`<a href="/admin/users">👥 Manage Users</a><a href="/admin/referral">🤝 Create Referral</a>`:""}
+<a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
+<div class="mi lo" onclick="logout()">🚪 Logout</div>`;
+
+function logout(){localStorage.removeItem("sx_session");location.href="/login";}
+
+document.getElementById("un").textContent=user.username;
+const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+document.getElementById("tk").textContent=keys.length;
+document.getElementById("uk").textContent=keys.filter(k=>k.expired_date).length;
+document.getElementById("unused").textContent=keys.filter(k=>!k.expired_date).length;
+document.getElementById("tu").textContent=users.length;
+
+setInterval(()=>{
+  let d=Math.max(0,(user.expiry||Date.now())-Date.now());
+  const dd=Math.floor(d/86400000); d%=86400000;
+  const hh=Math.floor(d/3600000); d%=3600000;
+  const mm=Math.floor(d/60000); d%=60000;
+  const ss=Math.floor(d/1000);
+  document.getElementById("exp").textContent=`${dd}Day : ${hh}h ${mm}m ${ss}s`;
+},1000);
+</script>
+</body>
+</html>

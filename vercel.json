@@ -1,0 +1,16 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/connect", "destination": "/api/connect" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/register", "destination": "/register.html" },
+    { "source": "/dashboard", "destination": "/dashboard.html" },
+    { "source": "/server", "destination": "/server.html" },
+    { "source": "/lib", "destination": "/lib.html" },
+    { "source": "/keys", "destination": "/keys.html" },
+    { "source": "/generate", "destination": "/generate.html" },
+    { "source": "/settings", "destination": "/settings.html" },
+    { "source": "/admin/users", "destination": "/users.html" },
+    { "source": "/admin/referral", "destination": "/referral.html" }
+  ]
+}

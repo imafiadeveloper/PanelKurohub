@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SepaxYt - Register</title>
+<style>
+:root{--g:#00e676;--gd:#00b359;--bg:#070707;--card:#141414;--card2:#1e1e1e;--txt:#fff;--mut:#9e9e9e;--red:#ff1744;--bd:#262626}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(circle at top,rgba(0,230,118,.14),var(--bg) 55%);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px}
+.logo{text-align:center;margin-bottom:26px}
+.logo h1{font-size:30px;color:var(--g);font-weight:800}
+.logo p{font-size:13px;color:var(--mut);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:14px 18px;font-weight:800;color:#000;font-size:15px}
+.cb{padding:20px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 6px}
+input{width:100%;padding:13px 14px;background:var(--card2);border:1px solid var(--bd);border-radius:10px;color:var(--txt);font-size:15px;outline:none}
+input:focus{border-color:var(--g)}
+.btn{width:100%;padding:14px;background:linear-gradient(90deg,var(--g),var(--gd));border:none;border-radius:10px;color:#000;font-weight:800;font-size:15px;cursor:pointer;margin-top:18px}
+.link{text-align:center;margin-top:16px;font-size:13px;color:var(--mut)}
+.link a{color:var(--g);text-decoration:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);padding:12px 22px;border-radius:10px;font-size:14px;border-left:4px solid var(--g);opacity:0;pointer-events:none;transition:.3s;z-index:9999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-left-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="logo"><h1>⚡ SepaxYt</h1><p>Create Account</p></div>
+<div class="card">
+  <div class="ch">SIGN-UP</div>
+  <div class="cb">
+    <label>Username</label><input id="u" placeholder="Your username">
+    <label>Password</label><input id="p" type="password" placeholder="Your password">
+    <label>Confirm Password</label><input id="p2" type="password" placeholder="Confirm password">
+    <label>Referral Code</label><input id="r" placeholder="Referral code">
+    <button class="btn" onclick="doReg()">SIGN UP</button>
+    <div class="link">Already have account? <a href="/login">Login Here</a></div>
+  </div>
+</div>
+
+<script>
+function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
+
+function doReg(){
+  const u=document.getElementById("u").value.trim(), p=document.getElementById("p").value.trim(), p2=document.getElementById("p2").value.trim(), r=document.getElementById("r").value.trim();
+  if(!u||!p||!p2||!r) return toast("Fill all fields",1);
+  if(u.length<4) return toast("Username min 4 chars",1);
+  if(p.length<6) return toast("Password min 6 chars",1);
+  if(p!==p2) return toast("Passwords not match",1);
+  const users=JSON.parse(localStorage.getItem("sx_users"));
+  if(users.some(x=>x.username===u)) return toast("Username taken",1);
+  const refs=JSON.parse(localStorage.getItem("sx_ref"));
+  const ref=refs.find(x=>x.code===r&&!x.used_by);
+  if(!ref) return toast("Invalid or used referral",1);
+  users.push({id:Date.now(),username:u,password:p,fullname:"",level:2,status:1,saldo:ref.set_saldo||0,uplink:ref.created_by,expiry:Date.now()+30*86400000});
+  ref.used_by=u;
+  localStorage.setItem("sx_users",JSON.stringify(users));
+  localStorage.setItem("sx_ref",JSON.stringify(refs));
+  toast("Register success");
+  setTimeout(()=>location.href="/login",700);
+}
+</script>
+</body>
+</html>

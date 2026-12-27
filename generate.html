@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SepaxYt - Generate</title>
+<style>
+:root{--g:#00e676;--gd:#00b359;--bg:#070707;--card:#141414;--card2:#1e1e1e;--txt:#fff;--mut:#9e9e9e;--red:#ff1744;--bd:#262626}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:70px}
+.top{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,var(--g),var(--gd));padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.top .b{font-weight:800;color:#000;font-size:18px}
+.top button{background:rgba(0,0,0,.2);border:none;color:#000;font-size:22px;padding:6px 12px;border-radius:8px;cursor:pointer}
+.drawer{position:fixed;top:0;left:-290px;width:280px;height:100%;background:var(--card);z-index:1000;transition:.3s;padding:20px 0;border-right:1px solid var(--bd);overflow-y:auto}
+.drawer.open{left:0}
+.drawer .db{padding:0 20px 18px;font-size:20px;font-weight:800;color:var(--g);border-bottom:1px solid var(--bd)}
+.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 20px;color:var(--txt);text-decoration:none;font-size:15px;border-bottom:1px solid rgba(255,255,255,.03);cursor:pointer}
+.drawer a:hover,.drawer .mi:hover{background:var(--card2);color:var(--g)}
+.drawer .lo{color:var(--red)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:900;display:none}
+.ov.show{display:block}
+.ctn{max-width:720px;margin:0 auto;padding:18px}
+.wel{background:var(--card);border-left:4px solid var(--g);padding:14px 18px;border-radius:10px;margin-bottom:18px;font-size:15px}
+.wel b{color:var(--g)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:20px}
+.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:12px 18px;font-weight:800;color:#000;font-size:15px}
+.cb{padding:18px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 6px}
+input,select{width:100%;padding:12px 14px;background:var(--card2);border:1px solid var(--bd);border-radius:10px;color:var(--txt);font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--g)}
+.btn{width:100%;padding:13px;background:linear-gradient(90deg,var(--g),var(--gd));border:none;border-radius:10px;color:#000;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+.btn-o{background:transparent;border:1.5px solid var(--g);color:var(--g)}
+.btn:active{transform:scale(.98)}
+pre{white-space:pre-wrap;font-size:12px;color:var(--g);max-height:220px;overflow-y:auto;background:var(--card2);padding:12px;border-radius:8px;margin-top:10px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);padding:12px 22px;border-radius:10px;font-size:14px;border-left:4px solid var(--g);opacity:0;pointer-events:none;transition:.3s;z-index:9999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-left-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="top"><div class="b">⚡ SepaxYt</div><button onclick="openD()">☰</button></div>
+<div class="drawer" id="drawer"><div class="db">⚡ SepaxYt</div><div id="menu"></div></div>
+<div class="ov" id="ov" onclick="closeD()"></div>
+
+<div class="ctn">
+  <div class="wel">Welcome <b id="un"></b></div>
+  <div class="card"><div class="ch">Generate Keys</div><div class="cb">
+    <label>Game</label>
+    <select id="game"><option value="PUBG">PUBG Mobile</option></select>
+    <label>Max Devices</label>
+    <input id="max_devices" type="number" value="1" min="1">
+    <label>Duration</label>
+    <select id="duration">
+      <option value="1">1 Days — $1/Device</option>
+      <option value="3">3 Days — $3/Device</option>
+      <option value="7">7 Days — $7/Device</option>
+      <option value="30">30 Days — $30/Device</option>
+      <option value="60">60 Days — $60/Device</option>
+    </select>
+    <label>Bulk Keys</label>
+    <select id="bulk">
+      <option value="1">1 Key</option>
+      <option value="5">5 Keys</option>
+      <option value="10">10 Keys</option>
+      <option value="25">25 Keys</option>
+      <option value="50">50 Keys</option>
+      <option value="100">100 Keys</option>
+    </select>
+    <label>Estimation</label>
+    <input id="est" readonly placeholder="Your order total">
+    <button class="btn" onclick="genKeys()">Generate</button>
+  </div></div>
+
+  <div class="card" id="resCard" style="display:none;"><div class="ch">Generated Keys</div><div class="cb">
+    <pre id="resKeys"></pre>
+    <button class="btn btn-o" onclick="dlKeys()">Download Keys</button>
+  </div></div>
+</div>
+
+<script>
+const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
+if(!ses) location.href="/login";
+const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
+const user=users.find(x=>x.id===ses.id);
+if(!user) location.href="/login";
+function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
+function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
+const admin=user.level===1;
+document.getElementById("menu").innerHTML=`
+<a href="/dashboard">🏠 Dashboard</a><a href="/keys">🔑 Keys</a><a href="/generate">➕ Generate</a>
+<a href="/server">🎮 Online System</a><a href="/lib">📚 Online LIB</a><a href="/settings">⚙️ Settings</a>
+${admin?`<a href="/admin/users">👥 Manage Users</a><a href="/admin/referral">🤝 Create Referral</a>`:""}
+<a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
+<div class="mi lo" onclick="logout()">🚪 Logout</div>`;
+function logout(){localStorage.removeItem("sx_session");location.href="/login";}
+function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
+
+document.getElementById("un").textContent=user.username;
+const PRICES={1:1,3:3,7:7,30:30,60:60};
+function calc(){
+  const d=+document.getElementById("duration").value;
+  const m=+document.getElementById("max_devices").value||1;
+  const b=+document.getElementById("bulk").value;
+  document.getElementById("est").value="$"+(PRICES[d]*m*b);
+}
+["duration","max_devices","bulk"].forEach(i=>document.getElementById(i).addEventListener("input",calc));
+calc();
+
+function randKey(){
+  const c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  let s="";for(let i=0;i<20;i++) s+=c[Math.floor(Math.random()*c.length)];
+  return s;
+}
+
+let lastKeys=[];
+function genKeys(){
+  const d=+document.getElementById("duration").value;
+  const m=+document.getElementById("max_devices").value||1;
+  const b=+document.getElementById("bulk").value;
+  const total=PRICES[d]*m*b;
+  if(user.saldo<total) return toast("Insufficient balance",1);
+  const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  const newKeys=[];
+  for(let i=0;i<b;i++){
+    const k={id:Date.now()+i,game:"PUBG",user_key:randKey(),duration:d,max_devices:m,devices:"",expired_date:null,status:1,registrator:user.username};
+    keys.push(k); newKeys.push(k.user_key);
+  }
+  user.saldo-=total;
+  localStorage.setItem("sx_users",JSON.stringify(users));
+  localStorage.setItem("sx_keys",JSON.stringify(keys));
+  lastKeys=newKeys;
+  document.getElementById("resCard").style.display="block";
+  document.getElementById("resKeys").textContent=newKeys.join("\n");
+  toast(`Generated ${b} keys`);
+}
+function dlKeys(){
+  const blob=new Blob([lastKeys.join("\n")],{type:"text/plain"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="sepaxyt-keys.txt";
+  a.click();
+}
+</script>
+</body>
+</html>
