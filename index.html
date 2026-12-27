@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Neon VIP Login</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
   --neon:#00ff9d;
   --cyan:#00e5ff;
-  --neon-dim:rgba(0,255,157,.14);
-  --bg:#030508;
-  --glass:rgba(10,16,24,.72);
-  --inp:rgba(6,10,16,.85);
-  --bd:rgba(0,255,157,.22);
-  --txt:#f2fff9;
-  --mut:#7d919d;
+  --purple:#a855f7;
   --red:#ff2e63;
+  --bg:#020407;
+  --glass:rgba(8,14,22,.76);
+  --inp:rgba(5,10,16,.9);
+  --txt:#f2fff9;
+  --mut:#7b909e;
+  --bd:rgba(0,255,157,.22);
 }
 html,body{height:100%;font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
 body{
@@ -27,151 +27,167 @@ body{
   flex-direction:column;
   justify-content:center;
   align-items:center;
-  padding:22px 18px;
+  padding:24px 16px;
   position:relative;
 }
 
-/* Animated Cyber Background */
+/* === CYBER BACKGROUND === */
 .bg-grid{
-  position:fixed;inset:0;z-index:-3;
+  position:fixed;inset:0;z-index:-4;
   background-image:
     linear-gradient(rgba(0,255,157,.055) 1px,transparent 1px),
     linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);
-  background-size:42px 42px;
-  mask-image:radial-gradient(ellipse at 50% 45%,#000 28%,transparent 78%);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse at 50% 42%,#000 28%,transparent 82%);
   animation:gridDrift 18s linear infinite;
 }
-@keyframes gridDrift{
-  0%{background-position:0 0}
-  100%{background-position:42px 42px}
-}
-.orb{
-  position:fixed;border-radius:50%;filter:blur(75px);z-index:-2;pointer-events:none;opacity:.45;
-  animation:floatOrb 10s ease-in-out infinite alternate;
-}
-.orb-1{width:280px;height:280px;background:var(--neon);top:-80px;left:-90px}
-.orb-2{width:260px;height:260px;background:var(--cyan);bottom:-70px;right:-80px;animation-delay:-4s}
-@keyframes floatOrb{
-  0%{transform:translate(0,0) scale(1)}
-  100%{transform:translate(28px,24px) scale(1.12)}
-}
+@keyframes gridDrift{0%{background-position:0 0}100%{background-position:40px 40px}}
+.orb{position:fixed;border-radius:50%;filter:blur(85px);z-index:-3;pointer-events:none;opacity:.4;animation:orbFloat 12s ease-in-out infinite alternate}
+.orb-1{width:300px;height:300px;background:var(--neon);top:-95px;left:-105px}
+.orb-2{width:280px;height:280px;background:var(--cyan);bottom:-75px;right:-95px;animation-delay:-4s}
+.orb-3{width:220px;height:220px;background:var(--purple);top:42%;left:54%;opacity:.2;animation-delay:-7s}
+@keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(26px,22px) scale(1.12)}}
 .scanlines{
-  position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px);
 }
 
-/* Container */
-.wrap{width:100%;max-width:410px;animation:riseIn .75s cubic-bezier(.22,1,.36,1)}
+/* === WRAPPER === */
+.wrap{width:100%;max-width:415px;animation:riseIn .75s cubic-bezier(.22,1,.36,1)}
 @keyframes riseIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
 
-/* Brand Header */
-.brand{text-align:center;margin-bottom:26px}
+/* === BRAND & EMBLEM === */
+.brand{text-align:center;margin-bottom:24px}
+.emblem{
+  width:72px;height:72px;margin:0 auto 14px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.emblem-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px dashed rgba(0,255,157,.55);
+  box-shadow:0 0 24px rgba(0,255,157,.22);
+  animation:spinRing 14s linear infinite;
+}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.emblem-core{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(0,255,157,.22),rgba(0,229,255,.16));
+  border:1.5px solid rgba(0,255,157,.55);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  box-shadow:0 0 26px rgba(0,255,157,.28) inset,0 0 22px rgba(0,255,157,.22);
+}
 .logo-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:5px 14px;border-radius:99px;
-  background:rgba(0,255,157,.08);
-  border:1px solid rgba(0,255,157,.3);
-  font-size:10px;font-weight:600;letter-spacing:2.5px;color:var(--neon);
-  text-transform:uppercase;margin-bottom:12px;
-  box-shadow:0 0 18px rgba(0,255,157,.18);
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 13px;border-radius:99px;
+  background:rgba(0,255,157,.09);border:1px solid rgba(0,255,157,.32);
+  font-size:9.5px;font-weight:700;letter-spacing:2.4px;color:var(--neon);
+  text-transform:uppercase;margin-bottom:10px;
+  box-shadow:0 0 18px rgba(0,255,157,.16);
 }
 .logo-pill .pulse-dot{
-  width:7px;height:7px;border-radius:50%;background:var(--neon);
-  box-shadow:0 0 10px var(--neon);animation:blink 1.4s infinite;
+  width:6.5px;height:6.5px;border-radius:50%;background:var(--neon);
+  box-shadow:0 0 9px var(--neon);animation:blink 1.4s infinite;
 }
-@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.68)}}
 .brand h1{
-  font-family:'Orbitron',sans-serif;
-  font-weight:900;font-size:38px;letter-spacing:5px;line-height:1.1;
-  background:linear-gradient(90deg,var(--neon),#d9fff0,var(--cyan),var(--neon));
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:38px;letter-spacing:6px;line-height:1.1;
+  background:linear-gradient(90deg,var(--neon),#e6fff5,var(--cyan),var(--neon));
   background-size:260% auto;
   -webkit-background-clip:text;background-clip:text;color:transparent;
   animation:shineText 5s linear infinite;
-  filter:drop-shadow(0 0 22px rgba(0,255,157,.35));
+  filter:drop-shadow(0 0 24px rgba(0,255,157,.38));
 }
 @keyframes shineText{to{background-position:260% center}}
 .brand p{
-  font-size:11px;letter-spacing:4px;color:var(--mut);margin-top:7px;text-transform:uppercase;font-weight:500
+  font-size:11px;letter-spacing:4px;color:var(--mut);margin-top:6px;text-transform:uppercase;font-weight:500
 }
 
-/* Neon Border Card */
+/* === NEON CARD === */
 .card-outer{
   position:relative;border-radius:24px;padding:1.5px;
-  background:linear-gradient(135deg,rgba(0,255,157,.65),rgba(0,229,255,.15),rgba(0,255,157,.45));
-  box-shadow:0 24px 64px rgba(0,0,0,.72),0 0 42px rgba(0,255,157,.14);
+  background:linear-gradient(135deg,rgba(0,255,157,.72),rgba(0,229,255,.22),rgba(168,85,247,.38));
+  box-shadow:0 26px 68px rgba(0,0,0,.74),0 0 44px rgba(0,255,157,.14);
+  transition:box-shadow .25s;
+}
+.card-outer.shake{
+  animation:shake .42s cubic-bezier(.36,.07,.19,.97);
+  background:linear-gradient(135deg,rgba(255,46,99,.85),rgba(255,46,99,.35),rgba(255,46,99,.65));
+  box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 38px rgba(255,46,99,.28);
+}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)}
+  40%,60%{transform:translateX(6px)}
 }
 .card{
   background:var(--glass);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  border-radius:22.5px;
-  overflow:hidden;position:relative;
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  border-radius:22.5px;overflow:hidden;position:relative;
 }
 .card::before{
-  content:"";position:absolute;top:0;left:-100%;width:65%;height:2px;
+  content:"";position:absolute;top:0;left:-80%;width:62%;height:2px;
   background:linear-gradient(90deg,transparent,var(--neon),var(--cyan),transparent);
-  animation:beam 3.2s linear infinite;
+  animation:beam 3.4s linear infinite;
 }
-@keyframes beam{0%{left:-70%}100%{left:120%}}
+@keyframes beam{0%{left:-70%}100%{left:125%}}
 
 .card-head{
-  padding:16px 22px;
-  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 22px;display:flex;justify-content:space-between;align-items:center;
   border-bottom:1px solid rgba(255,255,255,.07);
   background:linear-gradient(90deg,rgba(0,255,157,.1),transparent);
 }
-.card-head .title{
-  font-family:'Orbitron',sans-serif;font-weight:800;font-size:13px;letter-spacing:3px;color:var(--neon);
-}
+.card-head .title{font-family:'Orbitron',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:3px;color:var(--neon)}
 .card-head .tag{
-  font-size:9px;font-weight:700;letter-spacing:1.8px;color:var(--cyan);
-  padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.08);
+  font-size:9px;font-weight:700;letter-spacing:1.6px;color:var(--cyan);
+  padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.1);
 }
 
-.card-body{padding:24px 22px 26px}
+.status-strip{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 22px;background:rgba(0,0,0,.32);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  font-size:10px;color:var(--mut);letter-spacing:1px;font-weight:600;
+}
+.status-strip span b{color:var(--neon)}
+
+.card-body{padding:22px 22px 24px}
 
 label{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:10.5px;color:var(--mut);margin:14px 0 7px;
-  text-transform:uppercase;letter-spacing:1.8px;font-weight:600;
+  display:block;font-size:10.5px;color:var(--mut);margin:14px 0 7px;
+  text-transform:uppercase;letter-spacing:1.7px;font-weight:600;
 }
 label:first-child{margin-top:0}
 
 .field{position:relative;display:flex;align-items:center}
 .field input{
-  width:100%;padding:14px 46px 14px 44px;
-  background:var(--inp);
-  border:1.5px solid rgba(255,255,255,.1);
-  border-radius:14px;color:var(--txt);
-  font-size:14px;font-family:'Poppins',sans-serif;outline:none;
-  transition:.28s cubic-bezier(.4,0,.2,1);
+  width:100%;padding:14px 46px 14px 44px;background:var(--inp);
+  border:1.5px solid rgba(255,255,255,.1);border-radius:14px;color:var(--txt);
+  font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.26s;
 }
 .field input::placeholder{color:#495965}
 .field input:focus{
   border-color:var(--neon);
-  box-shadow:0 0 0 3px rgba(0,255,157,.14),0 0 18px rgba(0,255,157,.15);
-  background:rgba(8,14,22,.96);
+  box-shadow:0 0 0 3px rgba(0,255,157,.14),0 0 20px rgba(0,255,157,.16);
+  background:rgba(7,13,20,.96);
 }
-.field .ic-left{
-  position:absolute;left:15px;font-size:15px;opacity:.75;pointer-events:none;
-}
+.field .ic-left{position:absolute;left:15px;font-size:15px;opacity:.78;pointer-events:none}
 .field .ic-right{
-  position:absolute;right:12px;width:30px;height:30px;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:9px;cursor:pointer;color:var(--mut);
-  background:transparent;border:none;font-size:15px;transition:.2s;
+  position:absolute;right:10px;width:32px;height:32px;border:none;border-radius:9px;
+  background:transparent;color:var(--mut);font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:.2s;
 }
 .field .ic-right:hover{color:var(--neon);background:rgba(0,255,157,.1)}
 
-/* Custom Toggle Row */
-.opt-row{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-top:18px;font-size:12.5px;color:#b2c4cf;
-}
-.toggle-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+/* === TOGGLE ROW === */
+.opt-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-size:12.5px;color:#b2c4cf}
+.toggle-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;margin:0}
 .toggle-wrap input{display:none}
 .toggle{
   width:40px;height:22px;border-radius:99px;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
   position:relative;transition:.28s;
 }
 .toggle::after{
@@ -185,15 +201,13 @@ label:first-child{margin-top:0}
 .toggle-wrap input:checked + .toggle::after{
   transform:translateX(18px);background:var(--neon);box-shadow:0 0 8px var(--neon);
 }
-.hint-tag{font-size:10.5px;color:var(--cyan);opacity:.9}
+.hint-tag{font-size:10px;color:var(--cyan);font-family:'Orbitron',sans-serif;letter-spacing:.8px}
 
-/* Neon Button */
+/* === NEON BUTTON === */
 .btn{
-  width:100%;margin-top:22px;padding:15px;
-  border:none;border-radius:14px;cursor:pointer;
+  width:100%;margin-top:22px;padding:15px;border:none;border-radius:14px;cursor:pointer;
   font-family:'Orbitron',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:2.5px;
-  color:#02100a;
-  background:linear-gradient(90deg,var(--neon),var(--cyan));
+  color:#02100a;background:linear-gradient(90deg,var(--neon),var(--cyan));
   box-shadow:0 10px 30px rgba(0,255,157,.32);
   position:relative;overflow:hidden;
   transition:.25s transform,.25s box-shadow;
@@ -205,7 +219,7 @@ label:first-child{margin-top:0}
   transition:.55s;
 }
 .btn:hover::before{left:100%}
-.btn:hover{box-shadow:0 12px 36px rgba(0,255,157,.45)}
+.btn:hover{box-shadow:0 12px 38px rgba(0,255,157,.46)}
 .btn:active{transform:scale(.975)}
 .btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
 
@@ -221,27 +235,25 @@ label:first-child{margin-top:0}
 .link a{color:var(--neon);text-decoration:none;font-weight:600;transition:.2s}
 .link a:hover{text-shadow:0 0 12px rgba(0,255,157,.6)}
 
-/* Badges & Footer */
+/* === BADGES & FOOTER === */
 .badges{display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap}
 .badge{
   padding:6px 12px;border-radius:99px;font-size:10px;font-weight:600;letter-spacing:1.2px;
-  color:#c8f7e4;background:rgba(10,18,26,.7);
-  border:1px solid rgba(0,255,157,.22);
-  backdrop-filter:blur(10px);
+  color:#c8f7e4;background:rgba(10,18,26,.72);
+  border:1px solid rgba(0,255,157,.22);backdrop-filter:blur(10px);
 }
-.buy{text-align:center;margin-top:18px;font-size:11.5px;color:var(--mut);letter-spacing:1px}
+.buy{text-align:center;margin-top:16px;font-size:11.5px;color:var(--mut);letter-spacing:1px}
 .buy a{color:var(--cyan);text-decoration:none;font-weight:600}
-.footer{text-align:center;margin-top:10px;font-size:10px;color:#4a5a66;letter-spacing:1.2px}
+.footer{text-align:center;margin-top:8px;font-size:10px;color:#4a5a66;letter-spacing:1.2px}
 
-/* Toast */
+/* === TOAST === */
 .toast{
   position:fixed;bottom:24px;left:50%;
   transform:translateX(-50%) translateY(36px) scale(.95);
-  background:rgba(10,18,26,.94);backdrop-filter:blur(16px);
+  background:rgba(8,15,24,.96);backdrop-filter:blur(16px);
   color:var(--txt);padding:13px 22px;border-radius:14px;
   font-size:13px;font-weight:500;
-  border:1px solid rgba(0,255,157,.35);
-  border-left:4px solid var(--neon);
+  border:1px solid rgba(0,255,157,.35);border-left:4px solid var(--neon);
   box-shadow:0 16px 40px rgba(0,0,0,.65),0 0 22px rgba(0,255,157,.18);
   opacity:0;pointer-events:none;
   transition:.38s cubic-bezier(.34,1.56,.64,1);
@@ -255,20 +267,29 @@ label:first-child{margin-top:0}
 <div class="bg-grid"></div>
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
 <div class="scanlines"></div>
 
 <div class="wrap">
   <div class="brand">
+    <div class="emblem">
+      <div class="emblem-ring"></div>
+      <div class="emblem-core">⚡</div>
+    </div>
     <div class="logo-pill"><span class="pulse-dot"></span> SYSTEM ONLINE</div>
     <h1>SEPAXYT</h1>
     <p>Neon VIP Control Panel</p>
   </div>
 
-  <div class="card-outer">
+  <div class="card-outer" id="loginCard">
     <div class="card">
       <div class="card-head">
         <span class="title">ACCESS LOGIN</span>
         <span class="tag">V3.0</span>
+      </div>
+      <div class="status-strip">
+        <span>CLOUD KV: <b>SYNCED</b></span>
+        <span>NODE: <b>SECURE</b></span>
       </div>
       <div class="card-body">
         <label><span>Username</span></label>
@@ -285,12 +306,12 @@ label:first-child{margin-top:0}
         </div>
 
         <div class="opt-row">
-          <label class="toggle-wrap" style="margin:0">
+          <label class="toggle-wrap">
             <input type="checkbox" id="stay">
             <span class="toggle"></span>
             <span>Stay Logged In</span>
           </label>
-          <span class="hint-tag">7D Session</span>
+          <span class="hint-tag">7D SESSION</span>
         </div>
 
         <button class="btn" id="btn" onclick="doLogin()">
@@ -321,6 +342,14 @@ function toast(m,e){
   t.classList.add("show");
   clearTimeout(t._x);
   t._x=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+function shakeCard(){
+  const c=document.getElementById("loginCard");
+  c.classList.remove("shake");
+  void c.offsetWidth;
+  c.classList.add("shake");
+  setTimeout(()=>c.classList.remove("shake"),480);
 }
 
 function toggleP(){
@@ -387,6 +416,7 @@ async function doLogin(){
 
   if(!u||!p){
     btn.disabled=false;btn.classList.remove("loading");txt.textContent="ENTER PANEL";
+    shakeCard();
     return toast("Fill all fields",1);
   }
 
@@ -395,10 +425,12 @@ async function doLogin(){
 
   if(!user){
     btn.disabled=false;btn.classList.remove("loading");txt.textContent="ENTER PANEL";
+    shakeCard();
     return toast("Invalid credentials",1);
   }
   if(user.status!==1){
     btn.disabled=false;btn.classList.remove("loading");txt.textContent="ENTER PANEL";
+    shakeCard();
     return toast("Account banned",1);
   }
 
