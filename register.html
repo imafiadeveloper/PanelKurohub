@@ -2,50 +2,77 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Register</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--g:#00e676;--g2:#00ff88;--gd:#00b359;--bg:#050505;--card:#0e0e0e;--card2:#161616;--txt:#fff;--mut:#8a8a8a;--red:#ff1744;--bd:#1f1f1f}
-body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:20px;position:relative;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 15%,rgba(0,230,118,.18),transparent 45%),radial-gradient(circle at 85% 85%,rgba(0,255,136,.12),transparent 45%);z-index:-1}
+:root{
+  --neon:#00ff9d;--cyan:#00e5ff;--bg:#030508;--glass:rgba(10,16,24,.74);
+  --inp:rgba(6,10,16,.88);--txt:#f2fff9;--mut:#7d919d;--red:#ff2e63
+}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 18px;overflow-x:hidden;position:relative}
+.bg-grid{position:fixed;inset:0;z-index:-3;background-image:linear-gradient(rgba(0,255,157,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at 50% 45%,#000 28%,transparent 78%);animation:gridDrift 18s linear infinite}
+@keyframes gridDrift{0%{background-position:0 0}100%{background-position:42px 42px}}
+.orb{position:fixed;border-radius:50%;filter:blur(75px);z-index:-2;pointer-events:none;opacity:.42}
+.orb-1{width:260px;height:260px;background:var(--neon);top:-80px;left:-90px}
+.orb-2{width:250px;height:250px;background:var(--cyan);bottom:-70px;right:-80px}
+
+.wrap{width:100%;max-width:410px}
 .brand{text-align:center;margin-bottom:22px}
-.brand .logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:38px;letter-spacing:4px;background:linear-gradient(90deg,#00e676,#00ff88,#00e676);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(0,230,118,.5)}
-.brand p{font-size:11px;letter-spacing:5px;color:var(--g);margin-top:4px;text-transform:uppercase;font-weight:600}
-.card{background:rgba(14,14,14,.85);backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:14px 20px;font-family:'Orbitron',sans-serif;font-weight:800;color:#000;font-size:14px;letter-spacing:3px}
-.cb{padding:22px 20px}
-label{display:block;font-size:11px;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
-input{width:100%;padding:13px 16px;background:var(--card2);border:1.5px solid var(--bd);border-radius:12px;color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.3s}
-input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,230,118,.15)}
-.btn{width:100%;padding:15px;background:linear-gradient(90deg,var(--g),var(--gd));border:none;border-radius:12px;color:#000;font-weight:800;font-size:14px;font-family:'Orbitron',sans-serif;letter-spacing:2px;cursor:pointer;margin-top:20px;transition:.3s}
+.brand h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:36px;letter-spacing:5px;background:linear-gradient(90deg,var(--neon),#d9fff0,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(0,255,157,.35))}
+.brand p{font-size:11px;letter-spacing:4px;color:var(--mut);margin-top:5px;text-transform:uppercase;font-weight:500}
+
+.card-outer{border-radius:24px;padding:1.5px;background:linear-gradient(135deg,rgba(0,255,157,.6),rgba(0,229,255,.15),rgba(0,255,157,.4));box-shadow:0 24px 64px rgba(0,0,0,.72)}
+.card{background:var(--glass);backdrop-filter:blur(24px);border-radius:22.5px;overflow:hidden}
+.ch{padding:15px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(90deg,rgba(0,255,157,.1),transparent);font-family:'Orbitron',sans-serif;font-weight:800;font-size:13px;letter-spacing:3px;color:var(--neon)}
+.ch .tag{font-size:9px;color:var(--cyan);padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.08)}
+.cb{padding:22px 22px 24px}
+
+label{display:block;font-size:10.5px;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1.6px;font-weight:600}
+label:first-child{margin-top:0}
+input{width:100%;padding:13px 15px;background:var(--inp);border:1.5px solid rgba(255,255,255,.1);border-radius:13px;color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.25s}
+input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
+
+.btn{width:100%;margin-top:20px;padding:14px;border:none;border-radius:13px;color:#02100a;font-weight:800;font-size:13.5px;font-family:'Orbitron',sans-serif;letter-spacing:2.2px;cursor:pointer;background:linear-gradient(90deg,var(--neon),var(--cyan));box-shadow:0 10px 28px rgba(0,255,157,.3);transition:.2s}
 .btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.6}
-.link{text-align:center;margin-top:16px;font-size:12px;color:var(--mut)}
-.link a{color:var(--g);text-decoration:none;font-weight:600}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--card2);padding:13px 22px;border-radius:12px;font-size:13px;border-left:4px solid var(--g);opacity:0;pointer-events:none;transition:.4s;z-index:9999}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.link{text-align:center;margin-top:16px;font-size:12.5px;color:var(--mut)}
+.link a{color:var(--neon);text-decoration:none;font-weight:600}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(36px);background:rgba(10,18,26,.95);padding:13px 22px;border-radius:13px;font-size:13px;border:1px solid rgba(0,255,157,.3);border-left:4px solid var(--neon);opacity:0;pointer-events:none;transition:.35s;z-index:9999}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{border-left-color:var(--red)}
 </style>
 </head>
 <body>
-<div class="brand"><div class="logo">SEPAXYT</div><p>Register</p></div>
-<div class="card">
-  <div class="ch">CREATE ACCOUNT</div>
-  <div class="cb">
-    <label>Username</label><input id="u" placeholder="Min 4 chars">
-    <label>Password</label><input id="p" type="password" placeholder="Min 6 chars">
-    <label>Confirm Password</label><input id="p2" type="password" placeholder="Retype password">
-    <label>Referral Code</label><input id="r" placeholder="Enter referral code">
-    <button class="btn" id="btn" onclick="doReg()">SIGN UP</button>
-    <div class="link">Have account? <a href="/login">Login Here</a></div>
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="wrap">
+  <div class="brand">
+    <h1>SEPAXYT</h1>
+    <p>Create Reseller Account</p>
+  </div>
+  <div class="card-outer">
+    <div class="card">
+      <div class="ch"><span>REGISTER</span><span class="tag">REFERRAL</span></div>
+      <div class="cb">
+        <label>Username</label><input id="u" placeholder="Min 4 chars">
+        <label>Password</label><input id="p" type="password" placeholder="Min 6 chars">
+        <label>Confirm Password</label><input id="p2" type="password" placeholder="Retype password">
+        <label>Referral Code</label><input id="r" placeholder="Enter referral code">
+        <button class="btn" id="btn" onclick="doReg()">SIGN UP</button>
+        <div class="link">Already have an account? <a href="/login">Login Here</a></div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
 function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
-
 async function kvLoad(){
   try{const r=await fetch("/api/kv");const d=await r.json();
   if(d.users?.length)localStorage.setItem("sx_users",JSON.stringify(d.users));
