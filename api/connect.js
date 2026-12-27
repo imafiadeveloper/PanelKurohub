@@ -18,7 +18,7 @@ function formatExpDate(input) {
   const ms = typeof input === "number" ? input : new Date(input).getTime();
   const dt = new Date(ms + 5.5 * 3600000);
   const p = (n) => String(n).padStart(2, "0");
-  return `${dt.getUTCFullYear()}-${p(dt.getUTCMonth() + 1)}-${p(dt.getUTCDate())}${p(dt.getUTCHours())}:${p(dt.getUTCMinutes())}:${p(dt.getUTCSeconds())}`;
+  return `${dt.getUTCFullYear()}-${p(dt.getUTCMonth() + 1)}-${p(dt.getUTCDate())} ${p(dt.getUTCHours())}:${p(dt.getUTCMinutes())}:${p(dt.getUTCSeconds())}`;
 }
 
 export default async function handler(req, res) {
@@ -36,7 +36,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ status: false, reason: "PASTE YOUR KEY!!" });
   }
 
-  // URL se owner/admin naam nikalna (e.g. /karan/connect -> owner = "karan")
+  // URL se owner/admin naam nikalna (e.g. /kaaldyno/connect -> owner = "kaaldyno")
   const owner = (req.query?.owner || "").trim().toLowerCase();
 
   const srvRaw = await redis(["GET", "sx_server"]);
@@ -48,17 +48,16 @@ export default async function handler(req, res) {
   const keysRaw = await redis(["GET", "sx_keys"]);
   const keys = JSON.parse(keysRaw?.result || "[]");
 
-  const k = keys.find((x) => {
-    const matchKey = x.user_key === user_key && x.game === game;
-    if (!matchKey) return false;
-    // Agar /:owner/connect se request aayi hai, to sirf usi reseller/admin ki key allow hogi
-    if (owner) {
-      return (x.registrator || "").trim().toLowerCase() === owner;
-    }
-    return true;
-  });
-
+  const k = keys.find((x) => x.user_key === user_key && x.game === game);
   if (!k) return res.status(200).json({ status: false, reason: "WRONG KEY!!" });
+
+  if (owner) {
+    const keyOwner = (k.registrator || "").trim().toLowerCase();
+    if (keyOwner && keyOwner !== owner) {
+      return res.status(200).json({ status: false, reason: `KEY NOT FOR ${owner.toUpperCase()}!!` });
+    }
+  }
+
   if (k.status !== 1) return res.status(200).json({ status: false, reason: "KEY BANNED!!" });
 
   let expMs = k.expired_date ? new Date(k.expired_date).getTime() : 0;
