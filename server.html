@@ -5,60 +5,219 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Online System</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --neon:#00ff9d;--cyan:#00e5ff;--bg:#030508;--glass:rgba(10,16,24,.74);
-  --inp:rgba(6,10,16,.88);--txt:#f2fff9;--mut:#7d919d;--red:#ff2e63;--bd:rgba(0,255,157,.18)
+  --neon:#00ff9d;
+  --cyan:#00e5ff;
+  --purple:#a855f7;
+  --red:#ff2e63;
+  --bg:#020407;
+  --glass:rgba(8,14,22,.74);
+  --inp:rgba(5,10,16,.9);
+  --txt:#f2fff9;
+  --mut:#7b909e;
+  --bd:rgba(0,255,157,.2);
 }
-body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:84px;overflow-x:hidden}
-.bg-grid{position:fixed;inset:0;z-index:-3;background-image:linear-gradient(rgba(0,255,157,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);animation:gridDrift 20s linear infinite}
-@keyframes gridDrift{0%{background-position:0 0}100%{background-position:42px 42px}}
-.orb{position:fixed;border-radius:50%;filter:blur(80px);z-index:-2;pointer-events:none;opacity:.36}
-.orb-1{width:260px;height:260px;background:var(--neon);top:-80px;left:-90px}
-.orb-2{width:240px;height:240px;background:var(--cyan);bottom:-60px;right:-80px}
+html,body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+body{padding-bottom:44px}
 
-.top{position:sticky;top:0;z-index:100;background:rgba(5,9,14,.85);backdrop-filter:blur(22px);border-bottom:1px solid rgba(0,255,157,.18);padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
-.top .brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:19px;letter-spacing:4px;background:linear-gradient(90deg,var(--neon),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.top button{background:rgba(0,255,157,.1);border:1px solid rgba(0,255,157,.35);color:var(--neon);font-size:19px;padding:7px 13px;border-radius:11px;cursor:pointer}
+/* === CYBER BACKGROUND === */
+.bg-grid{
+  position:fixed;inset:0;z-index:-4;
+  background-image:
+    linear-gradient(rgba(0,255,157,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse at 50% 35%,#000 28%,transparent 82%);
+  animation:gridDrift 18s linear infinite;
+}
+@keyframes gridDrift{0%{background-position:0 0}100%{background-position:40px 40px}}
+.orb{position:fixed;border-radius:50%;filter:blur(85px);z-index:-3;pointer-events:none;opacity:.38;animation:orbFloat 12s ease-in-out infinite alternate}
+.orb-1{width:290px;height:290px;background:var(--neon);top:-90px;left:-100px}
+.orb-2{width:270px;height:270px;background:var(--cyan);bottom:-70px;right:-90px;animation-delay:-4s}
+.orb-3{width:210px;height:210px;background:var(--purple);top:45%;left:55%;opacity:.16;animation-delay:-7s}
+@keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(24px,22px) scale(1.12)}}
+.scanlines{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px);
+}
 
-.drawer{position:fixed;top:0;left:-300px;width:285px;height:100%;background:rgba(7,12,18,.97);backdrop-filter:blur(24px);z-index:1000;transition:.38s cubic-bezier(.22,1,.36,1);padding:22px 0;border-right:1px solid var(--bd);overflow-y:auto}
-.drawer.open{left:0;box-shadow:20px 0 60px rgba(0,0,0,.85)}
-.drawer .db{padding:0 22px 18px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:21px;letter-spacing:4px;background:linear-gradient(90deg,var(--neon),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
-.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 22px;color:#dff7ec;text-decoration:none;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:.2s;font-weight:500}
+/* === TOP BAR === */
+.top{
+  position:sticky;top:0;z-index:100;
+  background:rgba(4,8,14,.78);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(0,255,157,.18);
+  padding:13px 18px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.top-left{display:flex;align-items:center;gap:10px}
+.brand{
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:19px;letter-spacing:4px;
+  background:linear-gradient(90deg,var(--neon),#e6fff5,var(--cyan));
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;
+  filter:drop-shadow(0 0 14px rgba(0,255,157,.4));
+}
+@keyframes shine{to{background-position:220% center}}
+.live-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:99px;
+  font-size:9px;font-weight:700;letter-spacing:1.4px;
+  color:var(--neon);background:rgba(0,255,157,.1);border:1px solid rgba(0,255,157,.32);
+}
+.live-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+.menu-btn{
+  width:42px;height:40px;border-radius:12px;cursor:pointer;
+  background:rgba(0,255,157,.09);border:1px solid rgba(0,255,157,.35);
+  color:var(--neon);font-size:19px;display:flex;align-items:center;justify-content:center;
+  transition:.22s;
+}
+.menu-btn:active{transform:scale(.9)}
+
+/* === DRAWER === */
+.drawer{
+  position:fixed;top:0;left:-300px;width:288px;height:100%;
+  background:rgba(5,10,16,.97);backdrop-filter:blur(26px);
+  z-index:1000;transition:.38s cubic-bezier(.22,1,.36,1);
+  padding:22px 0;border-right:1px solid var(--bd);overflow-y:auto;
+}
+.drawer.open{left:0;box-shadow:24px 0 70px rgba(0,0,0,.9)}
+.drawer .db{
+  padding:0 22px 18px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:21px;letter-spacing:4px;
+  background:linear-gradient(90deg,var(--neon),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px;
+}
+.drawer a,.drawer .mi{
+  display:flex;align-items:center;gap:12px;padding:14px 22px;color:#dff7ec;
+  text-decoration:none;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.04);
+  cursor:pointer;transition:.2s;font-weight:500;
+}
 .drawer a:hover,.drawer .mi:hover{background:rgba(0,255,157,.09);color:var(--neon);padding-left:28px}
 .drawer .lo{color:var(--red)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:900;opacity:0;pointer-events:none;transition:.3s}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(5px);z-index:900;opacity:0;pointer-events:none;transition:.3s}
 .ov.show{opacity:1;pointer-events:auto}
 
-.ctn{max-width:760px;margin:0 auto;padding:18px}
-.card-outer{border-radius:20px;padding:1.2px;background:linear-gradient(135deg,rgba(0,255,157,.45),rgba(0,229,255,.12),rgba(0,255,157,.28));margin-bottom:18px;box-shadow:0 16px 42px rgba(0,0,0,.55)}
-.card{background:var(--glass);backdrop-filter:blur(20px);border-radius:18.8px;overflow:hidden}
-.ch{padding:13px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(90deg,rgba(0,255,157,.1),transparent);font-family:'Orbitron',sans-serif;font-weight:800;color:var(--neon);font-size:12px;letter-spacing:2.5px}
-.ch .badge{padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.1);color:var(--cyan);font-size:9.5px;letter-spacing:1.5px}
-.cb{padding:18px}
+/* === CONTAINER === */
+.ctn{max-width:760px;margin:0 auto;padding:18px 16px;animation:fadeUp .65s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-.st{margin-bottom:14px;font-size:12px;color:var(--mut);line-height:1.8;background:var(--inp);padding:12px 14px;border-radius:12px;border-left:3px solid var(--neon)}
-.st b{color:var(--neon)}
-.tr{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:500}
-.tr:last-of-type{border:none}
+/* === STATUS HERO === */
+.hero-outer{
+  border-radius:22px;padding:1.4px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(0,255,157,.65),rgba(0,229,255,.22),rgba(168,85,247,.34));
+  box-shadow:0 18px 46px rgba(0,0,0,.58),0 0 32px rgba(0,255,157,.1);
+}
+.hero{
+  background:linear-gradient(145deg,rgba(10,18,28,.9),rgba(6,11,18,.92));
+  border-radius:20.6px;padding:18px 20px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;top:0;left:-80%;width:60%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--neon),var(--cyan),transparent);
+  animation:beam 3.6s linear infinite;
+}
+@keyframes beam{0%{left:-70%}100%{left:125%}}
+.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.h-item .lb{font-size:9.5px;color:var(--mut);letter-spacing:1.3px;text-transform:uppercase;font-weight:600}
+.h-item .vl{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900;color:var(--neon);margin-top:4px;text-shadow:0 0 12px rgba(0,255,157,.4)}
+.h-item .vl.off{color:var(--red);text-shadow:0 0 12px rgba(255,46,99,.45)}
+.h-item .vl.cyan{color:var(--cyan);font-size:13px;word-break:break-word;text-shadow:0 0 12px rgba(0,229,255,.4)}
 
-.sw{position:relative;width:48px;height:26px}
+/* === SECTION CARD === */
+.card-outer{
+  border-radius:21px;padding:1.2px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(0,255,157,.42),rgba(0,229,255,.12),rgba(0,255,157,.22));
+  box-shadow:0 16px 40px rgba(0,0,0,.52);
+}
+.card{background:var(--glass);backdrop-filter:blur(22px);border-radius:19.8px;overflow:hidden}
+.ch{
+  padding:13px 18px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(90deg,rgba(0,255,157,.1),transparent);
+  font-family:'Orbitron',sans-serif;font-weight:800;color:var(--neon);font-size:11.5px;letter-spacing:2.4px;
+}
+.ch .badge{
+  padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.35);
+  background:rgba(0,229,255,.1);color:var(--cyan);font-size:9px;letter-spacing:1.4px;
+}
+.cb{padding:16px}
+
+/* === MASTER ACTIONS === */
+.master-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.m-btn{
+  padding:9px 10px;border-radius:10px;cursor:pointer;
+  font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;
+  border:1px solid rgba(0,255,157,.32);background:rgba(0,255,157,.08);color:var(--neon);
+  transition:.2s;
+}
+.m-btn:hover{background:rgba(0,255,157,.18)}
+.m-btn.off{border-color:rgba(255,46,99,.35);background:rgba(255,46,99,.09);color:#ff6b8b}
+.m-btn.off:hover{background:rgba(255,46,99,.2);color:#fff}
+
+/* === TOGGLE GRID === */
+.t-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(max-width:420px){.t-grid{grid-template-columns:1fr}}
+.t-card{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:13px 14px;border-radius:14px;
+  background:rgba(6,12,20,.88);border:1px solid rgba(255,255,255,.09);
+  transition:.25s;
+}
+.t-card.on{
+  border-color:rgba(0,255,157,.45);
+  background:linear-gradient(135deg,rgba(0,255,157,.12),rgba(6,12,20,.9));
+  box-shadow:0 0 18px rgba(0,255,157,.12);
+}
+.t-name{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#e6f6ef}
+.t-card.on .t-name{color:var(--neon)}
+
+.sw{position:relative;width:46px;height:25px;flex-shrink:0}
 .sw input{opacity:0;width:0;height:0}
-.sl{position:absolute;inset:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);border-radius:30px;cursor:pointer;transition:.28s}
-.sl:before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#cde0ea;border-radius:50%;transition:.28s cubic-bezier(.4,0,.2,1)}
-.sw input:checked+.sl{background:rgba(0,255,157,.22);border-color:var(--neon);box-shadow:0 0 14px rgba(0,255,157,.3)}
-.sw input:checked+.sl:before{transform:translateX(22px);background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.sl{position:absolute;inset:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:30px;cursor:pointer;transition:.26s}
+.sl:before{content:"";position:absolute;height:17px;width:17px;left:3px;bottom:3px;background:#cde0ea;border-radius:50%;transition:.26s cubic-bezier(.4,0,.2,1)}
+.sw input:checked+.sl{background:rgba(0,255,157,.24);border-color:var(--neon);box-shadow:0 0 14px rgba(0,255,157,.32)}
+.sw input:checked+.sl:before{transform:translateX(21px);background:var(--neon);box-shadow:0 0 8px var(--neon)}
 
-label{display:block;font-size:10.5px;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
-input[type=text],textarea{width:100%;padding:13px 15px;background:var(--inp);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.25s}
+/* === ONLINE ROW === */
+.on-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:13px 15px;border-radius:14px;
+  background:rgba(6,12,20,.88);border:1px solid rgba(0,255,157,.22);margin-bottom:12px;
+}
+.on-row span{font-size:13.5px;font-weight:600}
+
+label{display:block;font-size:10.5px;color:var(--mut);margin:10px 0 6px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+input[type=text],textarea{
+  width:100%;padding:13px 15px;background:var(--inp);
+  border:1.5px solid rgba(255,255,255,.1);border-radius:13px;
+  color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.25s;
+}
 input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
-textarea{resize:vertical;min-height:66px}
-.btn{width:100%;padding:14px;border:none;border-radius:13px;color:#02100a;font-weight:800;font-size:13px;font-family:'Orbitron',sans-serif;letter-spacing:2px;cursor:pointer;margin-top:16px;background:linear-gradient(90deg,var(--neon),var(--cyan));box-shadow:0 8px 26px rgba(0,255,157,.28);transition:.2s}
+textarea{resize:vertical;min-height:74px}
+
+.btn{
+  width:100%;padding:14px;border:none;border-radius:13px;color:#02100a;
+  font-weight:800;font-size:12.5px;font-family:'Orbitron',sans-serif;letter-spacing:2.2px;
+  cursor:pointer;margin-top:15px;
+  background:linear-gradient(90deg,var(--neon),var(--cyan));
+  box-shadow:0 8px 26px rgba(0,255,157,.28);transition:.2s;
+}
+.btn:hover{box-shadow:0 10px 32px rgba(0,255,157,.42)}
 .btn:active{transform:scale(.97)}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(36px);background:rgba(10,18,26,.95);padding:13px 22px;border-radius:13px;font-size:13px;border:1px solid rgba(0,255,157,.3);border-left:4px solid var(--neon);opacity:0;pointer-events:none;transition:.35s;z-index:9999}
+/* === TOAST === */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(36px);
+  background:rgba(8,15,24,.96);padding:12px 22px;border-radius:13px;font-size:13px;
+  border:1px solid rgba(0,255,157,.32);border-left:4px solid var(--neon);
+  opacity:0;pointer-events:none;transition:.35s;z-index:9999;
+}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{border-left-color:var(--red)}
 </style>
@@ -67,56 +226,98 @@ textarea{resize:vertical;min-height:66px}
 <div class="bg-grid"></div>
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="scanlines"></div>
 
-<div class="top"><div class="brand">SEPAXYT</div><button onclick="openD()">☰</button></div>
+<div class="top">
+  <div class="top-left">
+    <div class="brand">SEPAXYT</div>
+    <span class="live-pill"><span class="dot"></span>SYSTEM</span>
+  </div>
+  <button class="menu-btn" onclick="openD()" aria-label="Menu">☰</button>
+</div>
+
 <div class="drawer" id="drawer"><div class="db">SEPAXYT</div><div id="menu"></div></div>
 <div class="ov" id="ov" onclick="closeD()"></div>
 
 <div class="ctn">
-  <div class="card-outer">
-    <div class="card">
-      <div class="ch"><span>SERVER TOGGLES</span><span class="badge">LIVE</span></div>
-      <div class="cb">
-        <div class="st" id="stTxt"></div>
-        <div class="tr"><span>🎯 ESP</span><label class="sw"><input type="checkbox" id="esp"><span class="sl"></span></label></div>
-        <div class="tr"><span>📦 Items</span><label class="sw"><input type="checkbox" id="items"><span class="sl"></span></label></div>
-        <div class="tr"><span>🎯 Aim-Bot</span><label class="sw"><input type="checkbox" id="aimbot"><span class="sl"></span></label></div>
-        <div class="tr"><span>🔇 Silent Aim</span><label class="sw"><input type="checkbox" id="silentaim"><span class="sl"></span></label></div>
-        <div class="tr"><span>🔫 Bullet Track</span><label class="sw"><input type="checkbox" id="bullettrack"><span class="sl"></span></label></div>
-        <div class="tr"><span>🧠 Memory</span><label class="sw"><input type="checkbox" id="memory"><span class="sl"></span></label></div>
-        <div class="tr"><span>💬 Floating Texts</span><label class="sw"><input type="checkbox" id="floatingtexts"><span class="sl"></span></label></div>
-        <div class="tr"><span>⚙️ Settings</span><label class="sw"><input type="checkbox" id="settings"><span class="sl"></span></label></div>
-        <button class="btn" onclick="updSrv()">UPDATE SERVER</button>
+  <!-- LIVE STATUS HERO -->
+  <div class="hero-outer">
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="h-item">
+          <div class="lb">Server</div>
+          <div class="vl" id="heroStat">ON</div>
+        </div>
+        <div class="h-item">
+          <div class="lb">Active Mods</div>
+          <div class="vl" id="heroCount">0 / 8</div>
+        </div>
+        <div class="h-item">
+          <div class="lb">Mod Name</div>
+          <div class="vl cyan" id="heroMod">-</div>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- SERVER TOGGLES -->
+  <div class="card-outer">
+    <div class="card">
+      <div class="ch"><span>SERVER TOGGLES</span><span class="badge">LIVE</span></div>
+      <div class="cb">
+        <div class="master-row">
+          <button type="button" class="m-btn" onclick="setAll(true)">⚡ ENABLE ALL</button>
+          <button type="button" class="m-btn off" onclick="setAll(false)">⛔ DISABLE ALL</button>
+        </div>
+
+        <div class="t-grid" id="tGrid">
+          <div class="t-card" data-k="esp"><span class="t-name">🎯 ESP</span><label class="sw"><input type="checkbox" id="esp" onchange="syncCard(this)"><span class="sl"></span></label></div>
+          <div class="t-card" data-k="items"><span class="t-name">📦 Items</span><label class="sw"><input type="checkbox" id="items" onchange="syncCard(this)"><span class="sl"></span></label></div>
+          <div class="t-card" data-k="aimbot"><span class="t-name">🎯 Aim-Bot</span><label class="sw"><input type="checkbox" id="aimbot" onchange="syncCard(this)"><span class="sl"></span></label></div>
+          <div class="t-card" data-k="silentaim"><span class="t-name">🔇 Silent Aim</span><label class="sw"><input type="checkbox" id="silentaim" onchange="syncCard(this)"><span class="sl"></span></label></div>
+          <div class="t-card" data-k="bullettrack"><span class="t-name">🔫 Bullet Track</span><label class="sw"><input type="checkbox" id="bullettrack" onchange="syncCard(this)"><span class="sl"></span></label></div>
+          <div class="t-card" data-k="memory"><span class="t-name">🧠 Memory</span><label class="sw"><input type="checkbox" id="memory" onchange="syncCard(this)"><span class="sl"></span></label></div>
+          <div class="t-card" data-k="floatingtexts"><span class="t-name">💬 Floating Texts</span><label class="sw"><input type="checkbox" id="floatingtexts" onchange="syncCard(this)"><span class="sl"></span></label></div>
+          <div class="t-card" data-k="settings"><span class="t-name">⚙️ Settings</span><label class="sw"><input type="checkbox" id="settings" onchange="syncCard(this)"><span class="sl"></span></label></div>
+        </div>
+
+        <button class="btn" onclick="updSrv()">⚡ UPDATE SERVER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANGE MOD NAME -->
   <div class="card-outer">
     <div class="card">
       <div class="ch"><span>CHANGE MOD NAME</span><span class="badge">BRAND</span></div>
       <div class="cb">
         <label>Current: <b id="curMod" style="color:var(--neon)"></b></label>
         <input id="modname" type="text" placeholder="Enter new mod name">
-        <button class="btn" onclick="updMod()">UPDATE MOD NAME</button>
+        <button class="btn" onclick="updMod()">💾 UPDATE MOD NAME</button>
       </div>
     </div>
   </div>
 
+  <!-- OFFLINE MODE -->
   <div class="card-outer">
     <div class="card">
       <div class="ch"><span>OFFLINE MODE</span><span class="badge">STATUS</span></div>
       <div class="cb">
-        <label>Current: <b id="curStat" style="color:var(--neon)"></b></label>
-        <div class="tr"><span>🌐 Online Server</span><label class="sw"><input type="checkbox" id="online"><span class="sl"></span></label></div>
+        <div class="on-row">
+          <span>🌐 Online Server (<b id="curStat" style="color:var(--neon)">ON</b>)</span>
+          <label class="sw"><input type="checkbox" id="online"><span class="sl"></span></label>
+        </div>
         <label>Offline Message</label>
         <textarea id="offmsg" placeholder="Enter server off message"></textarea>
-        <button class="btn" onclick="updOff()">UPDATE STATUS</button>
+        <button class="btn" onclick="updOff()">🚀 UPDATE STATUS</button>
       </div>
     </div>
   </div>
 </div>
 
 <script>
+const TOGGLE_KEYS=["esp","items","aimbot","silentaim","bullettrack","memory","floatingtexts","settings"];
 function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
 const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
 if(!ses)location.href="/login";
@@ -128,7 +329,7 @@ if(d.users?.length)localStorage.setItem("sx_users",JSON.stringify(d.users));
 if(d.server)localStorage.setItem("sx_server",JSON.stringify(d.server));}catch(e){}}
 async function kvSave(k,v){try{await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,value:v})});}catch(e){}}
 
-let s;
+let s={};
 async function init(){
   await kvLoad();
   const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
@@ -144,21 +345,61 @@ async function init(){
   s=JSON.parse(localStorage.getItem("sx_server")||"{}");
   load();
 }
+
+function syncCard(inp){
+  const card=inp.closest(".t-card");
+  if(card) card.classList.toggle("on",inp.checked);
+  updateHeroCount();
+}
+
+function updateHeroCount(){
+  const onCount=TOGGLE_KEYS.filter(k=>document.getElementById(k).checked).length;
+  document.getElementById("heroCount").textContent=`${onCount} / ${TOGGLE_KEYS.length}`;
+}
+
+function setAll(val){
+  TOGGLE_KEYS.forEach(k=>{
+    const el=document.getElementById(k);
+    el.checked=val;
+    const card=el.closest(".t-card");
+    if(card) card.classList.toggle("on",val);
+  });
+  updateHeroCount();
+  toast(val?"All enabled (press Update)":"All disabled (press Update)");
+}
+
 function load(){
-  ["esp","items","aimbot","silentaim","bullettrack","memory","floatingtexts","settings"].forEach(k=>document.getElementById(k).checked=!!s[k]);
+  TOGGLE_KEYS.forEach(k=>{
+    const el=document.getElementById(k);
+    el.checked=!!s[k];
+    const card=el.closest(".t-card");
+    if(card) card.classList.toggle("on",!!s[k]);
+  });
+  const mod=s.modname||"-";
+  const st=(s.status||"off").toUpperCase();
+  const isOn=st==="ON";
+
   document.getElementById("modname").value=s.modname||"";
   document.getElementById("offmsg").value=s.offlineMsg||"";
-  document.getElementById("curMod").textContent=s.modname||"-";
-  document.getElementById("curStat").textContent=(s.status||"off").toUpperCase();
-  document.getElementById("online").checked=s.status==="on";
-  document.getElementById("stTxt").innerHTML=`Current: <b>ESP - ${s.esp?"ON":"OFF"} • Items - ${s.items?"ON":"OFF"} • Aim - ${s.aimbot?"ON":"OFF"} • Silent - ${s.silentaim?"ON":"OFF"} • Bullet - ${s.bullettrack?"ON":"OFF"} • Memory - ${s.memory?"ON":"OFF"} • Floating - ${s.floatingtexts?"ON":"OFF"} • Settings - ${s.settings?"ON":"OFF"}</b>`;
+  document.getElementById("curMod").textContent=mod;
+  document.getElementById("heroMod").textContent=mod;
+  document.getElementById("curStat").textContent=st;
+  document.getElementById("curStat").style.color=isOn?"var(--neon)":"var(--red)";
+
+  const hStat=document.getElementById("heroStat");
+  hStat.textContent=st;
+  hStat.classList.toggle("off",!isOn);
+  document.getElementById("online").checked=isOn;
+  updateHeroCount();
 }
+
 async function updSrv(){
-  ["esp","items","aimbot","silentaim","bullettrack","memory","floatingtexts","settings"].forEach(k=>s[k]=document.getElementById(k).checked);
+  TOGGLE_KEYS.forEach(k=>s[k]=document.getElementById(k).checked);
   localStorage.setItem("sx_server",JSON.stringify(s));
   await kvSave("sx_server",s);
   load(); toast("Server updated ✅");
 }
+
 async function updMod(){
   const n=document.getElementById("modname").value.trim();
   if(!n)return toast("Enter mod name",1);
@@ -166,6 +407,7 @@ async function updMod(){
   await kvSave("sx_server",s);
   load(); toast("Mod name updated ✅");
 }
+
 async function updOff(){
   s.status=document.getElementById("online").checked?"on":"off";
   s.offlineMsg=document.getElementById("offmsg").value.trim();
