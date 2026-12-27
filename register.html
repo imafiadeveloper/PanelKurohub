@@ -9,39 +9,108 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --neon:#00ff9d;--cyan:#00e5ff;--bg:#030508;--glass:rgba(10,16,24,.74);
-  --inp:rgba(6,10,16,.88);--txt:#f2fff9;--mut:#7d919d;--red:#ff2e63
+  --neon:#00ff9d;--cyan:#00e5ff;--bg:#030508;--glass:rgba(10,16,24,.78);
+  --inp:rgba(6,10,16,.9);--txt:#f2fff9;--mut:#7d919d;--red:#ff2e63
 }
-body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 18px;overflow-x:hidden;position:relative}
-.bg-grid{position:fixed;inset:0;z-index:-3;background-image:linear-gradient(rgba(0,255,157,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at 50% 45%,#000 28%,transparent 78%);animation:gridDrift 18s linear infinite}
+body{
+  font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;padding:22px 18px;overflow-x:hidden;position:relative
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:-3;
+  background-image:linear-gradient(rgba(0,255,157,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(ellipse at 50% 45%,#000 28%,transparent 78%);
+  animation:gridDrift 18s linear infinite
+}
 @keyframes gridDrift{0%{background-position:0 0}100%{background-position:42px 42px}}
 .orb{position:fixed;border-radius:50%;filter:blur(75px);z-index:-2;pointer-events:none;opacity:.42}
 .orb-1{width:260px;height:260px;background:var(--neon);top:-80px;left:-90px}
 .orb-2{width:250px;height:250px;background:var(--cyan);bottom:-70px;right:-80px}
 
-.wrap{width:100%;max-width:410px}
+.wrap{width:100%;max-width:420px}
 .brand{text-align:center;margin-bottom:22px}
-.brand h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:36px;letter-spacing:5px;background:linear-gradient(90deg,var(--neon),#d9fff0,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(0,255,157,.35))}
+.brand h1{
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:36px;letter-spacing:5px;
+  background:linear-gradient(90deg,var(--neon),#d9fff0,var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 20px rgba(0,255,157,.35))
+}
 .brand p{font-size:11px;letter-spacing:4px;color:var(--mut);margin-top:5px;text-transform:uppercase;font-weight:500}
 
-.card-outer{border-radius:24px;padding:1.5px;background:linear-gradient(135deg,rgba(0,255,157,.6),rgba(0,229,255,.15),rgba(0,255,157,.4));box-shadow:0 24px 64px rgba(0,0,0,.72)}
+.card-outer{
+  border-radius:24px;padding:1.5px;
+  background:linear-gradient(135deg,rgba(0,255,157,.65),rgba(0,229,255,.18),rgba(0,255,157,.45));
+  box-shadow:0 24px 64px rgba(0,0,0,.78)
+}
 .card{background:var(--glass);backdrop-filter:blur(24px);border-radius:22.5px;overflow:hidden}
-.ch{padding:15px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(90deg,rgba(0,255,157,.1),transparent);font-family:'Orbitron',sans-serif;font-weight:800;font-size:13px;letter-spacing:3px;color:var(--neon)}
-.ch .tag{font-size:9px;color:var(--cyan);padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.08)}
+.ch{
+  padding:15px 22px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(90deg,rgba(0,255,157,.12),transparent);
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:13px;letter-spacing:3px;color:var(--neon)
+}
+.ch .tag{
+  font-size:9px;color:var(--cyan);padding:3px 9px;border-radius:6px;
+  border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.08)
+}
 .cb{padding:22px 22px 24px}
 
-label{display:block;font-size:10.5px;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1.6px;font-weight:600}
+label{
+  display:block;font-size:10.5px;color:var(--mut);margin:13px 0 6px;
+  text-transform:uppercase;letter-spacing:1.6px;font-weight:600
+}
 label:first-child{margin-top:0}
-input{width:100%;padding:13px 15px;background:var(--inp);border:1.5px solid rgba(255,255,255,.1);border-radius:13px;color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.25s}
+.inp-wrap{position:relative}
+input{
+  width:100%;padding:13px 15px;background:var(--inp);
+  border:1.5px solid rgba(255,255,255,.1);border-radius:13px;
+  color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.25s
+}
 input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
+.eye{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--mut);font-size:12px;cursor:pointer;padding:4px 6px;font-weight:600
+}
+.eye:hover{color:var(--neon)}
+.hint{font-size:10.5px;color:var(--mut);margin-top:5px}
+.hint span{color:var(--cyan);word-break:break-all}
 
-.btn{width:100%;margin-top:20px;padding:14px;border:none;border-radius:13px;color:#02100a;font-weight:800;font-size:13.5px;font-family:'Orbitron',sans-serif;letter-spacing:2.2px;cursor:pointer;background:linear-gradient(90deg,var(--neon),var(--cyan));box-shadow:0 10px 28px rgba(0,255,157,.3);transition:.2s}
+.btn{
+  width:100%;margin-top:20px;padding:14px;border:none;border-radius:13px;
+  color:#02100a;font-weight:800;font-size:13.5px;font-family:'Orbitron',sans-serif;
+  letter-spacing:2.2px;cursor:pointer;background:linear-gradient(90deg,var(--neon),var(--cyan));
+  box-shadow:0 10px 28px rgba(0,255,157,.3);transition:.2s
+}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.65;cursor:not-allowed}
+.btn-sec{
+  width:100%;margin-top:10px;padding:12px;border:1px solid rgba(0,229,255,.35);
+  border-radius:13px;background:rgba(0,229,255,.08);color:var(--cyan);
+  font-family:'Orbitron',sans-serif;font-size:11.5px;letter-spacing:1.5px;cursor:pointer;font-weight:700
+}
 .link{text-align:center;margin-top:16px;font-size:12.5px;color:var(--mut)}
 .link a{color:var(--neon);text-decoration:none;font-weight:600}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(36px);background:rgba(10,18,26,.95);padding:13px 22px;border-radius:13px;font-size:13px;border:1px solid rgba(0,255,157,.3);border-left:4px solid var(--neon);opacity:0;pointer-events:none;transition:.35s;z-index:9999}
+.success-box{display:none;text-align:center}
+.success-badge{
+  display:inline-block;padding:6px 14px;border-radius:999px;font-size:10.5px;
+  font-family:'Orbitron',sans-serif;letter-spacing:2px;
+  color:var(--neon);border:1px solid rgba(0,255,157,.4);background:rgba(0,255,157,.1);margin-bottom:14px
+}
+.api-box{
+  margin-top:14px;padding:12px;border-radius:12px;
+  background:rgba(0,0,0,.45);border:1px dashed rgba(0,229,255,.45);
+  font-size:11.5px;color:var(--cyan);word-break:break-all;font-family:monospace
+}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(36px);
+  background:rgba(10,18,26,.95);padding:13px 22px;border-radius:13px;font-size:13px;
+  border:1px solid rgba(0,255,157,.3);border-left:4px solid var(--neon);
+  opacity:0;pointer-events:none;transition:.35s;z-index:9999;white-space:nowrap
+}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{border-left-color:var(--red)}
 </style>
@@ -56,50 +125,156 @@ input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
     <h1>SEPAXYT</h1>
     <p>Create Reseller Account</p>
   </div>
+
   <div class="card-outer">
     <div class="card">
       <div class="ch"><span>REGISTER</span><span class="tag">REFERRAL</span></div>
       <div class="cb">
-        <label>Username</label><input id="u" placeholder="Min 4 chars">
-        <label>Password</label><input id="p" type="password" placeholder="Min 6 chars">
-        <label>Confirm Password</label><input id="p2" type="password" placeholder="Retype password">
-        <label>Referral Code</label><input id="r" placeholder="Enter referral code">
-        <button class="btn" id="btn" onclick="doReg()">SIGN UP</button>
-        <div class="link">Already have an account? <a href="/login">Login Here</a></div>
+        <div id="formBox">
+          <label>Username</label>
+          <input id="u" placeholder="e.g. karan (min 4 chars)" autocomplete="off" oninput="previewUrl()">
+          <div class="hint" id="urlPreview">Your API: <span>sepax-xyz.vercel.app/username/connect</span></div>
+
+          <label>Password</label>
+          <div class="inp-wrap">
+            <input id="p" type="password" placeholder="Min 6 chars">
+            <button type="button" class="eye" onclick="toggleEye('p', this)">SHOW</button>
+          </div>
+
+          <label>Confirm Password</label>
+          <div class="inp-wrap">
+            <input id="p2" type="password" placeholder="Retype password">
+            <button type="button" class="eye" onclick="toggleEye('p2', this)">SHOW</button>
+          </div>
+
+          <label>Referral Code</label>
+          <input id="r" placeholder="Enter referral code" autocomplete="off">
+
+          <button class="btn" id="btn" onclick="doReg()">SIGN UP</button>
+          <div class="link">Already have an account? <a href="/">Login Here</a></div>
+        </div>
+
+        <div class="success-box" id="okBox">
+          <div class="success-badge">ACCOUNT CREATED</div>
+          <p style="font-size:13px;color:var(--mut)">Welcome, <b id="okUser" style="color:var(--txt)"></b>! Your personal loader API URL is ready:</p>
+          <div class="api-box" id="okApi"></div>
+          <button type="button" class="btn-sec" onclick="copyApi()">COPY API URL</button>
+          <button type="button" class="btn" onclick="location.href='/'">GO TO LOGIN</button>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
-async function kvLoad(){
-  try{const r=await fetch("/api/kv");const d=await r.json();
-  if(d.users?.length)localStorage.setItem("sx_users",JSON.stringify(d.users));
-  if(d.refs?.length)localStorage.setItem("sx_ref",JSON.stringify(d.refs));}catch(e){}
+function toast(m, e){
+  let t = document.querySelector(".toast") || Object.assign(document.body.appendChild(document.createElement("div")), {className:"toast"});
+  t.textContent = m;
+  t.classList.toggle("err", !!e);
+  t.classList.add("show");
+  clearTimeout(t._x);
+  t._x = setTimeout(() => t.classList.remove("show"), 2600);
 }
-async function kvSave(k,v){try{await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,value:v})});}catch(e){}}
+
+function toggleEye(id, btn){
+  const el = document.getElementById(id);
+  const show = el.type === "password";
+  el.type = show ? "text" : "password";
+  btn.textContent = show ? "HIDE" : "SHOW";
+}
+
+function cleanUser(v){
+  return v.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+}
+
+function previewUrl(){
+  const raw = document.getElementById("u").value;
+  const c = cleanUser(raw);
+  const span = document.querySelector("#urlPreview span");
+  span.textContent = `${location.host}/${c || "username"}/connect`;
+}
+
+// URL me ?ref=CODE ho to auto fill
+(function(){
+  const ref = new URLSearchParams(location.search).get("ref");
+  if(ref) document.getElementById("r").value = ref.trim();
+  previewUrl();
+})();
+
+async function kvLoad(){
+  try{
+    const r = await fetch("/api/kv");
+    const d = await r.json();
+    if(Array.isArray(d.users)) localStorage.setItem("sx_users", JSON.stringify(d.users));
+    if(Array.isArray(d.refs)) localStorage.setItem("sx_ref", JSON.stringify(d.refs));
+  }catch(e){}
+}
+
+async function kvSave(k, v){
+  await fetch("/api/kv", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({key:k, value:v})
+  });
+}
+
+function copyApi(){
+  const txt = document.getElementById("okApi").textContent;
+  navigator.clipboard.writeText(txt).then(() => toast("API URL Copied!"));
+}
 
 async function doReg(){
-  const b=document.getElementById("btn"); b.disabled=true; b.textContent="CREATING...";
+  const b = document.getElementById("btn");
+  b.disabled = true; b.textContent = "CREATING...";
   await kvLoad();
-  const u=document.getElementById("u").value.trim(), p=document.getElementById("p").value.trim(), p2=document.getElementById("p2").value.trim(), r=document.getElementById("r").value.trim();
-  if(!u||!p||!p2||!r){b.disabled=false;b.textContent="SIGN UP";return toast("Fill all fields",1);}
-  if(u.length<4){b.disabled=false;b.textContent="SIGN UP";return toast("Username min 4",1);}
-  if(p.length<6){b.disabled=false;b.textContent="SIGN UP";return toast("Password min 6",1);}
-  if(p!==p2){b.disabled=false;b.textContent="SIGN UP";return toast("Passwords not match",1);}
-  const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
-  if(users.some(x=>x.username===u)){b.disabled=false;b.textContent="SIGN UP";return toast("Username taken",1);}
-  const refs=JSON.parse(localStorage.getItem("sx_ref")||"[]");
-  const ref=refs.find(x=>x.code===r&&!x.used_by);
-  if(!ref){b.disabled=false;b.textContent="SIGN UP";return toast("Invalid referral",1);}
-  users.push({id:Date.now(),username:u,password:p,fullname:"",level:2,status:1,saldo:ref.set_saldo||0,uplink:ref.created_by,expiry:Date.now()+30*86400000});
-  ref.used_by=u;
-  localStorage.setItem("sx_users",JSON.stringify(users));
-  localStorage.setItem("sx_ref",JSON.stringify(refs));
-  await kvSave("sx_users",users); await kvSave("sx_ref",refs);
-  toast("Register success 🎉");
-  setTimeout(()=>location.href="/login",700);
+
+  const u = cleanUser(document.getElementById("u").value);
+  const p = document.getElementById("p").value.trim();
+  const p2 = document.getElementById("p2").value.trim();
+  const r = document.getElementById("r").value.trim();
+
+  if(!u || !p || !p2 || !r){ b.disabled=false; b.textContent="SIGN UP"; return toast("Fill all fields", 1); }
+  if(u.length < 4){ b.disabled=false; b.textContent="SIGN UP"; return toast("Username min 4 chars", 1); }
+  if(p.length < 6){ b.disabled=false; b.textContent="SIGN UP"; return toast("Password min 6 chars", 1); }
+  if(p !== p2){ b.disabled=false; b.textContent="SIGN UP"; return toast("Passwords do not match", 1); }
+
+  const users = JSON.parse(localStorage.getItem("sx_users") || "[]");
+  if(users.some(x => (x.username || "").toLowerCase() === u)){
+    b.disabled=false; b.textContent="SIGN UP"; return toast("Username already taken", 1);
+  }
+
+  const refs = JSON.parse(localStorage.getItem("sx_ref") || "[]");
+  const ref = refs.find(x => x.code === r && !x.used_by);
+  if(!ref){ b.disabled=false; b.textContent="SIGN UP"; return toast("Invalid or used referral", 1); }
+
+  users.push({
+    id: Date.now(),
+    username: u,
+    password: p,
+    fullname: "",
+    level: 2,
+    status: 1,
+    saldo: Number(ref.set_saldo) || 0,
+    uplink: ref.created_by || "CHAUDHARY",
+    expiry: Date.now() + 30 * 86400000
+  });
+  ref.used_by = u;
+
+  localStorage.setItem("sx_users", JSON.stringify(users));
+  localStorage.setItem("sx_ref", JSON.stringify(refs));
+
+  try{
+    await kvSave("sx_users", users);
+    await kvSave("sx_ref", refs);
+  }catch(e){
+    b.disabled=false; b.textContent="SIGN UP"; return toast("Server save failed, retry", 1);
+  }
+
+  document.getElementById("formBox").style.display = "none";
+  document.getElementById("okBox").style.display = "block";
+  document.getElementById("okUser").textContent = u;
+  document.getElementById("okApi").textContent = `${location.origin}/${u}/connect`;
+  toast("Account Created Successfully!");
 }
 </script>
 </body>
