@@ -2,85 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SepaxYt - Login</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#00e676">
+<title>SepaxYt — VIP Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#00e676;--gd:#00b359;--bg:#070707;--card:#141414;--card2:#1e1e1e;--txt:#fff;--mut:#9e9e9e;--red:#ff1744;--bd:#262626}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(circle at top,rgba(0,230,118,.14),var(--bg) 55%);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px}
-.logo{text-align:center;margin-bottom:26px}
-.logo h1{font-size:30px;color:var(--g);letter-spacing:1px;font-weight:800}
-.logo p{font-size:13px;color:var(--mut);margin-top:4px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:14px 18px;font-weight:800;color:#000;font-size:15px;letter-spacing:1px}
-.cb{padding:20px}
-label{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
-input{width:100%;padding:13px 14px;background:var(--card2);border:1px solid var(--bd);border-radius:10px;color:var(--txt);font-size:15px;outline:none}
-input:focus{border-color:var(--g)}
-.btn{width:100%;padding:14px;background:linear-gradient(90deg,var(--g),var(--gd));border:none;border-radius:10px;color:#000;font-weight:800;font-size:15px;cursor:pointer;margin-top:18px}
-.btn:active{transform:scale(.98)}
-.row{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--mut)}
-.row input{width:auto}
-.link{text-align:center;margin-top:16px;font-size:13px;color:var(--mut)}
-.link a{color:var(--g);text-decoration:none}
-.buy{text-align:center;margin-top:18px;font-size:12px;color:var(--mut)}
-.buy a{color:var(--g)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);padding:12px 22px;border-radius:10px;font-size:14px;border-left:4px solid var(--g);opacity:0;pointer-events:none;transition:.3s;z-index:9999}
+:root{--g:#00e676;--g2:#00ff88;--gd:#00b359;--bg:#050505;--card:#0e0e0e;--card2:#161616;--txt:#fff;--mut:#8a8a8a;--red:#ff1744;--bd:#1f1f1f}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:20px;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;background:
+radial-gradient(circle at 15% 20%,rgba(0,230,118,.18),transparent 45%),
+radial-gradient(circle at 85% 80%,rgba(0,255,136,.12),transparent 45%);
+z-index:-2;animation:bgp 12s ease infinite}
+body::after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(0,230,118,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,.04) 1px,transparent 1px);background-size:40px 40px;z-index:-1;mask-image:radial-gradient(circle at center,black 30%,transparent 80%)}
+@keyframes bgp{0%,100%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(15deg)}}
+.brand{text-align:center;margin-bottom:28px;animation:fadeIn .8s ease}
+.brand .logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:42px;letter-spacing:4px;background:linear-gradient(90deg,#00e676,#00ff88,#00e676);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(0,230,118,.5);position:relative;display:inline-block}
+.brand .logo::before{content:"⚡";position:absolute;left:-42px;font-size:36px;filter:drop-shadow(0 0 12px #00e676);animation:bolt 2s ease-in-out infinite}
+@keyframes bolt{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(-8deg)}}
+.brand p{font-size:12px;letter-spacing:5px;color:var(--g);margin-top:6px;text-transform:uppercase;font-weight:600}
+.brand .sub{font-size:10px;color:var(--mut);letter-spacing:2px;margin-top:4px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+.card{background:rgba(14,14,14,.85);backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:20px;overflow:hidden;position:relative;animation:fadeUp .9s ease;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(0,230,118,.08)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.card::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--g),transparent);animation:scan 3s linear infinite}
+@keyframes scan{0%{left:-100%}100%{left:100%}}
+.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:14px 20px;font-family:'Orbitron',sans-serif;font-weight:800;color:#000;font-size:14px;letter-spacing:3px;display:flex;justify-content:space-between;align-items:center}
+.ch .dot{width:8px;height:8px;background:#000;border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+.cb{padding:24px 20px}
+label{display:block;font-size:11px;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+.inp-wrap{position:relative}
+.inp-wrap input{width:100%;padding:14px 44px 14px 16px;background:var(--card2);border:1.5px solid var(--bd);border-radius:12px;color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.3s}
+.inp-wrap input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,230,118,.15)}
+.inp-wrap input::placeholder{color:#555}
+.inp-wrap .ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:16px;cursor:pointer;transition:.2s}
+.inp-wrap .ico:hover{color:var(--g)}
+.row{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--mut)}
+.row input{width:auto;accent-color:var(--g)}
+.btn{width:100%;padding:15px;background:linear-gradient(90deg,var(--g),var(--gd));border:none;border-radius:12px;color:#000;font-weight:800;font-size:14px;font-family:'Orbitron',sans-serif;letter-spacing:2px;cursor:pointer;margin-top:20px;position:relative;overflow:hidden;transition:.3s}
+.btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transition:.5s}
+.btn:hover::before{left:100%}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.link{text-align:center;margin-top:18px;font-size:12px;color:var(--mut)}
+.link a{color:var(--g);text-decoration:none;font-weight:600}
+.buy{text-align:center;margin-top:20px;font-size:11px;color:var(--mut);letter-spacing:1px}
+.buy a{color:var(--g);text-decoration:none}
+.badges{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.badge{padding:5px 12px;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:20px;font-size:10px;color:var(--g);letter-spacing:1px;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--card2);padding:13px 22px;border-radius:12px;font-size:13px;border-left:4px solid var(--g);opacity:0;pointer-events:none;transition:.4s cubic-bezier(.68,-.55,.27,1.55);z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:90%}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{border-left-color:var(--red)}
+.footer{text-align:center;margin-top:24px;font-size:10px;color:#444;letter-spacing:1px}
 </style>
 </head>
 <body>
-<div class="logo">
-  <h1>⚡ SepaxYt</h1>
-  <p>VIP Panel • Login</p>
+<div class="brand">
+  <div class="logo">SEPAXYT</div>
+  <p>VIP Panel</p>
+  <div class="sub">PREMIUM EDITION</div>
 </div>
+
 <div class="card">
-  <div class="ch">LOGIN</div>
+  <div class="ch"><span>LOGIN</span><span class="dot"></span></div>
   <div class="cb">
     <label>Username</label>
-    <input id="u" placeholder="Your username" autocomplete="username">
+    <div class="inp-wrap">
+      <input id="u" placeholder="Enter username" autocomplete="username">
+      <span class="ico">👤</span>
+    </div>
     <label>Password</label>
-    <input id="p" type="password" placeholder="Your password" autocomplete="current-password">
-    <div class="row"><input type="checkbox" id="stay"> Stay Login?</div>
-    <button class="btn" onclick="doLogin()">LOGIN</button>
-    <div class="link">Don't have an account? <a href="/register">Register Here</a></div>
+    <div class="inp-wrap">
+      <input id="p" type="password" placeholder="Enter password" autocomplete="current-password">
+      <span class="ico" onclick="toggleP()">👁</span>
+    </div>
+    <div class="row"><input type="checkbox" id="stay"> <span>Stay Login</span></div>
+    <button class="btn" id="btn" onclick="doLogin()">LOGIN</button>
+    <div class="link">No account? <a href="/register">Register Here</a></div>
   </div>
 </div>
-<div class="buy">TO BUY PANEL DM HERE :- <a href="https://t.me/SepaxYt">@SepaxYt</a></div>
+
+<div class="badges">
+  <span class="badge">🔒 SECURE</span>
+  <span class="badge">⚡ FAST</span>
+  <span class="badge">☁️ CLOUD SYNC</span>
+</div>
+
+<div class="buy">BUY PANEL → <a href="https://t.me/SepaxYt">@SepaxYt</a></div>
+<div class="footer">© 2024 SepaxYt | By Admin + Owner</div>
 
 <script>
-function seed(){
+function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
+function toggleP(){const p=document.getElementById("p");p.type=p.type==="password"?"text":"password";}
+
+async function seed(){
   if(!localStorage.getItem("sx_users")){
-    localStorage.setItem("sx_users", JSON.stringify([
-      {id:1,username:"admin",password:"admin123",fullname:"SepaxYt Admin",level:1,status:1,saldo:999999,uplink:"admin",expiry:Date.now()+30*86400000}
-    ]));
+    const def=[{id:1,username:"admin",password:"admin123",fullname:"SepaxYt Admin",level:1,status:1,saldo:999999,uplink:"admin",expiry:Date.now()+30*86400000}];
+    localStorage.setItem("sx_users",JSON.stringify(def));
+    try{await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:"sx_users",value:def})});}catch(e){}
   }
   if(!localStorage.getItem("sx_keys")) localStorage.setItem("sx_keys","[]");
   if(!localStorage.getItem("sx_ref")) localStorage.setItem("sx_ref","[]");
-  if(!localStorage.getItem("sx_server")) localStorage.setItem("sx_server", JSON.stringify({
+  if(!localStorage.getItem("sx_server")) localStorage.setItem("sx_server",JSON.stringify({
     modname:"@SepaxYt",status:"on",offlineMsg:"Under maintenance",
     esp:false,items:false,aimbot:false,silentaim:false,bullettrack:false,memory:false,floatingtexts:false,settings:false,
     ftextStatus:"Safe",ftextCredit:"Welcome to SepaxYt",
     libName:"libSEPAXYT.so",libSize:"555 KB",libPath:"SepaxYt/team/libSEPAXYT.so"
   }));
 }
-seed();
 
-function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
+async function kvLoad(){
+  try{
+    const r=await fetch("/api/kv"); const d=await r.json();
+    if(d.users?.length) localStorage.setItem("sx_users",JSON.stringify(d.users));
+    if(d.keys?.length) localStorage.setItem("sx_keys",JSON.stringify(d.keys));
+    if(d.refs?.length) localStorage.setItem("sx_ref",JSON.stringify(d.refs));
+    if(d.server) localStorage.setItem("sx_server",JSON.stringify(d.server));
+  }catch(e){console.warn(e);}
+}
 
-function doLogin(){
+async function doLogin(){
+  const btn=document.getElementById("btn"); btn.disabled=true; btn.textContent="LOADING...";
+  await kvLoad();
   const u=document.getElementById("u").value.trim(), p=document.getElementById("p").value.trim();
-  if(!u||!p) return toast("Fill all fields",1);
-  const users=JSON.parse(localStorage.getItem("sx_users"));
+  if(!u||!p){btn.disabled=false;btn.textContent="LOGIN";return toast("Fill all fields",1);}
+  const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
   const user=users.find(x=>x.username===u&&x.password===p);
-  if(!user) return toast("Invalid credentials",1);
-  if(user.status!==1) return toast("Account banned",1);
+  if(!user){btn.disabled=false;btn.textContent="LOGIN";return toast("Invalid credentials",1);}
+  if(user.status!==1){btn.disabled=false;btn.textContent="LOGIN";return toast("Account banned",1);}
   const stay=document.getElementById("stay").checked;
   localStorage.setItem("sx_session",JSON.stringify({id:user.id,username:user.username,level:user.level,time:Date.now()+(stay?7*86400000:86400000)}));
-  toast("Login success");
+  toast("Login success 🚀");
   setTimeout(()=>location.href="/dashboard",500);
 }
+seed();
 </script>
 </body>
 </html>

@@ -2,92 +2,137 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SepaxYt - Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SepaxYt — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#00e676;--gd:#00b359;--bg:#070707;--card:#141414;--card2:#1e1e1e;--txt:#fff;--mut:#9e9e9e;--red:#ff1744;--bd:#262626}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:70px}
-.top{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,var(--g),var(--gd));padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 14px rgba(0,230,118,.25)}
-.top .b{font-weight:800;color:#000;font-size:18px}
-.top button{background:rgba(0,0,0,.2);border:none;color:#000;font-size:22px;padding:6px 12px;border-radius:8px;cursor:pointer}
-.drawer{position:fixed;top:0;left:-290px;width:280px;height:100%;background:var(--card);z-index:1000;transition:.3s;padding:20px 0;border-right:1px solid var(--bd);overflow-y:auto}
-.drawer.open{left:0}
-.drawer .db{padding:0 20px 18px;font-size:20px;font-weight:800;color:var(--g);border-bottom:1px solid var(--bd)}
-.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 20px;color:var(--txt);text-decoration:none;font-size:15px;border-bottom:1px solid rgba(255,255,255,.03);cursor:pointer}
-.drawer a:hover,.drawer .mi:hover{background:var(--card2);color:var(--g)}
+:root{--g:#00e676;--g2:#00ff88;--gd:#00b359;--bg:#050505;--card:#0e0e0e;--card2:#161616;--txt:#fff;--mut:#8a8a8a;--red:#ff1744;--bd:#1f1f1f}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:80px;position:relative}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 10% 10%,rgba(0,230,118,.12),transparent 40%),radial-gradient(circle at 90% 90%,rgba(0,255,136,.08),transparent 40%);z-index:-1;pointer-events:none}
+.top{position:sticky;top:0;z-index:100;background:rgba(14,14,14,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.top .brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:18px;letter-spacing:3px;background:linear-gradient(90deg,#00e676,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top button{background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);color:var(--g);font-size:20px;padding:7px 12px;border-radius:10px;cursor:pointer;transition:.3s}
+.top button:active{transform:scale(.9)}
+.drawer{position:fixed;top:0;left:-300px;width:290px;height:100%;background:var(--card);z-index:1000;transition:.4s cubic-bezier(.4,0,.2,1);padding:22px 0;border-right:1px solid var(--bd);overflow-y:auto}
+.drawer.open{left:0;box-shadow:20px 0 60px rgba(0,0,0,.8)}
+.drawer .db{padding:0 22px 20px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:20px;letter-spacing:3px;background:linear-gradient(90deg,#00e676,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent;border-bottom:1px solid var(--bd);margin-bottom:8px}
+.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 22px;color:var(--txt);text-decoration:none;font-size:14px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:.2s;font-weight:500}
+.drawer a:hover,.drawer .mi:hover{background:rgba(0,230,118,.08);color:var(--g);padding-left:28px}
 .drawer .lo{color:var(--red)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:900;display:none}
-.ov.show{display:block}
-.ctn{max-width:720px;margin:0 auto;padding:18px}
-.wel{background:var(--card);border-left:4px solid var(--g);padding:14px 18px;border-radius:10px;margin-bottom:18px;font-size:15px}
-.wel b{color:var(--g)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:12px 18px;font-weight:800;color:#000;font-size:15px}
-.cb{padding:18px}
-.exp{text-align:center;font-size:22px;font-weight:800;color:var(--g);padding:14px;background:rgba(0,230,118,.08);border-radius:10px;letter-spacing:1px}
-.dr{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd);font-size:15px}
-.dr:last-child{border:none}
-.val{font-weight:800}
-.g{color:var(--g)}.r{color:var(--red)}
-.ft{text-align:center;padding:16px;font-size:12px;color:var(--mut);border-top:1px solid var(--bd);margin-top:20px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:900;opacity:0;pointer-events:none;transition:.3s}
+.ov.show{opacity:1;pointer-events:auto}
+.ctn{max-width:760px;margin:0 auto;padding:18px}
+.wel{background:linear-gradient(135deg,rgba(0,230,118,.12),rgba(0,255,136,.05));border:1px solid rgba(0,230,118,.25);padding:16px 20px;border-radius:16px;margin-bottom:20px;font-size:15px;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden}
+.wel::before{content:"";position:absolute;top:0;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(0,230,118,.2),transparent 70%);pointer-events:none}
+.wel b{color:var(--g);font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:1px}
+.wel .lvl{padding:4px 10px;background:rgba(0,230,118,.15);border:1px solid rgba(0,230,118,.4);border-radius:20px;font-size:10px;color:var(--g);font-weight:700;letter-spacing:1px}
+.card{background:rgba(14,14,14,.85);backdrop-filter:blur(15px);border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-bottom:20px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:13px 20px;font-family:'Orbitron',sans-serif;font-weight:800;color:#000;font-size:13px;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center}
+.ch .badge{padding:3px 10px;background:rgba(0,0,0,.3);border-radius:20px;font-size:10px;letter-spacing:1px}
+.cb{padding:20px}
+.exp{text-align:center;font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:var(--g);padding:18px;background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.2);border-radius:14px;letter-spacing:2px;text-shadow:0 0 20px rgba(0,230,118,.5);animation:glow 2s ease infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,230,118,.2) inset}50%{box-shadow:0 0 30px rgba(0,230,118,.4) inset}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stat{background:linear-gradient(135deg,rgba(0,230,118,.08),rgba(0,230,118,.02));border:1px solid rgba(0,230,118,.2);padding:16px;border-radius:14px;text-align:center;transition:.3s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-3px);border-color:var(--g);box-shadow:0 8px 30px rgba(0,230,118,.2)}
+.stat .ic{font-size:24px;margin-bottom:8px;display:block}
+.stat .lb{font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.stat .vl{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--g);text-shadow:0 0 15px rgba(0,230,118,.5)}
+.stat.red{background:linear-gradient(135deg,rgba(255,23,68,.08),rgba(255,23,68,.02));border-color:rgba(255,23,68,.2)}
+.stat.red .vl{color:var(--red);text-shadow:0 0 15px rgba(255,23,68,.5)}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:4px}
+.qbtn{padding:14px;background:var(--card2);border:1px solid var(--bd);border-radius:12px;color:var(--txt);text-decoration:none;text-align:center;font-size:13px;font-weight:600;transition:.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.qbtn:hover{border-color:var(--g);background:rgba(0,230,118,.08);color:var(--g);transform:translateY(-2px)}
+.ft{text-align:center;padding:20px;font-size:11px;color:#444;letter-spacing:1px;border-top:1px solid var(--bd);margin-top:24px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--card2);padding:13px 22px;border-radius:12px;font-size:13px;border-left:4px solid var(--g);opacity:0;pointer-events:none;transition:.4s;z-index:9999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-left-color:var(--red)}
 </style>
 </head>
 <body>
-<div class="top"><div class="b">⚡ SepaxYt</div><button onclick="openD()">☰</button></div>
-<div class="drawer" id="drawer"><div class="db">⚡ SepaxYt</div><div id="menu"></div></div>
+<div class="top"><div class="brand">SEPAXYT</div><button onclick="openD()">☰</button></div>
+<div class="drawer" id="drawer"><div class="db">SEPAXYT</div><div id="menu"></div></div>
 <div class="ov" id="ov" onclick="closeD()"></div>
 
 <div class="ctn">
-  <div class="wel">Welcome <b id="un"></b></div>
-  <div class="card"><div class="ch">Expiration</div><div class="cb"><div class="exp" id="exp">Loading...</div></div></div>
-  <div class="card"><div class="ch">Details</div><div class="cb">
-    <div class="dr"><span>Total Keys</span><span class="val g" id="tk">0</span></div>
-    <div class="dr"><span>Used Keys</span><span class="val g" id="uk">0</span></div>
-    <div class="dr"><span>Unused Keys</span><span class="val r" id="unused">0</span></div>
-    <div class="dr"><span>Total Users</span><span class="val r" id="tu">0</span></div>
-  </div></div>
+  <div class="wel"><div>Welcome <b id="un">User</b></div><span class="lvl" id="lvl">VIP</span></div>
+  
+  <div class="card"><div class="ch"><span>EXPIRATION</span><span class="badge">LIVE</span></div>
+    <div class="cb"><div class="exp" id="exp">Loading...</div></div>
+  </div>
+
+  <div class="card"><div class="ch"><span>DETAILS</span><span class="badge">STATS</span></div>
+    <div class="cb">
+      <div class="stats">
+        <div class="stat"><span class="ic">🔑</span><div class="lb">Total Keys</div><div class="vl" id="tk">0</div></div>
+        <div class="stat"><span class="ic">✅</span><div class="lb">Used Keys</div><div class="vl" id="uk">0</div></div>
+        <div class="stat red"><span class="ic">⏳</span><div class="lb">Unused</div><div class="vl" id="unused">0</div></div>
+        <div class="stat red"><span class="ic">👥</span><div class="lb">Users</div><div class="vl" id="tu">0</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card"><div class="ch"><span>QUICK ACTIONS</span></div>
+    <div class="cb">
+      <div class="quick">
+        <a href="/generate" class="qbtn">➕ Generate</a>
+        <a href="/keys" class="qbtn">🔑 Keys</a>
+        <a href="/server" class="qbtn">🎮 Server</a>
+        <a href="/settings" class="qbtn">⚙️ Settings</a>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
+function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
 const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
-if(!ses){location.href="/login";}
-const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
-const user=users.find(x=>x.id===ses.id);
-if(!user) location.href="/login";
-
+if(!ses) location.href="/login";
 function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
 function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
-
-const admin=user.level===1;
-document.getElementById("menu").innerHTML=`
-<a href="/dashboard">🏠 Dashboard</a>
-<a href="/keys">🔑 Keys</a>
-<a href="/generate">➕ Generate</a>
-<a href="/server">🎮 Online System</a>
-<a href="/lib">📚 Online LIB</a>
-<a href="/settings">⚙️ Settings</a>
-${admin?`<a href="/admin/users">👥 Manage Users</a><a href="/admin/referral">🤝 Create Referral</a>`:""}
-<a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
-<div class="mi lo" onclick="logout()">🚪 Logout</div>`;
-
+async function kvLoad(){
+  try{const r=await fetch("/api/kv");const d=await r.json();
+  if(d.users?.length)localStorage.setItem("sx_users",JSON.stringify(d.users));
+  if(d.keys?.length)localStorage.setItem("sx_keys",JSON.stringify(d.keys));
+  if(d.refs?.length)localStorage.setItem("sx_ref",JSON.stringify(d.refs));
+  if(d.server)localStorage.setItem("sx_server",JSON.stringify(d.server));}catch(e){}
+}
 function logout(){localStorage.removeItem("sx_session");location.href="/login";}
 
-document.getElementById("un").textContent=user.username;
-const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
-document.getElementById("tk").textContent=keys.length;
-document.getElementById("uk").textContent=keys.filter(k=>k.expired_date).length;
-document.getElementById("unused").textContent=keys.filter(k=>!k.expired_date).length;
-document.getElementById("tu").textContent=users.length;
-
-setInterval(()=>{
-  let d=Math.max(0,(user.expiry||Date.now())-Date.now());
-  const dd=Math.floor(d/86400000); d%=86400000;
-  const hh=Math.floor(d/3600000); d%=3600000;
-  const mm=Math.floor(d/60000); d%=60000;
-  const ss=Math.floor(d/1000);
-  document.getElementById("exp").textContent=`${dd}Day : ${hh}h ${mm}m ${ss}s`;
-},1000);
+async function init(){
+  await kvLoad();
+  const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
+  const user=users.find(x=>x.id===ses.id);
+  if(!user){location.href="/login";return;}
+  const admin=user.level===1;
+  document.getElementById("un").textContent=user.username;
+  document.getElementById("lvl").textContent=admin?"ADMIN":"RESELLER";
+  document.getElementById("menu").innerHTML=`
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/keys">🔑 Keys</a>
+    <a href="/generate">➕ Generate</a>
+    <a href="/server">🎮 Online System</a>
+    <a href="/lib">📚 Online LIB</a>
+    <a href="/settings">⚙️ Settings</a>
+    ${admin?`<a href="/admin/users">👥 Manage Users</a><a href="/admin/referral">🤝 Create Referral</a>`:""}
+    <a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
+    <div class="mi lo" onclick="logout()">🚪 Logout</div>`;
+  const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  document.getElementById("tk").textContent=keys.length;
+  document.getElementById("uk").textContent=keys.filter(k=>k.expired_date).length;
+  document.getElementById("unused").textContent=keys.filter(k=>!k.expired_date).length;
+  document.getElementById("tu").textContent=users.length;
+  setInterval(()=>{
+    let d=Math.max(0,(user.expiry||Date.now())-Date.now());
+    const dd=Math.floor(d/86400000);d%=86400000;
+    const hh=Math.floor(d/3600000);d%=3600000;
+    const mm=Math.floor(d/60000);d%=60000;
+    const ss=Math.floor(d/1000);
+    document.getElementById("exp").textContent=`${dd}D : ${hh}H : ${mm}M : ${ss}S`;
+  },1000);
+}
+init();
 </script>
 </body>
 </html>

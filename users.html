@@ -2,113 +2,110 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SepaxYt - Users</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SepaxYt — Users</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#00e676;--gd:#00b359;--bg:#070707;--card:#141414;--card2:#1e1e1e;--txt:#fff;--mut:#9e9e9e;--red:#ff1744;--bd:#262626}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:70px}
-.top{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,var(--g),var(--gd));padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
-.top .b{font-weight:800;color:#000;font-size:18px}
-.top button{background:rgba(0,0,0,.2);border:none;color:#000;font-size:22px;padding:6px 12px;border-radius:8px;cursor:pointer}
-.drawer{position:fixed;top:0;left:-290px;width:280px;height:100%;background:var(--card);z-index:1000;transition:.3s;padding:20px 0;border-right:1px solid var(--bd);overflow-y:auto}
+:root{--g:#00e676;--gd:#00b359;--bg:#050505;--card:#0e0e0e;--card2:#161616;--txt:#fff;--mut:#8a8a8a;--red:#ff1744;--bd:#1f1f1f}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:80px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 10% 10%,rgba(0,230,118,.12),transparent 40%);z-index:-1;pointer-events:none}
+.top{position:sticky;top:0;z-index:100;background:rgba(14,14,14,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.top .brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:18px;letter-spacing:3px;background:linear-gradient(90deg,#00e676,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top button{background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);color:var(--g);font-size:20px;padding:7px 12px;border-radius:10px;cursor:pointer}
+.drawer{position:fixed;top:0;left:-300px;width:290px;height:100%;background:var(--card);z-index:1000;transition:.4s;padding:22px 0;border-right:1px solid var(--bd);overflow-y:auto}
 .drawer.open{left:0}
-.drawer .db{padding:0 20px 18px;font-size:20px;font-weight:800;color:var(--g);border-bottom:1px solid var(--bd)}
-.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 20px;color:var(--txt);text-decoration:none;font-size:15px;border-bottom:1px solid rgba(255,255,255,.03);cursor:pointer}
-.drawer a:hover,.drawer .mi:hover{background:var(--card2);color:var(--g)}
+.drawer .db{padding:0 22px 20px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:20px;letter-spacing:3px;background:linear-gradient(90deg,#00e676,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent;border-bottom:1px solid var(--bd);margin-bottom:8px}
+.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 22px;color:var(--txt);text-decoration:none;font-size:14px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:.2s;font-weight:500}
+.drawer a:hover,.drawer .mi:hover{background:rgba(0,230,118,.08);color:var(--g)}
 .drawer .lo{color:var(--red)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:900;display:none}
-.ov.show{display:block}
-.ctn{max-width:720px;margin:0 auto;padding:18px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
-.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:12px 18px;font-weight:800;color:#000;font-size:15px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:900;opacity:0;pointer-events:none;transition:.3s}
+.ov.show{opacity:1;pointer-events:auto}
+.ctn{max-width:760px;margin:0 auto;padding:18px}
+.card{background:rgba(14,14,14,.85);backdrop-filter:blur(15px);border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-bottom:20px}
+.ch{background:linear-gradient(90deg,var(--g),var(--gd));padding:13px 20px;font-family:'Orbitron',sans-serif;font-weight:800;color:#000;font-size:13px;letter-spacing:2px}
 .cb{padding:18px}
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
-th{color:var(--g);font-weight:800;font-size:11px;text-transform:uppercase}
-.badge{padding:3px 8px;border-radius:6px;font-size:10px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--g);font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.badge{padding:4px 9px;border-radius:6px;font-size:10px;font-weight:800}
 .active{background:rgba(0,230,118,.15);color:var(--g)}
 .inactive{background:rgba(255,23,68,.15);color:var(--red)}
-.btn-s{padding:5px 9px;border:none;border-radius:6px;background:var(--card2);color:var(--g);font-size:11px;cursor:pointer;margin-right:4px}
+.btn-s{padding:6px 10px;border:none;border-radius:7px;background:var(--card2);color:var(--g);font-size:11px;cursor:pointer;margin-right:4px;font-weight:600}
 .btn-s.d{color:var(--red)}
-input[type=text],input[type=number],select{width:100%;padding:10px 12px;background:var(--card2);border:1px solid var(--bd);border-radius:8px;color:var(--txt);font-size:13px;outline:none;margin:6px 0}
-.btn{width:100%;padding:12px;background:linear-gradient(90deg,var(--g),var(--gd));border:none;border-radius:10px;color:#000;font-weight:800;font-size:14px;cursor:pointer;margin-top:10px}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);padding:12px 22px;border-radius:10px;font-size:14px;border-left:4px solid var(--g);opacity:0;pointer-events:none;transition:.3s;z-index:9999}
+label{display:block;font-size:11px;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+input,select{width:100%;padding:12px 14px;background:var(--card2);border:1.5px solid var(--bd);border-radius:10px;color:var(--txt);font-size:13px;font-family:'Poppins',sans-serif;outline:none;transition:.3s;margin-bottom:6px}
+input:focus,select:focus{border-color:var(--g)}
+.btn{width:100%;padding:14px;background:linear-gradient(90deg,var(--g),var(--gd));border:none;border-radius:12px;color:#000;font-weight:800;font-size:13px;font-family:'Orbitron',sans-serif;letter-spacing:2px;cursor:pointer;margin-top:10px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--card2);padding:13px 22px;border-radius:12px;font-size:13px;border-left:4px solid var(--g);opacity:0;pointer-events:none;transition:.4s;z-index:9999}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{border-left-color:var(--red)}
 </style>
 </head>
 <body>
-<div class="top"><div class="b">⚡ SepaxYt</div><button onclick="openD()">☰</button></div>
-<div class="drawer" id="drawer"><div class="db">⚡ SepaxYt</div><div id="menu"></div></div>
+<div class="top"><div class="brand">SEPAXYT</div><button onclick="openD()">☰</button></div>
+<div class="drawer" id="drawer"><div class="db">SEPAXYT</div><div id="menu"></div></div>
 <div class="ov" id="ov" onclick="closeD()"></div>
 
 <div class="ctn">
-  <div class="card">
-    <div class="ch">Manage Users</div>
-    <div class="cb">
-      <div class="tw">
-        <table>
-          <thead><tr><th>ID</th><th>Username</th><th>Fullname</th><th>Level</th><th>Saldo</th><th>Status</th><th>Uplink</th><th>Action</th></tr></thead>
-          <tbody id="tb"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+  <div class="card"><div class="ch">MANAGE USERS</div><div class="cb">
+    <div class="tw"><table>
+      <thead><tr><th>ID</th><th>User</th><th>Fullname</th><th>Level</th><th>Saldo</th><th>Status</th><th>Uplink</th><th>Action</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </div></div>
 
-  <div class="card" style="margin-top:20px;">
-    <div class="ch">Edit User</div>
-    <div class="cb">
-      <input id="eu" placeholder="Username">
-      <input id="ef" placeholder="Fullname">
-      <select id="el"><option value="2">Reseller</option><option value="1">Admin</option></select>
-      <select id="es"><option value="1">Active</option><option value="0">Banned</option></select>
-      <input id="esal" type="number" placeholder="Saldo">
-      <input id="eup" placeholder="Uplink">
-      <button class="btn" onclick="saveUser()">Update User</button>
-    </div>
-  </div>
+  <div class="card"><div class="ch">EDIT USER</div><div class="cb">
+    <label>Username</label><input id="eu">
+    <label>Fullname</label><input id="ef">
+    <label>Level</label><select id="el"><option value="2">Reseller</option><option value="1">Admin</option></select>
+    <label>Status</label><select id="es"><option value="1">Active</option><option value="0">Banned</option></select>
+    <label>Saldo</label><input id="esal" type="number">
+    <label>Uplink</label><input id="eup">
+    <button class="btn" onclick="saveUser()">💾 UPDATE USER</button>
+  </div></div>
 </div>
 
 <script>
+function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
 const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
-if(!ses) location.href="/login";
-const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
-const user=users.find(x=>x.id===ses.id);
-if(!user) location.href="/login";
-if(user.level!==1){location.href="/dashboard";}
+if(!ses)location.href="/login";
 function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
 function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
-document.getElementById("menu").innerHTML=`
-<a href="/dashboard">🏠 Dashboard</a><a href="/keys">🔑 Keys</a><a href="/generate">➕ Generate</a>
-<a href="/server">🎮 Online System</a><a href="/lib">📚 Online LIB</a><a href="/settings">⚙️ Settings</a>
-<a href="/admin/users">👥 Manage Users</a><a href="/admin/referral">🤝 Create Referral</a>
-<a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
-<div class="mi lo" onclick="logout()">🚪 Logout</div>`;
 function logout(){localStorage.removeItem("sx_session");location.href="/login";}
-function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
+async function kvLoad(){try{const r=await fetch("/api/kv");const d=await r.json();
+if(d.users?.length)localStorage.setItem("sx_users",JSON.stringify(d.users));}catch(e){}}
+async function kvSave(k,v){try{await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,value:v})});}catch(e){}}
 
-let selId=null;
+let users=[];let selId=null;
+async function init(){
+  await kvLoad();
+  users=JSON.parse(localStorage.getItem("sx_users")||"[]");
+  const user=users.find(x=>x.id===ses.id);
+  if(!user)location.href="/login";
+  if(user.level!==1){location.href="/dashboard";return;}
+  document.getElementById("menu").innerHTML=`
+    <a href="/dashboard">🏠 Dashboard</a><a href="/keys">🔑 Keys</a><a href="/generate">➕ Generate</a>
+    <a href="/server">🎮 Online System</a><a href="/lib">📚 Online LIB</a><a href="/settings">⚙️ Settings</a>
+    <a href="/admin/users">👥 Manage Users</a><a href="/admin/referral">🤝 Create Referral</a>
+    <a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
+    <div class="mi lo" onclick="logout()">🚪 Logout</div>`;
+  render();
+}
 function render(){
-  const tb=document.getElementById("tb");
-  tb.innerHTML=users.map(u=>`<tr>
-    <td>${u.id}</td>
-    <td>${u.username}</td>
-    <td>${u.fullname||"-"}</td>
-    <td>${u.level===1?"Admin":"Reseller"}</td>
-    <td>${u.saldo}</td>
-    <td><span class="badge ${u.status===1?"active":"inactive"}">${u.status===1?"Active":"Banned"}</span></td>
+  document.getElementById("tb").innerHTML=users.map(u=>`<tr>
+    <td>${u.id}</td><td>${u.username}</td><td>${u.fullname||"-"}</td>
+    <td>${u.level===1?"👑 Admin":"Reseller"}</td><td>$${u.saldo}</td>
+    <td><span class="badge ${u.status===1?"active":"inactive"}">${u.status===1?"ACTIVE":"BANNED"}</span></td>
     <td>${u.uplink}</td>
     <td>
       <button class="btn-s" onclick="editU(${u.id})">Edit</button>
       ${u.id!==1?`<button class="btn-s d" onclick="delU(${u.id})">Del</button>`:""}
-    </td>
-  </tr>`).join("");
+    </td></tr>`).join("");
 }
 function editU(id){
-  selId=id;
-  const u=users.find(x=>x.id===id);
+  selId=id;const u=users.find(x=>x.id===id);
   document.getElementById("eu").value=u.username;
   document.getElementById("ef").value=u.fullname||"";
   document.getElementById("el").value=u.level;
@@ -117,8 +114,8 @@ function editU(id){
   document.getElementById("eup").value=u.uplink;
   window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 }
-function saveUser(){
-  if(!selId) return toast("Select user first",1);
+async function saveUser(){
+  if(!selId)return toast("Select user first",1);
   const u=users.find(x=>x.id===selId);
   u.username=document.getElementById("eu").value.trim();
   u.fullname=document.getElementById("ef").value.trim();
@@ -127,16 +124,17 @@ function saveUser(){
   u.saldo=+document.getElementById("esal").value;
   u.uplink=document.getElementById("eup").value.trim();
   localStorage.setItem("sx_users",JSON.stringify(users));
-  render(); toast("User updated");
+  await kvSave("sx_users",users);
+  render();toast("User updated ✅");
 }
-function delU(id){
-  if(id===1) return toast("Cannot delete admin",1);
-  const idx=users.findIndex(x=>x.id===id);
-  users.splice(idx,1);
+async function delU(id){
+  if(id===1)return toast("Cannot delete admin",1);
+  users=users.filter(x=>x.id!==id);
   localStorage.setItem("sx_users",JSON.stringify(users));
-  render(); toast("User deleted");
+  await kvSave("sx_users",users);
+  render();toast("User deleted ✅");
 }
-render();
+init();
 </script>
 </body>
 </html>
