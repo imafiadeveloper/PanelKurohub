@@ -9,8 +9,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --neon:#00ff9d;--cyan:#00e5ff;--bg:#030508;--glass:rgba(10,16,24,.74);
-  --inp:rgba(6,10,16,.88);--txt:#f2fff9;--mut:#7d919d;--red:#ff2e63;--bd:rgba(0,255,157,.18)
+  --neon:#00ff9d;--cyan:#00e5ff;--bg:#030508;--glass:rgba(10,16,24,.76);
+  --inp:rgba(6,10,16,.9);--txt:#f2fff9;--mut:#7d919d;--red:#ff2e63;--bd:rgba(0,255,157,.18)
 }
 body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:84px;overflow-x:hidden}
 .bg-grid{position:fixed;inset:0;z-index:-3;background-image:linear-gradient(rgba(0,255,157,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);animation:gridDrift 20s linear infinite}
@@ -39,16 +39,26 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-
 .ch .badge{padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.1);color:var(--cyan);font-size:9.5px;letter-spacing:1.5px}
 .cb{padding:18px}
 
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tab{padding:11px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:var(--inp);color:var(--mut);font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;cursor:pointer;transition:.2s}
+.tab.active{border-color:var(--neon);background:rgba(0,255,157,.12);color:var(--neon);box-shadow:0 0 16px rgba(0,255,157,.18)}
+
 label{display:block;font-size:10.5px;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1.6px;font-weight:600}
 input,select{width:100%;padding:13px 15px;background:var(--inp);border:1.5px solid rgba(255,255,255,.1);border-radius:13px;color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.25s}
 input:focus,select:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
 #est{color:var(--neon);font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:1.5px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 .btn{width:100%;padding:14px;border:none;border-radius:13px;color:#02100a;font-weight:800;font-size:13px;font-family:'Orbitron',sans-serif;letter-spacing:2px;cursor:pointer;margin-top:16px;background:linear-gradient(90deg,var(--neon),var(--cyan));box-shadow:0 8px 26px rgba(0,255,157,.28);transition:.2s}
 .btn:active{transform:scale(.97)}
-.btn-o{background:rgba(0,255,157,.08);border:1.5px solid var(--neon);color:var(--neon);box-shadow:none}
+.btn-o{background:rgba(0,255,157,.08);border:1.5px solid var(--neon);color:var(--neon);box-shadow:none;margin-top:10px;font-size:11.5px;padding:12px}
+.btn-c{background:rgba(0,229,255,.08);border:1.5px solid var(--cyan);color:var(--cyan);box-shadow:none;margin-top:10px;font-size:11.5px;padding:12px}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-pre{white-space:pre-wrap;font-family:'Orbitron',monospace;font-size:11px;color:var(--neon);max-height:240px;overflow-y:auto;background:var(--inp);border:1px solid rgba(0,255,157,.2);padding:14px;border-radius:12px;margin-top:4px;line-height:1.9}
+
+.summary{background:rgba(6,10,16,.92);border:1px solid rgba(0,255,157,.3);border-radius:14px;padding:16px;line-height:1.9;font-size:13.5px;margin-bottom:12px}
+.summary .hd{font-weight:700;color:var(--neon);font-size:14.5px;margin-bottom:8px;text-align:center}
+.summary .line b{color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.8px}
+pre{white-space:pre-wrap;font-family:'Orbitron',monospace;font-size:11px;color:var(--neon);max-height:200px;overflow-y:auto;background:var(--inp);border:1px solid rgba(0,255,157,.2);padding:12px;border-radius:12px;margin-top:10px;line-height:1.8}
 
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(36px);background:rgba(10,18,26,.95);padding:13px 22px;border-radius:13px;font-size:13px;border:1px solid rgba(0,255,157,.3);border-left:4px solid var(--neon);opacity:0;pointer-events:none;transition:.35s;z-index:9999}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -67,42 +77,75 @@ pre{white-space:pre-wrap;font-family:'Orbitron',monospace;font-size:11px;color:v
 <div class="ctn">
   <div class="card-outer">
     <div class="card">
-      <div class="ch"><span>GENERATE KEYS</span><span class="badge">INSTANT</span></div>
+      <div class="ch"><span>GENERATE KEYS</span><span class="badge" id="balBadge">₹0</span></div>
       <div class="cb">
+        <div class="tabs">
+          <button type="button" class="tab active" id="tRand" onclick="setMode('random')">🎲 RANDOM KEY</button>
+          <button type="button" class="tab" id="tCust" onclick="setMode('custom')">✨ CUSTOM KEY</button>
+        </div>
+
         <label>Game</label>
         <select id="game"><option value="PUBG">PUBG Mobile</option></select>
-        <label>Max Devices</label>
-        <input id="max_devices" type="number" value="1" min="1">
-        <label>Duration</label>
+
+        <div id="customWrap" style="display:none;">
+          <label>Custom Key Name</label>
+          <input id="custom_key" placeholder="e.g. FREEVIPLOADER" oninput="this.value=this.value.toUpperCase().replace(/\s+/g,'')">
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>Max Devices</label>
+            <input id="max_devices" type="number" value="1" min="1">
+          </div>
+          <div>
+            <label>Bulk Keys</label>
+            <select id="bulk">
+              <option value="1">1 Key</option><option value="5">5 Keys</option>
+              <option value="10">10 Keys</option><option value="25">25 Keys</option>
+              <option value="50">50 Keys</option><option value="100">100 Keys</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Duration (INR Rate)</label>
         <select id="duration">
-          <option value="1">1 Day — $1/Device</option>
-          <option value="3">3 Days — $3/Device</option>
-          <option value="7">7 Days — $7/Device</option>
-          <option value="30">30 Days — $30/Device</option>
-          <option value="60">60 Days — $60/Device</option>
+          <option value="1">1 Day — ₹80 / Device</option>
+          <option value="3">3 Days — ₹240 / Device</option>
+          <option value="7">7 Days — ₹560 / Device</option>
+          <option value="30">30 Days — ₹2,400 / Device</option>
+          <option value="60">60 Days — ₹4,800 / Device</option>
         </select>
-        <label>Bulk Keys</label>
-        <select id="bulk">
-          <option value="1">1 Key</option><option value="5">5 Keys</option>
-          <option value="10">10 Keys</option><option value="25">25 Keys</option>
-          <option value="50">50 Keys</option><option value="100">100 Keys</option>
-        </select>
-        <label>Estimation</label>
-        <input id="est" readonly placeholder="Your order total">
+
+        <label>Estimation (INR)</label>
+        <input id="est" readonly placeholder="Total in ₹">
         <button class="btn" onclick="genKeys()">⚡ GENERATE NOW</button>
       </div>
     </div>
   </div>
 
+  <!-- Generated Success Card -->
   <div class="card-outer" id="resCard" style="display:none;">
     <div class="card">
-      <div class="ch"><span>GENERATED KEYS</span><span class="badge" id="rcnt">0</span></div>
+      <div class="ch"><span>KEY GENERATED</span><span class="badge" id="rcnt">1</span></div>
       <div class="cb">
-        <pre id="resKeys"></pre>
+        <div class="summary" id="summaryBox"></div>
+
         <div class="btn-row">
-          <button class="btn btn-o" onclick="copyAll()">📋 COPY ALL</button>
+          <button class="btn btn-o" onclick="copyFirst()">📋 COPY KEY</button>
+          <button class="btn btn-c" onclick="copyMsg()">📨 COPY MESSAGE</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-c" onclick="toggleEdit()">✏️ EDIT KEY</button>
           <button class="btn btn-o" onclick="dlKeys()">📥 DOWNLOAD</button>
         </div>
+
+        <div id="editBox" style="display:none;margin-top:12px;">
+          <label>Edit Key Value</label>
+          <input id="editKeyInp" placeholder="Enter new key name">
+          <button class="btn" style="margin-top:10px" onclick="saveEditedKey()">💾 SAVE EDIT</button>
+        </div>
+
+        <pre id="resKeys" style="display:none;"></pre>
       </div>
     </div>
   </div>
@@ -120,57 +163,169 @@ if(d.users?.length)localStorage.setItem("sx_users",JSON.stringify(d.users));
 if(d.keys?.length)localStorage.setItem("sx_keys",JSON.stringify(d.keys));}catch(e){}}
 async function kvSave(k,v){try{await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,value:v})});}catch(e){}}
 
-let user; const PRICES={1:1,3:3,7:7,30:30,60:60};
+let user, mode="random", lastKeys=[], lastMeta=null;
+const PRICES={1:80,3:240,7:560,30:2400,60:4800};
+
+function setMode(m){
+  mode=m;
+  document.getElementById("tRand").classList.toggle("active",m==="random");
+  document.getElementById("tCust").classList.toggle("active",m==="custom");
+  document.getElementById("customWrap").style.display=m==="custom"?"block":"none";
+  document.getElementById("bulk").disabled=m==="custom";
+  if(m==="custom") document.getElementById("bulk").value="1";
+  calc();
+}
+
+function fmtDateTime(ms){
+  const dt=new Date(ms);
+  const pad=n=>String(n).padStart(2,"0");
+  return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}:${pad(dt.getSeconds())}`;
+}
+
 async function init(){
   await kvLoad();
   const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
   user=users.find(x=>x.id===ses.id);
   if(!user){location.href="/login";return;}
   const admin=user.level===1;
+  document.getElementById("balBadge").textContent="₹"+(user.saldo||0).toLocaleString("en-IN");
   document.getElementById("menu").innerHTML=`
-    <a href="/dashboard">🏠 Dashboard</a><a href="/keys">🔑 Keys</a><a href="/generate">➕ Generate</a>
-    <a href="/server">🎮 Online System</a><a href="/lib">📚 Online LIB</a><a href="/settings">⚙️ Settings</a>
-    ${admin?`<a href="/admin/users">👥 Manage Users</a><a href="/admin/referral">🤝 Create Referral</a>`:""}
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/keys">🔑 Keys</a>
+    <a href="/generate">➕ Generate</a>
+    <a href="/server">🎮 Online System</a>
+    <a href="/lib">📚 Online LIB</a>
+    <a href="/settings">⚙️ Settings</a>
+    ${admin?`<a href="/users">👥 Manage Users</a><a href="/refferal">🤝 Create Referral</a>`:""}
     <a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
     <div class="mi lo" onclick="logout()">🚪 Logout</div>`;
   calc();
 }
+
 function calc(){
   const d=+document.getElementById("duration").value;
   const m=+document.getElementById("max_devices").value||1;
-  const b=+document.getElementById("bulk").value;
-  document.getElementById("est").value="$"+(PRICES[d]*m*b);
+  const b=+document.getElementById("bulk").value||1;
+  document.getElementById("est").value="₹"+(PRICES[d]*m*b).toLocaleString("en-IN");
 }
 ["duration","max_devices","bulk"].forEach(i=>document.getElementById(i).addEventListener("input",calc));
 function randKey(){const c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";let s="";for(let i=0;i<20;i++)s+=c[Math.floor(Math.random()*c.length)];return s;}
-let lastKeys=[];
+
+function renderSummary(){
+  if(!lastMeta) return;
+  const title=mode==="custom"?"🎉 Custom Key Generated Successfully! 🎊":"🎉 Key Generated Successfully! 🎊";
+  document.getElementById("summaryBox").innerHTML=`
+    <div class="hd">${title}</div>
+    <div class="line">👤 Custom Name: <b>${lastMeta.custom_name}</b></div>
+    <div class="line">🔑 Your Key: <b>${lastMeta.user_key}</b></div>
+    <div class="line">⏳ Expires: <b>${lastMeta.expires_str}</b></div>
+    <div class="line">📱 Devices: <b>${lastMeta.max_devices}</b></div>
+  `;
+}
+
 async function genKeys(){
   const d=+document.getElementById("duration").value;
   const m=+document.getElementById("max_devices").value||1;
-  const b=+document.getElementById("bulk").value;
+  const b=mode==="custom"?1:(+document.getElementById("bulk").value||1);
+  const customName=document.getElementById("custom_key").value.trim().toUpperCase();
+
+  if(mode==="custom"&&customName.length<3) return toast("Custom key min 3 chars",1);
+
   const total=PRICES[d]*m*b;
-  if(user.saldo<total)return toast("Insufficient balance",1);
+  if(user.level!==1 && (user.saldo||0)<total) return toast("Insufficient balance (₹)",1);
+
   const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  if(mode==="custom" && keys.some(x=>x.user_key===customName)) return toast("Key name already exists",1);
+
   const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
   const uRef=users.find(x=>x.id===user.id);
   const newKeys=[];
+  const expMs=Date.now()+d*86400000;
+  const expStr=fmtDateTime(expMs);
+
   for(let i=0;i<b;i++){
-    const k={id:Date.now()+i,game:"PUBG",user_key:randKey(),duration:d,max_devices:m,devices:"",expired_date:null,status:1,registrator:user.username};
-    keys.push(k);newKeys.push(k.user_key);
+    const keyVal=mode==="custom"?customName:randKey();
+    const k={
+      id:Date.now()+i,
+      game:"PUBG",
+      user_key:keyVal,
+      custom_name:mode==="custom"?customName:"RANDOM",
+      duration:d,
+      max_devices:m,
+      devices:"",
+      expired_date:expMs,
+      status:1,
+      registrator:user.username
+    };
+    keys.push(k);
+    newKeys.push(keyVal);
   }
-  user.saldo-=total;
-  if(uRef) uRef.saldo=user.saldo;
+
+  if(user.level!==1){
+    user.saldo-=total;
+    if(uRef) uRef.saldo=user.saldo;
+    document.getElementById("balBadge").textContent="₹"+user.saldo.toLocaleString("en-IN");
+  }
+
   localStorage.setItem("sx_keys",JSON.stringify(keys));
   localStorage.setItem("sx_users",JSON.stringify(users));
-  await kvSave("sx_keys",keys); await kvSave("sx_users",users);
+  await kvSave("sx_keys",keys);
+  await kvSave("sx_users",users);
+
   lastKeys=newKeys;
+  lastMeta={custom_name:mode==="custom"?customName:"RANDOM",user_key:newKeys[0],expires_str:expStr,max_devices:m};
+
   document.getElementById("resCard").style.display="block";
   document.getElementById("rcnt").textContent=newKeys.length;
-  document.getElementById("resKeys").textContent=newKeys.join("\n");
-  toast(`Generated ${b} keys 🎉`);
+  renderSummary();
+
+  const pre=document.getElementById("resKeys");
+  if(newKeys.length>1){pre.style.display="block";pre.textContent=newKeys.join("\n");}
+  else{pre.style.display="none";}
+
+  document.getElementById("editBox").style.display="none";
+  toast(mode==="custom"?"Custom Key Generated 🎉":`Generated ${b} keys 🎉`);
 }
-function copyAll(){navigator.clipboard?.writeText(lastKeys.join("\n"));toast("All keys copied ✅");}
+
+function copyFirst(){
+  if(!lastKeys.length) return;
+  navigator.clipboard?.writeText(lastKeys.length>1?lastKeys.join("\n"):lastKeys[0]);
+  toast("Key copied ✅");
+}
+
+function copyMsg(){
+  if(!lastMeta) return;
+  const msg=`🎉 Custom Key Generated Successfully! 🎊\n\n👤 Custom Name: ${lastMeta.custom_name}\n🔑 Your Key: ${lastMeta.user_key}\n⏳ Expires: ${lastMeta.expires_str}\n📱 Devices: ${lastMeta.max_devices}`;
+  navigator.clipboard?.writeText(msg);
+  toast("Full message copied ✅");
+}
+
+function toggleEdit(){
+  if(!lastMeta) return;
+  const box=document.getElementById("editBox");
+  box.style.display=box.style.display==="none"?"block":"none";
+  document.getElementById("editKeyInp").value=lastMeta.user_key;
+}
+
+async function saveEditedKey(){
+  const nk=document.getElementById("editKeyInp").value.trim().toUpperCase().replace(/\s+/g,"");
+  if(nk.length<3) return toast("Min 3 chars",1);
+  const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  if(nk!==lastMeta.user_key && keys.some(x=>x.user_key===nk)) return toast("Key already exists",1);
+  const rec=keys.find(x=>x.user_key===lastMeta.user_key);
+  if(rec){rec.user_key=nk;rec.custom_name=nk;}
+  lastKeys[0]=nk;
+  lastMeta.user_key=nk;
+  lastMeta.custom_name=nk;
+  localStorage.setItem("sx_keys",JSON.stringify(keys));
+  await kvSave("sx_keys",keys);
+  renderSummary();
+  document.getElementById("editBox").style.display="none";
+  toast("Key updated ✅");
+}
+
 function dlKeys(){
+  if(!lastKeys.length) return;
   const blob=new Blob([lastKeys.join("\n")],{type:"text/plain"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="sepaxyt-keys.txt";a.click();
