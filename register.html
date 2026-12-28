@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Register</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="/nav.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -160,7 +159,7 @@ input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
           <p style="font-size:13px;color:var(--mut)">Welcome, <b id="okUser" style="color:var(--txt)"></b>! Your personal loader API URL is ready:</p>
           <div class="api-box" id="okApi"></div>
           <button type="button" class="btn-sec" onclick="copyApi()">COPY API URL</button>
-          <button type="button" class="btn" onclick="location.href=window.sxUrl('/')">GO TO LOGIN</button>
+          <button type="button" class="btn" onclick="location.href='/'">GO TO LOGIN</button>
         </div>
       </div>
     </div>
@@ -205,6 +204,7 @@ function previewUrl(){
 async function kvLoad(){
   try{
     const r = await fetch("/api/kv");
+    if(!r.ok) return;
     const d = await r.json();
     if(Array.isArray(d.users)) localStorage.setItem("sx_users", JSON.stringify(d.users));
     if(Array.isArray(d.refs)) localStorage.setItem("sx_ref", JSON.stringify(d.refs));
@@ -212,11 +212,12 @@ async function kvLoad(){
 }
 
 async function kvSave(k, v){
-  await fetch("/api/kv", {
+  const res = await fetch("/api/kv", {
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({key:k, value:v})
   });
+  if(!res.ok) throw new Error("KV save failed: " + res.status);
 }
 
 function copyApi(){
@@ -240,7 +241,7 @@ async function doReg(){
   if(p !== p2){ b.disabled=false; b.textContent="SIGN UP"; return toast("Passwords do not match", 1); }
 
   const users = JSON.parse(localStorage.getItem("sx_users") || "[]");
-  if(users.some(x => (x.username || "").toLowerCase() === u)){
+  if(users.some(x => (x.username || "").trim().toLowerCase() === u)){
     b.disabled=false; b.textContent="SIGN UP"; return toast("Username already taken", 1);
   }
 
@@ -261,15 +262,15 @@ async function doReg(){
   });
   ref.used_by = u;
 
-  localStorage.setItem("sx_users", JSON.stringify(users));
-  localStorage.setItem("sx_ref", JSON.stringify(refs));
-
   try{
     await kvSave("sx_users", users);
     await kvSave("sx_ref", refs);
   }catch(e){
     b.disabled=false; b.textContent="SIGN UP"; return toast("Server save failed, retry", 1);
   }
+
+  localStorage.setItem("sx_users", JSON.stringify(users));
+  localStorage.setItem("sx_ref", JSON.stringify(refs));
 
   document.getElementById("formBox").style.display = "none";
   document.getElementById("okBox").style.display = "block";

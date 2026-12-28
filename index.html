@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#00ff9d">
 <title>SepaxYt — Neon VIP Login</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="/nav.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -361,8 +360,22 @@ function toggleP(){
   eye.textContent=show?"🙈":"👁";
 }
 
+async function kvLoad(){
+  try{
+    const r=await fetch("/api/kv");
+    if(!r.ok) return;
+    const d=await r.json();
+    if(Array.isArray(d.users)&&d.users.length) localStorage.setItem("sx_users",JSON.stringify(d.users));
+    if(Array.isArray(d.keys)) localStorage.setItem("sx_keys",JSON.stringify(d.keys));
+    if(Array.isArray(d.refs)) localStorage.setItem("sx_ref",JSON.stringify(d.refs));
+    if(d.server) localStorage.setItem("sx_server",JSON.stringify(d.server));
+  }catch(e){console.warn(e);}
+}
+
 async function seed(){
-  if(!localStorage.getItem("sx_users")){
+  await kvLoad();
+  const existingUsers=JSON.parse(localStorage.getItem("sx_users")||"[]");
+  if(!existingUsers.length){
     const def=[{
       id:1,
       username:"CHAUDHARY",
@@ -393,17 +406,6 @@ async function seed(){
   }));
 }
 
-async function kvLoad(){
-  try{
-    const r=await fetch("/api/kv");
-    const d=await r.json();
-    if(d.users?.length) localStorage.setItem("sx_users",JSON.stringify(d.users));
-    if(d.keys?.length) localStorage.setItem("sx_keys",JSON.stringify(d.keys));
-    if(d.refs?.length) localStorage.setItem("sx_ref",JSON.stringify(d.refs));
-    if(d.server) localStorage.setItem("sx_server",JSON.stringify(d.server));
-  }catch(e){console.warn(e);}
-}
-
 async function doLogin(){
   const btn=document.getElementById("btn");
   const txt=document.getElementById("btnTxt");
@@ -412,7 +414,7 @@ async function doLogin(){
   txt.textContent="VERIFYING...";
 
   await kvLoad();
-  const u=document.getElementById("u").value.trim();
+  const u=document.getElementById("u").value.trim().toLowerCase();
   const p=document.getElementById("p").value.trim();
 
   if(!u||!p){
@@ -422,7 +424,7 @@ async function doLogin(){
   }
 
   const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
-  const user=users.find(x=>x.username===u&&x.password===p);
+  const user=users.find(x=>(x.username||"").trim().toLowerCase()===u&&x.password===p);
 
   if(!user){
     btn.disabled=false;btn.classList.remove("loading");txt.textContent="ENTER PANEL";
@@ -443,7 +445,7 @@ async function doLogin(){
     time:Date.now()+(stay?7*86400000:86400000)
   }));
   toast("Access Granted 🚀");
-  setTimeout(()=>location.href=window.sxUrl("/dashboard"),450);
+  setTimeout(()=>location.href="/dashboard",450);
 }
 
 seed();
