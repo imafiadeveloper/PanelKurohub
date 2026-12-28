@@ -13,7 +13,6 @@ async function redis(cmd) {
   return r.json();
 }
 
-// Paid panel jaisa exact format: "YYYY-MM-DD HH:MM:SS" (IST)
 function formatExpDate(input) {
   const ms = typeof input === "number" ? input : new Date(input).getTime();
   const dt = new Date(ms + 5.5 * 3600000);
@@ -28,7 +27,7 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
 
   if (req.method !== "POST") {
-    return res.status(200).json({ status: false, reason: "Use POST method with game, user_key, serial" });
+    return res.status(200).json({ status: true, online: true, message: "SepaxYt API endpoint is online. Use POST with game, user_key, serial." });
   }
 
   const { game, user_key, serial } = req.body || {};
@@ -36,7 +35,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ status: false, reason: "PASTE YOUR KEY!!" });
   }
 
-  // URL se owner/admin naam nikalna (e.g. /kaaldyno/connect -> owner = "kaaldyno")
   const owner = (req.query?.owner || "").trim().toLowerCase();
 
   const srvRaw = await redis(["GET", "sx_server"]);
@@ -88,6 +86,10 @@ export default async function handler(req, res) {
   const modname = srv.modname || "@SepaxYt";
   const mod_status = srv.ftextStatus || "Safe";
   const credit = srv.ftextCredit || "Welcome to SepaxYt";
+  const notice = srv.notice || "";
+  const libName = srv.libName || "libSEPAXYT.so";
+  const libSize = srv.libSize || "";
+  const libPath = srv.libPath || "";
   const esp = srv.esp ? "on" : "off";
   const item = srv.items ? "on" : "off";
   const aim = srv.aimbot ? "on" : "off";
@@ -113,6 +115,10 @@ export default async function handler(req, res) {
     modname,
     mod_status,
     credit,
+    notice,
+    libName,
+    libSize,
+    libPath,
     ESP: esp,
     Item: item,
     AIM: aim,
@@ -128,6 +134,10 @@ export default async function handler(req, res) {
       modname,
       mod_status,
       credit,
+      notice,
+      libName,
+      libSize,
+      libPath,
       ESP: esp,
       Item: item,
       AIM: aim,

@@ -17,15 +17,19 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
   try {
     if (req.method === "GET") {
-      const [u, k, r, s] = await Promise.all([
-        redis(["GET", "sx_users"]), redis(["GET", "sx_keys"]),
-        redis(["GET", "sx_ref"]), redis(["GET", "sx_server"])
+      const [u, k, r, s, l] = await Promise.all([
+        redis(["GET", "sx_users"]),
+        redis(["GET", "sx_keys"]),
+        redis(["GET", "sx_ref"]),
+        redis(["GET", "sx_server"]),
+        redis(["GET", "sx_logs"])
       ]);
       return res.status(200).json({
         users: JSON.parse(u?.result || "[]"),
         keys: JSON.parse(k?.result || "[]"),
         refs: JSON.parse(r?.result || "[]"),
-        server: JSON.parse(s?.result || "null")
+        server: JSON.parse(s?.result || "null"),
+        logs: JSON.parse(l?.result || "[]")
       });
     }
     if (req.method === "POST") {
@@ -34,5 +38,8 @@ export default async function handler(req, res) {
       await redis(["SET", key, JSON.stringify(value)]);
       return res.status(200).json({ ok: true });
     }
-  } catch (e) { return res.status(500).json({ error: e.message }); }
+    return res.status(405).json({ error: "Method not allowed" });
+  } catch (e) {
+    return res.status(500).json({ error: e.message });
+  }
 }

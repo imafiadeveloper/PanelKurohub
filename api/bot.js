@@ -1,4 +1,4 @@
-// api/bot.js — SepaxYt Telegram Bot with Inline Control Panel
+// api/bot.js — SepaxYt Telegram Bot with Inline Control Panel & Activity Logs
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const ADMIN_ID = String(process.env.ADMIN_ID || "8167337368");
@@ -12,7 +12,6 @@ function randKey(len = 20) {
 }
 
 function fmtDateTime(ms) {
-  // IST (UTC +5:30): YYYY-MM-DD HH:MM:SS
   const dt = new Date(ms + 5.5 * 3600000);
   const p = (n) => String(n).padStart(2, "0");
   return `${dt.getUTCFullYear()}-${p(dt.getUTCMonth() + 1)}-${p(dt.getUTCDate())} ${p(dt.getUTCHours())}:${p(dt.getUTCMinutes())}:${p(dt.getUTCSeconds())}`;
@@ -60,7 +59,7 @@ async function editMsg(chatId, msgId, text, replyMarkup = null) {
 
 async function getKv(baseUrl) {
   const r = await fetch(`${baseUrl}/api/kv`);
-  if (!r.ok) return { users: [], keys: [], refs: [], server: {} };
+  if (!r.ok) return { users: [], keys: [], refs: [], server: {}, logs: [] };
   return await r.json();
 }
 
@@ -70,6 +69,12 @@ async function saveKv(baseUrl, key, value) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ key, value }),
   });
+}
+
+async function pushLog(baseUrl, existingLogs, action) {
+  const logs = Array.isArray(existingLogs) ? existingLogs.slice() : [];
+  logs.unshift({ user: "TG-BOT", action, time: Date.now() });
+  await saveKv(baseUrl, "sx_logs", logs.slice(0, 30));
 }
 
 export default async function handler(req, res) {
@@ -99,10 +104,10 @@ export default async function handler(req, res) {
       const d = await getKv(baseUrl);
       const keys = Array.isArray(d.keys) ? d.keys : [];
       const users = Array.isArray(d.users) ? d.users : [];
+      const logs = Array.isArray(d.logs) ? d.logs : [];
       const srv = d.server || {};
       const isOn = (srv.status || "on") === "on";
 
-      // Quick Random Key
       if (data.startsWith("gen_")) {
         const [, devStr, dayStr] = data.split("_");
         const maxDevices = parseInt(devStr, 10) || 1;
@@ -124,6 +129,7 @@ export default async function handler(req, res) {
           registrator: "CHAUDHARY",
         });
         await saveKv(baseUrl, "sx_keys", keys);
+        await pushLog(baseUrl, logs, `Generated ${days}D key via Bot`);
         await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: `✅ ${days}D Key Generated!` });
         await sendMsg(
           chatId,
@@ -133,7 +139,6 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      // Live Stats
       if (data === "stats") {
         const active = keys.filter((k) => k.status === 1 && (!k.expired_date || new Date(k.expired_date).getTime() > Date.now())).length;
         const expired = keys.length - active;
@@ -152,10 +157,10 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      // Toggle Server ON/OFF
       if (data === "toggle_srv") {
         srv.status = isOn ? "off" : "on";
         await saveKv(baseUrl, "sx_server", srv);
+        await pushLog(baseUrl, logs, `Toggled server → ${srv.status.toUpperCase()}`);
         const nowOn = srv.status === "on";
         await tgCall("answerCallbackQuery", {
           callback_query_id: cq.id,
@@ -171,12 +176,14 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      // Clean Expired Keys
       if (data === "clean_exp") {
         const now = Date.now();
         const kept = keys.filter((k) => !k.expired_date || new Date(k.expired_date).getTime() > now);
         const removed = keys.length - kept.length;
-        if (removed > 0) await saveKv(baseUrl, "sx_keys", kept);
+        if (removed > 0) {
+          await saveKv(baseUrl, "sx_keys", kept);
+          await pushLog(baseUrl, logs, `Cleaned ${removed} expired key(s)`);
+        }
         await tgCall("answerCallbackQuery", {
           callback_query_id: cq.id,
           text: removed ? `🧹 Deleted ${removed} expired keys!` : "✨ No expired keys!",
@@ -191,7 +198,6 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      // Help
       if (data === "help") {
         await tgCall("answerCallbackQuery", { callback_query_id: cq.id });
         await editMsg(
@@ -230,7 +236,6 @@ export default async function handler(req, res) {
     const parts = text.split(/\s+/);
     const cmd = parts[0].toLowerCase().split("@")[0];
 
-    // /start, /panel, /help
     if (cmd === "/start" || cmd === "/panel" || cmd === "/help") {
       const d = await getKv(baseUrl);
       const isOn = ((d.server || {}).status || "on") === "on";
@@ -242,7 +247,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // /stats
     if (cmd === "/stats") {
       const d = await getKv(baseUrl);
       const keys = Array.isArray(d.keys) ? d.keys : [];
@@ -258,7 +262,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // /gen <devices> <days>
     if (cmd === "/gen") {
       const maxDevices = parseInt(parts[1], 10) || 1;
       const days = parseInt(parts[2], 10) || 30;
@@ -280,6 +283,7 @@ export default async function handler(req, res) {
         registrator: "CHAUDHARY",
       });
       await saveKv(baseUrl, "sx_keys", keys);
+      await pushLog(baseUrl, d.logs, `Generated ${days}D key via /gen`);
 
       await sendMsg(
         chatId,
@@ -288,7 +292,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // /custom <NAME> <devices> <days>
     if (cmd === "/custom") {
       const customName = (parts[1] || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
       const maxDevices = parseInt(parts[2], 10) || 1;
@@ -320,6 +323,7 @@ export default async function handler(req, res) {
         registrator: "CHAUDHARY",
       });
       await saveKv(baseUrl, "sx_keys", keys);
+      await pushLog(baseUrl, d.logs, `Created custom key ${customName}`);
 
       await sendMsg(
         chatId,
@@ -328,7 +332,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // /ban <KEY> & /unban <KEY>
     if (cmd === "/ban" || cmd === "/unban") {
       const target = parts[1];
       if (!target) {
@@ -344,6 +347,7 @@ export default async function handler(req, res) {
       }
       k.status = cmd === "/ban" ? 0 : 1;
       await saveKv(baseUrl, "sx_keys", keys);
+      await pushLog(baseUrl, d.logs, `${cmd === "/ban" ? "Banned" : "Unbanned"} key ${target}`);
       await sendMsg(
         chatId,
         cmd === "/ban"
@@ -353,7 +357,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // /del <KEY>
     if (cmd === "/del") {
       const target = parts[1];
       if (!target) {
@@ -368,6 +371,7 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
       await saveKv(baseUrl, "sx_keys", nk);
+      await pushLog(baseUrl, d.logs, `Deleted key ${target}`);
       await sendMsg(chatId, `🗑 Key <code>${target}</code> delete ho gayi!`);
       return res.status(200).json({ ok: true });
     }
