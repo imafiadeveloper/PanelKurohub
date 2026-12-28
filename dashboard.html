@@ -16,12 +16,11 @@
   --amber:#ffb800;
   --red:#ff2e63;
   --bg:#020408;
-  --surface:rgba(8,14,24,.68);
-  --surface-2:rgba(12,20,34,.82);
+  --surface:rgba(8,14,24,.7);
+  --surface-2:rgba(12,20,34,.86);
   --txt:#f4fffb;
   --mut:#7d95a5;
   --line:rgba(255,255,255,.075);
-  --glow-n:rgba(0,255,157,.22);
 }
 
 html,body{
@@ -65,7 +64,7 @@ body{padding-bottom:108px}
 .top{
   position:sticky;top:0;z-index:120;
   padding:12px 16px;
-  background:rgba(3,7,14,.74);
+  background:rgba(3,7,14,.76);
   backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
   border-bottom:1px solid rgba(0,255,157,.16);
   display:flex;justify-content:space-between;align-items:center;
@@ -137,6 +136,21 @@ body{padding-bottom:108px}
 /* === MAIN WRAPPER === */
 .ctn{max-width:780px;margin:0 auto;padding:16px 15px;display:flex;flex-direction:column;gap:16px;animation:rise .6s cubic-bezier(.22,1,.36,1)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* === NOTICE BANNER === */
+.notice{
+  display:none;align-items:flex-start;gap:11px;padding:12px 15px;border-radius:16px;
+  background:linear-gradient(90deg,rgba(255,184,0,.14),rgba(255,184,0,.05));
+  border:1px solid rgba(255,184,0,.38);font-size:12.5px;line-height:1.45;color:#fff3cf;
+}
+.notice.show{display:flex}
+.notice-ic{font-size:17px;flex-shrink:0;margin-top:1px}
+.notice-body{flex:1;min-width:0;word-break:break-word}
+.notice-body b{color:var(--amber);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.2px;display:block;margin-bottom:2px}
+.notice-edit{
+  background:rgba(255,184,0,.16);border:1px solid rgba(255,184,0,.4);color:var(--amber);
+  font-size:11px;font-weight:700;padding:5px 10px;border-radius:9px;cursor:pointer;flex-shrink:0;
+}
 
 /* === HOLOGRAPHIC HERO === */
 .hero-wrap{
@@ -220,26 +234,29 @@ body{padding-bottom:108px}
   border-radius:20.8px;overflow:hidden;
 }
 .ph{
-  padding:13px 17px;display:flex;justify-content:space-between;align-items:center;
+  padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;
   border-bottom:1px solid var(--line);
   background:linear-gradient(90deg,rgba(0,255,157,.07),transparent);
 }
 .ph-title{
   display:flex;align-items:center;gap:8px;
-  font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:2.4px;color:#eafff6;
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:2.2px;color:#eafff6;
 }
 .ph-title::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--neon);box-shadow:0 0 10px var(--neon)}
 .ph-tag{
   font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1.2px;
   padding:3px 9px;border-radius:6px;color:var(--cyan);
-  background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.32);
+  background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.32);white-space:nowrap;
+}
+.ph-btn{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;
+  padding:4px 10px;border-radius:7px;cursor:pointer;
+  color:var(--red);background:rgba(255,46,99,.1);border:1px solid rgba(255,46,99,.32);
 }
 .pb{padding:16px}
 
 /* === EXPIRATION TIMER === */
-.exp-box{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:9px;text-align:center;
-}
+.exp-box{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;text-align:center}
 .exp-unit{
   background:rgba(0,255,157,.06);border:1px solid rgba(0,255,157,.25);
   border-radius:14px;padding:12px 6px;
@@ -279,17 +296,14 @@ body{padding-bottom:108px}
   text-shadow:0 0 18px rgba(0,255,157,.42);
 }
 .stat .lb{font-size:11px;color:#9bb2c2;font-weight:600;margin-top:6px;letter-spacing:.4px}
-
 .stat.cyan{border-color:rgba(0,229,255,.24)}
 .stat.cyan::before{background:radial-gradient(circle,rgba(0,229,255,.24),transparent 70%)}
 .stat.cyan .stat-ic{background:rgba(0,229,255,.12);border-color:rgba(0,229,255,.32)}
 .stat.cyan .vl{color:var(--cyan);text-shadow:0 0 18px rgba(0,229,255,.45)}
-
 .stat.red{border-color:rgba(255,46,99,.24)}
 .stat.red::before{background:radial-gradient(circle,rgba(255,46,99,.22),transparent 70%)}
 .stat.red .stat-ic{background:rgba(255,46,99,.12);border-color:rgba(255,46,99,.32)}
 .stat.red .vl{color:var(--red);text-shadow:0 0 18px rgba(255,46,99,.45)}
-
 .stat.purple{border-color:rgba(176,102,255,.26)}
 .stat.purple::before{background:radial-gradient(circle,rgba(176,102,255,.25),transparent 70%)}
 .stat.purple .stat-ic{background:rgba(176,102,255,.14);border-color:rgba(176,102,255,.34)}
@@ -309,6 +323,28 @@ body{padding-bottom:108px}
   background:linear-gradient(90deg,var(--neon),var(--cyan));
   box-shadow:0 0 14px rgba(0,255,157,.55);
   transition:width .9s cubic-bezier(.22,1,.36,1);
+}
+
+/* === PERSONAL API BOX === */
+.api-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 13px;border-radius:13px;
+  background:rgba(0,0,0,.42);border:1px dashed rgba(0,229,255,.4);
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);
+  word-break:break-all;
+}
+.api-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.mini-btn{
+  padding:10px 12px;border-radius:11px;border:1px solid rgba(0,229,255,.35);
+  background:rgba(0,229,255,.1);color:var(--cyan);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;
+}
+.mini-btn:hover{background:rgba(0,229,255,.2)}
+.mini-btn.neon{border-color:rgba(0,255,157,.4);background:rgba(0,255,157,.1);color:var(--neon)}
+.mini-btn.amber{border-color:rgba(255,184,0,.4);background:rgba(255,184,0,.1);color:var(--amber)}
+.api-status{
+  margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--mut);
+  display:flex;align-items:center;gap:6px;
 }
 
 /* === QUICK COMMANDS === */
@@ -331,6 +367,17 @@ body{padding-bottom:108px}
 }
 .qbtn.primary .qi{background:linear-gradient(135deg,var(--neon),var(--cyan));color:#02100a;border:none;box-shadow:0 0 16px rgba(0,255,157,.4)}
 .qbtn.primary b{color:var(--neon)}
+
+/* === ACTIVITY LOGS === */
+.log-list{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto}
+.log-item{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:12px;
+  background:rgba(0,0,0,.32);border:1px solid var(--line);font-size:12px;
+}
+.log-item b{color:var(--neon);font-family:'JetBrains Mono',monospace;font-size:11px}
+.log-item small{color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:9.5px;white-space:nowrap}
+.log-empty{text-align:center;color:var(--mut);font-size:12px;padding:14px 0}
 
 /* === FLOATING DOCK NAV === */
 .bnav{
@@ -376,9 +423,7 @@ body{padding-bottom:108px}
 <header class="top">
   <div class="top-left">
     <div class="logo-mark">S</div>
-    <div>
-      <div class="brand">SEPAXYT</div>
-    </div>
+    <div class="brand">SEPAXYT</div>
     <span class="live-pill"><span class="dot"></span>SYNC</span>
   </div>
   <div class="top-right">
@@ -392,7 +437,7 @@ body{padding-bottom:108px}
   <div class="drawer-head">
     <div>
       <div class="db">SEPAXYT</div>
-      <div class="drawer-sub">Command Suite v4.0</div>
+      <div class="drawer-sub">Command Suite v4.5</div>
     </div>
     <button class="icon-btn" onclick="closeD()" aria-label="Close">✕</button>
   </div>
@@ -402,6 +447,16 @@ body{padding-bottom:108px}
 
 <!-- MAIN CONTENT -->
 <main class="ctn">
+
+  <!-- GLOBAL NOTICE BANNER -->
+  <section class="notice" id="noticeBox">
+    <span class="notice-ic">📢</span>
+    <div class="notice-body">
+      <b>ANNOUNCEMENT</b>
+      <span id="noticeTxt"></span>
+    </div>
+    <button class="notice-edit" id="noticeEditBtn" style="display:none;" onclick="editNotice()">EDIT</button>
+  </section>
 
   <!-- HERO CARD -->
   <section class="hero-wrap">
@@ -434,14 +489,7 @@ body{padding-bottom:108px}
         <span class="ph-title">PANEL EXPIRATION</span>
         <span class="ph-tag">LIVE</span>
       </div>
-      <div class="pb" id="expWrap">
-        <div class="exp-box" id="exp">
-          <div class="exp-unit"><b>00</b><span>Days</span></div>
-          <div class="exp-unit"><b>00</b><span>Hrs</span></div>
-          <div class="exp-unit"><b>00</b><span>Min</span></div>
-          <div class="exp-unit"><b>00</b><span>Sec</span></div>
-        </div>
-      </div>
+      <div class="pb" id="expWrap"></div>
     </div>
   </section>
 
@@ -487,6 +535,24 @@ body{padding-bottom:108px}
     </div>
   </section>
 
+  <!-- PERSONAL API ENDPOINT -->
+  <section class="panel">
+    <div class="panel-in">
+      <div class="ph">
+        <span class="ph-title">YOUR API ENDPOINT</span>
+        <span class="ph-tag">CONNECT</span>
+      </div>
+      <div class="pb">
+        <div class="api-box" id="apiUrl">Loading...</div>
+        <div class="api-actions">
+          <button class="mini-btn neon" onclick="copyApi()">📋 Copy URL</button>
+          <button class="mini-btn" onclick="testApi()">⚡ Test Status</button>
+        </div>
+        <div class="api-status" id="apiStatus">Click "Test Status" to check live response</div>
+      </div>
+    </div>
+  </section>
+
   <!-- QUICK COMMANDS -->
   <section class="panel">
     <div class="panel-in">
@@ -517,6 +583,38 @@ body{padding-bottom:108px}
     </div>
   </section>
 
+  <!-- RECENT ACTIVITY LOGS -->
+  <section class="panel">
+    <div class="panel-in">
+      <div class="ph">
+        <span class="ph-title">RECENT ACTIVITY</span>
+        <button class="ph-btn" id="clearLogBtn" style="display:none;" onclick="clearLogs()">CLEAR</button>
+      </div>
+      <div class="pb">
+        <div class="log-list" id="logList">
+          <div class="log-empty">No activity logs yet.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER BACKUP & RESTORE -->
+  <section class="panel" id="backupCard" style="display:none;">
+    <div class="panel-in">
+      <div class="ph">
+        <span class="ph-title">DATA BACKUP & RESTORE</span>
+        <span class="ph-tag">OWNER</span>
+      </div>
+      <div class="pb">
+        <div class="api-actions" style="margin-top:0">
+          <button class="mini-btn neon" onclick="exportBackup()">⬇ Export JSON</button>
+          <button class="mini-btn amber" onclick="document.getElementById('restoreFile').click()">⬆ Restore JSON</button>
+        </div>
+        <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- FLOATING DOCK -->
@@ -535,11 +633,11 @@ function toast(m,e){
   t.classList.toggle("err",!!e);
   t.classList.add("show");
   clearTimeout(t._x);
-  t._x=setTimeout(()=>t.classList.remove("show"),2400);
+  t._x=setTimeout(()=>t.classList.remove("show"),2500);
 }
 
 const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
-if(!ses) location.href=window.sxUrl("/");
+if(!ses) location.href=window.sxUrl?window.sxUrl("/"):"/";
 
 function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
 function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
@@ -553,12 +651,32 @@ async function kvLoad(){
     if(Array.isArray(d.keys)) localStorage.setItem("sx_keys",JSON.stringify(d.keys));
     if(Array.isArray(d.refs)) localStorage.setItem("sx_ref",JSON.stringify(d.refs));
     if(d.server) localStorage.setItem("sx_server",JSON.stringify(d.server));
+    if(Array.isArray(d.logs)) localStorage.setItem("sx_logs",JSON.stringify(d.logs));
+  }catch(e){}
+}
+
+async function kvSave(key,value){
+  const r=await fetch("/api/kv",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({key,value})
+  });
+  if(!r.ok) throw new Error("Save failed");
+}
+
+async function addLog(action){
+  try{
+    const logs=JSON.parse(localStorage.getItem("sx_logs")||"[]");
+    logs.unshift({user:ses.username||"USER",action,time:Date.now()});
+    const trimmed=logs.slice(0,30);
+    localStorage.setItem("sx_logs",JSON.stringify(trimmed));
+    await kvSave("sx_logs",trimmed);
   }catch(e){}
 }
 
 function logout(){
   localStorage.removeItem("sx_session");
-  location.href=window.sxUrl("/");
+  location.href=window.sxUrl?window.sxUrl("/"):"/";
 }
 
 function countUp(el, target){
@@ -573,12 +691,136 @@ function countUp(el, target){
 }
 
 let expTimer=null;
+let currentUser=null;
+
+function renderLogs(){
+  const list=document.getElementById("logList");
+  const logs=JSON.parse(localStorage.getItem("sx_logs")||"[]");
+  if(!logs.length){
+    list.innerHTML=`<div class="log-empty">No activity logs yet.</div>`;
+    return;
+  }
+  list.innerHTML=logs.slice(0,10).map(l=>{
+    const dt=new Date(l.time||Date.now());
+    const tm=dt.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+    return `<div class="log-item">
+      <div><b>@${l.user||"sys"}</b> — ${l.action||"Action"}</div>
+      <small>${tm}</small>
+    </div>`;
+  }).join("");
+}
+
+async function clearLogs(){
+  try{
+    localStorage.setItem("sx_logs","[]");
+    await kvSave("sx_logs",[]);
+    renderLogs();
+    toast("Logs cleared");
+  }catch(e){
+    toast("Failed to clear logs",1);
+  }
+}
+
+async function editNotice(){
+  const srv=JSON.parse(localStorage.getItem("sx_server")||"{}");
+  const msg=prompt("Enter Global Announcement (leave blank to hide):",srv.notice||"");
+  if(msg===null) return;
+  srv.notice=msg.trim();
+  localStorage.setItem("sx_server",JSON.stringify(srv));
+  try{
+    await kvSave("sx_server",srv);
+    await addLog(srv.notice?"Updated notice banner":"Cleared notice banner");
+    renderNotice(true);
+    renderLogs();
+    toast("Notice updated!");
+  }catch(e){
+    toast("Failed to save notice",1);
+  }
+}
+
+function renderNotice(isAdmin){
+  const srv=JSON.parse(localStorage.getItem("sx_server")||"{}");
+  const box=document.getElementById("noticeBox");
+  const txt=document.getElementById("noticeTxt");
+  const btn=document.getElementById("noticeEditBtn");
+  if(srv.notice){
+    txt.textContent=srv.notice;
+    box.classList.add("show");
+    btn.style.display=isAdmin?"inline-block":"none";
+  }else if(isAdmin){
+    txt.textContent="No announcement set. Click EDIT to broadcast a message to all resellers.";
+    box.classList.add("show");
+    btn.style.display="inline-block";
+  }else{
+    box.classList.remove("show");
+  }
+}
+
+function copyApi(){
+  const txt=document.getElementById("apiUrl").textContent;
+  navigator.clipboard.writeText(txt).then(()=>toast("API URL Copied!"));
+}
+
+async function testApi(){
+  const url=document.getElementById("apiUrl").textContent;
+  const st=document.getElementById("apiStatus");
+  st.textContent="⏳ Checking endpoint...";
+  const t0=performance.now();
+  try{
+    const r=await fetch(url,{method:"GET"});
+    const ms=Math.round(performance.now()-t0);
+    st.innerHTML=r.ok
+      ? `<span style="color:var(--neon)">● ONLINE</span> — HTTP ${r.status} (${ms} ms)`
+      : `<span style="color:var(--amber)">● RESPONDED</span> — HTTP ${r.status} (${ms} ms)`;
+  }catch(e){
+    st.innerHTML=`<span style="color:var(--red)">● UNREACHABLE</span> — Network/CORS error`;
+  }
+}
+
+function exportBackup(){
+  const data={
+    exportedAt:new Date().toISOString(),
+    users:JSON.parse(localStorage.getItem("sx_users")||"[]"),
+    keys:JSON.parse(localStorage.getItem("sx_keys")||"[]"),
+    refs:JSON.parse(localStorage.getItem("sx_ref")||"[]"),
+    server:JSON.parse(localStorage.getItem("sx_server")||"{}"),
+    logs:JSON.parse(localStorage.getItem("sx_logs")||"[]")
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`sepaxyt-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("Backup downloaded!");
+}
+
+async function importBackup(ev){
+  const file=ev.target.files[0];
+  if(!file) return;
+  try{
+    const txt=await file.text();
+    const d=JSON.parse(txt);
+    if(Array.isArray(d.users)){localStorage.setItem("sx_users",JSON.stringify(d.users));await kvSave("sx_users",d.users);}
+    if(Array.isArray(d.keys)){localStorage.setItem("sx_keys",JSON.stringify(d.keys));await kvSave("sx_keys",d.keys);}
+    if(Array.isArray(d.refs)){localStorage.setItem("sx_ref",JSON.stringify(d.refs));await kvSave("sx_ref",d.refs);}
+    if(d.server){localStorage.setItem("sx_server",JSON.stringify(d.server));await kvSave("sx_server",d.server);}
+    if(Array.isArray(d.logs)){localStorage.setItem("sx_logs",JSON.stringify(d.logs));await kvSave("sx_logs",d.logs);}
+    await addLog("Restored JSON backup");
+    toast("Backup restored!");
+    init();
+  }catch(e){
+    toast("Invalid backup JSON",1);
+  }
+  ev.target.value="";
+}
 
 async function init(){
   await kvLoad();
   const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
   const user=users.find(x=>x.id===ses.id);
-  if(!user){location.href=window.sxUrl("/");return;}
+  if(!user){location.href=window.sxUrl?window.sxUrl("/"):"/";return;}
+  currentUser=user;
   const admin=user.level===1;
 
   document.getElementById("un").textContent=user.username;
@@ -595,6 +837,9 @@ async function init(){
   const srvBadge=document.getElementById("srvBadge");
   srvBadge.classList.toggle("off",!isOn);
   document.getElementById("srvTxt").textContent=`Server: ${isOn?"ON":"OFF"}`;
+
+  const cleanU=(user.username||"user").toLowerCase().replace(/[^a-z0-9_-]/g,"");
+  document.getElementById("apiUrl").textContent=`${location.origin}/${cleanU}/connect`;
 
   document.getElementById("menu").innerHTML=`
     <a href="/dashboard">🏠 Dashboard</a>
@@ -619,6 +864,11 @@ async function init(){
   const rate=keys.length?Math.round((usedCount/keys.length)*100):0;
   document.getElementById("rateTxt").textContent=rate+"%";
   requestAnimationFrame(()=>{document.getElementById("rateBar").style.width=rate+"%";});
+
+  renderNotice(admin);
+  renderLogs();
+  document.getElementById("clearLogBtn").style.display=admin?"inline-block":"none";
+  document.getElementById("backupCard").style.display=admin?"block":"none";
 
   if(expTimer) clearInterval(expTimer);
   if(!admin){

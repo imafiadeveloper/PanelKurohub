@@ -3,212 +3,487 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#00ff9d">
+<meta name="theme-color" content="#02050a">
 <title>SepaxYt — Create Referral</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="/nav.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --neon:#00ff9d;--cyan:#00e5ff;--purple:#a855f7;--red:#ff2e63;
-  --bg:#020407;--glass:rgba(8,14,22,.74);--inp:rgba(5,10,16,.9);
-  --txt:#f2fff9;--mut:#7b909e;--bd:rgba(0,255,157,.2)
+  --neon:#00ff9d;
+  --cyan:#00e5ff;
+  --purple:#b066ff;
+  --amber:#ffb800;
+  --red:#ff2e63;
+  --bg:#020408;
+  --surface:rgba(8,14,24,.7);
+  --inp:rgba(4,9,16,.88);
+  --txt:#f4fffb;
+  --mut:#7d95a5;
+  --line:rgba(255,255,255,.075);
 }
-html,body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
-body{padding-bottom:44px}
 
-/* === CYBER BACKGROUND === */
+html,body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body{padding-bottom:108px}
+
+/* === BACKGROUND SYSTEM === */
+.bg-canvas{
+  position:fixed;inset:0;z-index:-5;
+  background:
+    radial-gradient(ellipse 70% 45% at 15% 0%,rgba(0,255,157,.13),transparent 65%),
+    radial-gradient(ellipse 60% 45% at 90% 10%,rgba(0,229,255,.12),transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 100%,rgba(176,102,255,.1),transparent 65%),
+    #020408;
+}
 .bg-grid{
-  position:fixed;inset:0;z-index:-4;
-  background-image:linear-gradient(rgba(0,255,157,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);
-  background-size:40px 40px;mask-image:radial-gradient(ellipse at 50% 35%,#000 28%,transparent 82%);
-  animation:gridDrift 18s linear infinite;
+  position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,255,157,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(ellipse at 50% 25%,#000 30%,transparent 85%);
+  animation:gridMove 22s linear infinite;
 }
-@keyframes gridDrift{0%{background-position:0 0}100%{background-position:40px 40px}}
-.orb{position:fixed;border-radius:50%;filter:blur(85px);z-index:-3;pointer-events:none;opacity:.38;animation:orbFloat 12s ease-in-out infinite alternate}
-.orb-1{width:290px;height:290px;background:var(--neon);top:-90px;left:-100px}
-.orb-2{width:270px;height:270px;background:var(--cyan);bottom:-70px;right:-90px;animation-delay:-4s}
-.orb-3{width:210px;height:210px;background:var(--purple);top:45%;left:55%;opacity:.16;animation-delay:-7s}
-@keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(24px,22px) scale(1.12)}}
-.scanlines{position:fixed;inset:0;z-index:-2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px)}
+@keyframes gridMove{from{background-position:0 0}to{background-position:38px 38px}}
+.noise{
+  position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-2;pointer-events:none;opacity:.32;animation:drift 14s ease-in-out infinite alternate}
+.orb-1{width:280px;height:280px;background:var(--neon);top:-110px;left:-90px}
+.orb-2{width:260px;height:260px;background:var(--cyan);bottom:40px;right:-110px;animation-delay:-5s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(28px,24px) scale(1.14)}}
 
-/* === TOP BAR === */
+/* === HEADER === */
 .top{
-  position:sticky;top:0;z-index:100;background:rgba(4,8,14,.78);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  border-bottom:1px solid rgba(0,255,157,.18);padding:13px 18px;
+  position:sticky;top:0;z-index:120;padding:12px 16px;
+  background:rgba(3,7,14,.76);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  border-bottom:1px solid rgba(0,255,157,.16);
   display:flex;justify-content:space-between;align-items:center;
 }
 .top-left{display:flex;align-items:center;gap:10px}
-.brand{
-  font-family:'Orbitron',sans-serif;font-weight:900;font-size:19px;letter-spacing:4px;
-  background:linear-gradient(90deg,var(--neon),#e6fff5,var(--cyan));background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shine 5s linear infinite;filter:drop-shadow(0 0 14px rgba(0,255,157,.4));
+.logo-mark{
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--neon),var(--cyan));
+  display:grid;place-items:center;color:#02100a;font-family:'Orbitron',sans-serif;font-weight:900;font-size:15px;
+  box-shadow:0 0 20px rgba(0,255,157,.4);
 }
-@keyframes shine{to{background-position:220% center}}
-.live-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:9px;font-weight:700;letter-spacing:1.4px;color:var(--neon);background:rgba(0,255,157,.1);border:1px solid rgba(0,255,157,.32)}
-.live-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon);animation:pulse 1.5s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
-.menu-btn{width:42px;height:40px;border-radius:12px;cursor:pointer;background:rgba(0,255,157,.09);border:1px solid rgba(0,255,157,.35);color:var(--neon);font-size:19px;display:flex;align-items:center;justify-content:center;transition:.22s}
-.menu-btn:active{transform:scale(.9)}
+.brand{
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:17px;letter-spacing:3.5px;
+  background:linear-gradient(90deg,#fff,var(--neon),var(--cyan));background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+.live-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1.2px;
+  color:var(--neon);background:rgba(0,255,157,.09);border:1px solid rgba(0,255,157,.3);
+}
+.live-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
+.top-right{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  color:var(--txt);font-size:17px;display:grid;place-items:center;transition:.22s;
+}
+.icon-btn:hover{border-color:rgba(0,255,157,.45);color:var(--neon);background:rgba(0,255,157,.08)}
 
 /* === DRAWER === */
-.drawer{position:fixed;top:0;left:-300px;width:288px;height:100%;background:rgba(5,10,16,.97);backdrop-filter:blur(26px);z-index:1000;transition:.38s cubic-bezier(.22,1,.36,1);padding:22px 0;border-right:1px solid var(--bd);overflow-y:auto}
-.drawer.open{left:0;box-shadow:24px 0 70px rgba(0,0,0,.9)}
-.drawer .db{padding:0 22px 18px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:21px;letter-spacing:4px;background:linear-gradient(90deg,var(--neon),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
-.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:14px 22px;color:#dff7ec;text-decoration:none;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:.2s;font-weight:500}
-.drawer a:hover,.drawer .mi:hover{background:rgba(0,255,157,.09);color:var(--neon);padding-left:28px}
-.drawer .lo{color:var(--red)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(5px);z-index:900;opacity:0;pointer-events:none;transition:.3s}
+.drawer{
+  position:fixed;top:0;left:-310px;width:296px;height:100%;
+  background:rgba(4,8,16,.97);backdrop-filter:blur(30px);
+  z-index:1000;transition:.36s cubic-bezier(.22,1,.36,1);
+  padding:20px 0 30px;border-right:1px solid rgba(0,255,157,.22);overflow-y:auto;
+}
+.drawer.open{left:0;box-shadow:26px 0 80px rgba(0,0,0,.92)}
+.drawer-head{
+  padding:4px 22px 18px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);margin-bottom:10px;
+}
+.drawer .db{
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:20px;letter-spacing:4px;
+  background:linear-gradient(90deg,var(--neon),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.drawer-sub{font-size:10px;color:var(--mut);letter-spacing:1.4px;text-transform:uppercase;margin-top:2px;font-family:'JetBrains Mono',monospace}
+.drawer a,.drawer .mi{
+  display:flex;align-items:center;gap:13px;padding:13px 22px;color:#dbeee6;
+  text-decoration:none;font-size:13.5px;font-weight:600;
+  border-left:3px solid transparent;cursor:pointer;transition:.2s;
+}
+.drawer a:hover,.drawer .mi:hover{
+  background:linear-gradient(90deg,rgba(0,255,157,.12),transparent);
+  color:var(--neon);border-left-color:var(--neon);padding-left:26px;
+}
+.drawer .lo{color:var(--red);margin-top:8px;border-top:1px solid var(--line);padding-top:16px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.76);backdrop-filter:blur(6px);z-index:900;opacity:0;pointer-events:none;transition:.3s}
 .ov.show{opacity:1;pointer-events:auto}
 
 /* === CONTAINER === */
-.ctn{max-width:760px;margin:0 auto;padding:18px 16px;animation:fadeUp .65s cubic-bezier(.22,1,.36,1)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ctn{max-width:800px;margin:0 auto;padding:16px 15px;display:flex;flex-direction:column;gap:15px;animation:rise .6s cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-/* === MINI STATS HERO === */
-.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+/* === MINI STATS === */
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ms{
-  background:linear-gradient(155deg,rgba(0,255,157,.1),rgba(6,12,20,.88));
-  border:1px solid rgba(0,255,157,.24);border-radius:16px;padding:14px 10px;text-align:center;
-  box-shadow:0 10px 26px rgba(0,0,0,.45);
+  background:var(--surface);backdrop-filter:blur(20px);
+  border:1px solid rgba(0,255,157,.22);border-radius:16px;padding:13px 10px;text-align:center;
 }
-.ms.cyan{background:linear-gradient(155deg,rgba(0,229,255,.1),rgba(6,12,20,.88));border-color:rgba(0,229,255,.26)}
-.ms.red{background:linear-gradient(155deg,rgba(255,46,99,.11),rgba(6,12,20,.88));border-color:rgba(255,46,99,.26)}
-.ms .lb{font-size:9.5px;color:var(--mut);letter-spacing:1.3px;text-transform:uppercase;font-weight:600}
-.ms .vl{font-family:'Orbitron',sans-serif;font-size:21px;font-weight:900;color:var(--neon);margin-top:3px;text-shadow:0 0 12px rgba(0,255,157,.45)}
-.ms.cyan .vl{color:var(--cyan);text-shadow:0 0 12px rgba(0,229,255,.45)}
-.ms.red .vl{color:var(--red);text-shadow:0 0 12px rgba(255,46,99,.45)}
+.ms.cyan{border-color:rgba(0,229,255,.24)}
+.ms.red{border-color:rgba(255,46,99,.26)}
+.ms .lb{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--mut);letter-spacing:1.3px;text-transform:uppercase;font-weight:700}
+.ms .vl{font-family:'Orbitron',sans-serif;font-size:21px;font-weight:900;color:var(--neon);margin-top:3px;text-shadow:0 0 12px rgba(0,255,157,.4)}
+.ms.cyan .vl{color:var(--cyan);text-shadow:0 0 12px rgba(0,229,255,.4)}
+.ms.red .vl{color:var(--red);text-shadow:0 0 12px rgba(255,46,99,.4)}
 
-/* === SECTION CARD === */
-.card-outer{
-  border-radius:21px;padding:1.2px;margin-bottom:18px;
-  background:linear-gradient(135deg,rgba(0,255,157,.52),rgba(0,229,255,.14),rgba(168,85,247,.28));
-  box-shadow:0 18px 44px rgba(0,0,0,.55);
+/* === PANEL === */
+.panel{
+  border-radius:22px;padding:1.2px;
+  background:linear-gradient(145deg,rgba(0,255,157,.42),rgba(0,229,255,.14),rgba(176,102,255,.26));
+  box-shadow:0 18px 46px rgba(0,0,0,.55);
 }
-.card{background:var(--glass);backdrop-filter:blur(22px);border-radius:19.8px;overflow:hidden}
-.ch{
-  padding:13px 18px;display:flex;justify-content:space-between;align-items:center;
-  border-bottom:1px solid rgba(255,255,255,.07);
-  background:linear-gradient(90deg,rgba(0,255,157,.11),transparent);
-  font-family:'Orbitron',sans-serif;font-weight:800;color:var(--neon);font-size:11.5px;letter-spacing:2.4px;
+.panel-in{
+  background:var(--surface);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-radius:20.8px;overflow:hidden;
 }
-.ch .badge{padding:3px 9px;border-radius:6px;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.1);color:var(--cyan);font-size:9px;letter-spacing:1.4px}
-.cb{padding:18px}
+.ph{
+  padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(0,255,157,.08),transparent);
+}
+.ph-title{
+  display:flex;align-items:center;gap:8px;
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:2.2px;color:#eafff6;
+}
+.ph-title::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--neon);box-shadow:0 0 10px var(--neon)}
+.ph-tag{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;
+  padding:4px 9px;border-radius:7px;color:var(--cyan);
+  background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.32);
+}
+.pb{padding:17px}
 
-label{display:block;font-size:10.5px;color:var(--mut);margin:10px 0 6px;text-transform:uppercase;letter-spacing:1.6px;font-weight:600}
+/* === FORM === */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+label{
+  display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mut);
+  margin:10px 0 6px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;
+}
 label:first-of-type{margin-top:0}
 input{
-  width:100%;padding:13px 15px;background:var(--inp);border:1.5px solid rgba(255,255,255,.1);
-  border-radius:13px;color:var(--txt);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:.25s;
+  width:100%;padding:12px 14px;background:var(--inp);
+  border:1.5px solid rgba(255,255,255,.09);border-radius:13px;
+  color:var(--txt);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;
+  outline:none;transition:.22s;
 }
 input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
 
-.btn{
-  width:100%;padding:14px;border:none;border-radius:13px;color:#02100a;
-  font-weight:800;font-size:12.5px;font-family:'Orbitron',sans-serif;letter-spacing:2.2px;
-  cursor:pointer;margin-top:16px;background:linear-gradient(90deg,var(--neon),var(--cyan));
-  box-shadow:0 8px 26px rgba(0,255,157,.28);transition:.2s;
+.qty-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.qp{
+  padding:8px 0;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;transition:.2s;
 }
-.btn:hover{box-shadow:0 10px 32px rgba(0,255,157,.42)}
+.qp:hover,.qp.active{
+  border-color:rgba(0,255,157,.5);background:rgba(0,255,157,.12);color:var(--neon);
+}
+
+.btn{
+  width:100%;padding:14px;border:none;border-radius:14px;color:#02100a;
+  font-weight:900;font-size:12.5px;font-family:'Orbitron',sans-serif;letter-spacing:2px;
+  cursor:pointer;margin-top:15px;background:linear-gradient(90deg,var(--neon),var(--cyan));
+  box-shadow:0 10px 28px rgba(0,255,157,.3);transition:.2s;
+}
 .btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* === GENERATED RESULT BOX === */
+pre.res-box{
+  white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:12px;
+  color:var(--neon);background:var(--inp);border:1px solid rgba(0,255,157,.25);
+  border-radius:13px;padding:13px;max-height:190px;overflow-y:auto;line-height:1.85;
+}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.btn-sec{
+  padding:11px 10px;border-radius:11px;font-family:'Orbitron',sans-serif;font-size:10px;
+  font-weight:800;letter-spacing:1px;cursor:pointer;transition:.2s;
+  background:rgba(0,255,157,.09);border:1px solid rgba(0,255,157,.35);color:var(--neon);
+}
+.btn-sec.cyan{background:rgba(0,229,255,.09);border-color:rgba(0,229,255,.35);color:var(--cyan)}
+.btn-sec.full{grid-column:1/-1}
+
+/* === FILTERS & TABLE === */
+.filters{display:flex;gap:6px;margin-bottom:13px}
+.fpill{
+  padding:6px 12px;border-radius:9px;cursor:pointer;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--mut);
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;transition:.2s;
+}
+.fpill.active{color:#02100a;background:linear-gradient(135deg,var(--neon),var(--cyan));border-color:transparent}
 
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:580px}
-th,td{padding:12px 9px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;white-space:nowrap}
-th{color:var(--neon);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:1.3px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:620px}
+th,td{padding:11px 9px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;white-space:nowrap}
+th{color:var(--neon);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:1.2px}
 tbody tr:hover{background:rgba(0,255,157,.04)}
-.code-chip{font-family:'Orbitron',sans-serif;color:var(--cyan);font-weight:700;letter-spacing:1px}
-.status-ok{padding:4px 9px;border-radius:6px;background:rgba(0,255,157,.14);color:var(--neon);border:1px solid rgba(0,255,157,.28);font-size:10px;font-weight:700}
-.status-used{padding:4px 9px;border-radius:6px;background:rgba(255,46,99,.14);color:var(--red);border:1px solid rgba(255,46,99,.28);font-size:10px;font-weight:700}
-.btn-s{padding:5px 10px;border:1px solid rgba(0,255,157,.3);border-radius:8px;background:rgba(0,255,157,.08);color:var(--neon);font-size:11px;cursor:pointer;margin-right:4px;font-weight:600;transition:.2s}
-.btn-s:hover{background:rgba(0,255,157,.18)}
+.code-chip{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-weight:700;letter-spacing:1px}
+.status-ok{padding:4px 8px;border-radius:6px;background:rgba(0,255,157,.14);color:var(--neon);border:1px solid rgba(0,255,157,.28);font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700}
+.status-used{padding:4px 8px;border-radius:6px;background:rgba(255,46,99,.14);color:var(--red);border:1px solid rgba(255,46,99,.28);font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700}
+.btn-s{
+  padding:5px 9px;border:1px solid rgba(0,255,157,.3);border-radius:8px;
+  background:rgba(0,255,157,.08);color:var(--neon);font-size:10.5px;cursor:pointer;
+  margin-right:3px;font-weight:700;transition:.2s;
+}
+.btn-s.c{border-color:rgba(0,229,255,.32);background:rgba(0,229,255,.09);color:var(--cyan)}
 .btn-s.d{border-color:rgba(255,46,99,.38);background:rgba(255,46,99,.1);color:#ff6b8b}
-.btn-s.d:hover{background:rgba(255,46,99,.24);color:#fff}
 .empty{text-align:center;color:var(--mut);padding:28px 0;font-size:13px}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(36px);background:rgba(8,15,24,.96);padding:12px 22px;border-radius:13px;font-size:13px;border:1px solid rgba(0,255,157,.32);border-left:4px solid var(--neon);opacity:0;pointer-events:none;transition:.35s;z-index:9999}
+/* === FLOATING DOCK NAV === */
+.bnav{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+  width:calc(100% - 26px);max-width:460px;z-index:200;
+  background:rgba(6,12,22,.84);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  border:1px solid rgba(0,255,157,.22);border-radius:22px;
+  display:flex;justify-content:space-around;align-items:center;padding:8px;
+  box-shadow:0 18px 46px rgba(0,0,0,.85),0 0 26px rgba(0,255,157,.1);
+}
+.bnav a{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  text-decoration:none;color:var(--mut);font-size:9.5px;font-weight:700;letter-spacing:.4px;
+  padding:7px 13px;border-radius:14px;transition:.2s;
+}
+.bnav a .bi{font-size:18px;line-height:1}
+.bnav a.active{
+  color:#02100a;background:linear-gradient(135deg,var(--neon),var(--cyan));
+  box-shadow:0 6px 20px rgba(0,255,157,.38);
+}
+.bnav a:not(.active):hover{color:var(--neon);background:rgba(0,255,157,.09)}
+
+/* === TOAST === */
+.toast{
+  position:fixed;bottom:98px;left:50%;transform:translateX(-50%) translateY(34px);
+  background:rgba(7,14,24,.96);padding:12px 20px;border-radius:13px;font-size:13px;font-weight:600;
+  border:1px solid rgba(0,255,157,.35);border-left:4px solid var(--neon);
+  box-shadow:0 14px 36px rgba(0,0,0,.7);
+  opacity:0;pointer-events:none;transition:.32s;z-index:9999;white-space:nowrap;
+}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{border-left-color:var(--red)}
 </style>
 </head>
 <body>
+<div class="bg-canvas"></div>
 <div class="bg-grid"></div>
+<div class="noise"></div>
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
-<div class="scanlines"></div>
 
-<div class="top">
+<header class="top">
   <div class="top-left">
+    <div class="logo-mark">S</div>
     <div class="brand">SEPAXYT</div>
     <span class="live-pill"><span class="dot"></span>REFERRAL</span>
   </div>
-  <button class="menu-btn" onclick="openD()" aria-label="Menu">☰</button>
-</div>
+  <div class="top-right">
+    <button class="icon-btn" onclick="openD()" aria-label="Menu">☰</button>
+  </div>
+</header>
 
-<div class="drawer" id="drawer"><div class="db">SEPAXYT</div><div id="menu"></div></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div>
+      <div class="db">SEPAXYT</div>
+      <div class="drawer-sub">Command Suite v4.5</div>
+    </div>
+    <button class="icon-btn" onclick="closeD()" aria-label="Close">✕</button>
+  </div>
+  <div id="menu"></div>
+</aside>
 <div class="ov" id="ov" onclick="closeD()"></div>
 
-<div class="ctn">
+<main class="ctn">
   <!-- MINI STATS -->
-  <div class="mini-stats">
+  <section class="mini-stats">
     <div class="ms"><div class="lb">Total</div><div class="vl" id="stTotal">0</div></div>
     <div class="ms cyan"><div class="lb">Active</div><div class="vl" id="stActive">0</div></div>
     <div class="ms red"><div class="lb">Used</div><div class="vl" id="stUsed">0</div></div>
-  </div>
+  </section>
 
-  <!-- CREATE REFERRAL -->
-  <div class="card-outer">
-    <div class="card">
-      <div class="ch"><span>CREATE REFERRAL</span><span class="badge">ADMIN</span></div>
-      <div class="cb">
-        <label>Saldo Amount (₹)</label>
-        <input id="saldo" type="number" value="500" min="0" placeholder="Enter saldo amount">
-        <button class="btn" onclick="genRef()">🎁 GENERATE CODE</button>
+  <!-- CREATE BULK REFERRAL -->
+  <section class="panel">
+    <div class="panel-in">
+      <div class="ph">
+        <span class="ph-title">CREATE REFERRAL</span>
+        <span class="ph-tag">BULK READY</span>
+      </div>
+      <div class="pb">
+        <div class="grid-2">
+          <div>
+            <label for="saldo">Saldo Amount (₹)</label>
+            <input id="saldo" type="number" value="500" min="0" placeholder="500">
+          </div>
+          <div>
+            <label for="qty">Quantity (1–100)</label>
+            <input id="qty" type="number" value="1" min="1" max="100" oninput="syncPresets()">
+          </div>
+        </div>
+
+        <div class="qty-presets">
+          <button type="button" class="qp active" onclick="setQty(1)">1x</button>
+          <button type="button" class="qp" onclick="setQty(5)">5x</button>
+          <button type="button" class="qp" onclick="setQty(10)">10x</button>
+          <button type="button" class="qp" onclick="setQty(25)">25x</button>
+        </div>
+
+        <button type="button" class="btn" id="genBtn" onclick="genRef()">🎁 GENERATE CODES</button>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- NEWLY GENERATED CODES BOX -->
+  <section class="panel" id="genBox" style="display:none;">
+    <div class="panel-in">
+      <div class="ph">
+        <span class="ph-title">GENERATED CODES</span>
+        <span class="ph-tag" id="genCnt">0</span>
+      </div>
+      <div class="pb">
+        <pre class="res-box" id="genList"></pre>
+        <div class="btn-row">
+          <button type="button" class="btn-sec" onclick="copyLastCodes()">📋 COPY CODES</button>
+          <button type="button" class="btn-sec cyan" onclick="copyLastLinks()">🔗 COPY LINKS</button>
+          <button type="button" class="btn-sec full" onclick="dlLastCodes()">⬇ DOWNLOAD .TXT</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- REFERRAL HISTORY -->
-  <div class="card-outer">
-    <div class="card">
-      <div class="ch"><span>REFERRAL HISTORY</span><span class="badge" id="cnt">0</span></div>
-      <div class="cb">
+  <section class="panel">
+    <div class="panel-in">
+      <div class="ph">
+        <span class="ph-title">REFERRAL HISTORY</span>
+        <span class="ph-tag" id="cnt">0</span>
+      </div>
+      <div class="pb">
+        <div class="filters">
+          <button type="button" class="fpill active" onclick="setFilter('all',this)">ALL</button>
+          <button type="button" class="fpill" onclick="setFilter('active',this)">ACTIVE</button>
+          <button type="button" class="fpill" onclick="setFilter('used',this)">USED</button>
+        </div>
         <div class="tw">
           <table>
-            <thead><tr><th>ID</th><th>Code</th><th>Saldo</th><th>Status</th><th>Used By</th><th>Created By</th><th>Action</th></tr></thead>
+            <thead>
+              <tr><th>ID</th><th>Code</th><th>Saldo</th><th>Status</th><th>Used By</th><th>Created By</th><th>Action</th></tr>
+            </thead>
             <tbody id="tb"></tbody>
           </table>
         </div>
       </div>
     </div>
-  </div>
-</div>
+  </section>
+</main>
+
+<nav class="bnav">
+  <a href="/dashboard"><span class="bi">🏠</span><span>Home</span></a>
+  <a href="/generate"><span class="bi">⚡</span><span>Gen</span></a>
+  <a href="/keys"><span class="bi">🔑</span><span>Keys</span></a>
+  <a href="/server"><span class="bi">🎮</span><span>Server</span></a>
+  <a href="/settings"><span class="bi">⚙️</span><span>More</span></a>
+</nav>
 
 <script>
-function toast(m,e){let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
+function toast(m,e){
+  let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});
+  t.textContent=m;
+  t.classList.toggle("err",!!e);
+  t.classList.add("show");
+  clearTimeout(t._x);
+  t._x=setTimeout(()=>t.classList.remove("show"),2500);
+}
+
 const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
-if(!ses)location.href="/login";
+if(!ses) location.href=window.sxUrl?window.sxUrl("/"):"/";
+
 function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
 function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
-function logout(){localStorage.removeItem("sx_session");location.href="/login";}
-async function kvLoad(){try{const r=await fetch("/api/kv");const d=await r.json();
-if(d.users?.length)localStorage.setItem("sx_users",JSON.stringify(d.users));
-if(d.refs?.length)localStorage.setItem("sx_ref",JSON.stringify(d.refs));}catch(e){}}
-async function kvSave(k,v){try{await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,value:v})});}catch(e){}}
+function logout(){localStorage.removeItem("sx_session");location.href=window.sxUrl?window.sxUrl("/"):"/";}
+
+async function kvLoad(){
+  try{
+    const r=await fetch("/api/kv");
+    if(!r.ok) return;
+    const d=await r.json();
+    if(Array.isArray(d.users)&&d.users.length) localStorage.setItem("sx_users",JSON.stringify(d.users));
+    if(Array.isArray(d.refs)) localStorage.setItem("sx_ref",JSON.stringify(d.refs));
+    if(Array.isArray(d.logs)) localStorage.setItem("sx_logs",JSON.stringify(d.logs));
+  }catch(e){}
+}
+
+async function kvSave(k,v){
+  const r=await fetch("/api/kv",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({key:k,value:v})
+  });
+  if(!r.ok) throw new Error("Save failed: "+r.status);
+}
+
+async function addLog(action){
+  try{
+    const logs=JSON.parse(localStorage.getItem("sx_logs")||"[]");
+    logs.unshift({user:ses.username||"ADMIN",action,time:Date.now()});
+    const trimmed=logs.slice(0,30);
+    localStorage.setItem("sx_logs",JSON.stringify(trimmed));
+    await kvSave("sx_logs",trimmed);
+  }catch(e){}
+}
 
 let user;
+let lastGenerated=[];
+let activeFilter="all";
+
+function setQty(n){
+  document.getElementById("qty").value=n;
+  syncPresets();
+}
+
+function syncPresets(){
+  const v=+document.getElementById("qty").value;
+  document.querySelectorAll(".qp").forEach(b=>{
+    b.classList.toggle("active",parseInt(b.textContent)===v);
+  });
+}
+
+function setFilter(f,el){
+  activeFilter=f;
+  document.querySelectorAll(".fpill").forEach(b=>b.classList.remove("active"));
+  el.classList.add("active");
+  render();
+}
+
 async function init(){
   await kvLoad();
   const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
   user=users.find(x=>x.id===ses.id);
-  if(!user){location.href="/login";return;}
-  if(user.level!==1){location.href="/dashboard";return;}
+  if(!user){location.href=window.sxUrl?window.sxUrl("/"):"/";return;}
+  if(user.level!==1){location.href=window.sxUrl?window.sxUrl("/dashboard"):"/dashboard";return;}
   document.getElementById("menu").innerHTML=`
-    <a href="/dashboard">🏠 Dashboard</a><a href="/keys">🔑 Keys</a><a href="/generate">➕ Generate</a>
-    <a href="/server">🎮 Online System</a><a href="/lib">📚 Online LIB</a><a href="/settings">⚙️ Settings</a>
-    <a href="/users">👥 Manage Users</a><a href="/referral">🤝 Create Referral</a>
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/keys">🔑 Keys</a>
+    <a href="/generate">⚡ Generate</a>
+    <a href="/server">🎮 Online System</a>
+    <a href="/lib">📚 Online LIB</a>
+    <a href="/settings">⚙️ Settings</a>
+    <a href="/users">👥 Manage Users</a>
+    <a href="/referral">🤝 Create Referral</a>
     <a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
     <div class="mi lo" onclick="logout()">🚪 Logout</div>`;
   render();
@@ -220,11 +495,18 @@ function render(){
   document.getElementById("stTotal").textContent=refs.length;
   document.getElementById("stActive").textContent=refs.length-usedCount;
   document.getElementById("stUsed").textContent=usedCount;
-  document.getElementById("cnt").textContent=refs.length;
 
+  let list=refs;
+  if(activeFilter==="active") list=refs.filter(r=>!r.used_by);
+  if(activeFilter==="used") list=refs.filter(r=>!!r.used_by);
+
+  document.getElementById("cnt").textContent=list.length;
   const tb=document.getElementById("tb");
-  if(!refs.length){tb.innerHTML='<tr><td colspan="7" class="empty">No referrals created yet</td></tr>';return;}
-  tb.innerHTML=refs.slice().reverse().map(r=>`<tr>
+  if(!list.length){
+    tb.innerHTML='<tr><td colspan="7" class="empty">No referrals found</td></tr>';
+    return;
+  }
+  tb.innerHTML=list.slice().reverse().map(r=>`<tr>
     <td>${r.id}</td>
     <td><span class="code-chip">${r.code}</span></td>
     <td>₹${r.set_saldo}</td>
@@ -233,6 +515,7 @@ function render(){
     <td>${r.created_by}</td>
     <td>
       <button class="btn-s" onclick="copyRef('${r.code}')">Copy</button>
+      <button class="btn-s c" onclick="copyLink('${r.code}')">Link</button>
       <button class="btn-s d" onclick="delRef('${r.code}')">Del</button>
     </td>
   </tr>`).join("");
@@ -243,23 +526,93 @@ function copyRef(c){
   toast("Copied: "+c+" ✅");
 }
 
+function copyLink(c){
+  const url=`${location.origin}/register?ref=${c}`;
+  navigator.clipboard?.writeText(url);
+  toast("Signup link copied 🔗");
+}
+
+function copyLastCodes(){
+  if(!lastGenerated.length) return;
+  navigator.clipboard?.writeText(lastGenerated.join("\n"));
+  toast(`Copied ${lastGenerated.length} codes ✅`);
+}
+
+function copyLastLinks(){
+  if(!lastGenerated.length) return;
+  const links=lastGenerated.map(c=>`${location.origin}/register?ref=${c}`).join("\n");
+  navigator.clipboard?.writeText(links);
+  toast(`Copied ${lastGenerated.length} signup links 🔗`);
+}
+
+function dlLastCodes(){
+  if(!lastGenerated.length) return;
+  const blob=new Blob([lastGenerated.join("\n")],{type:"text/plain"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="sepaxyt-referrals.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 async function delRef(c){
-  const refs=JSON.parse(localStorage.getItem("sx_ref")||"[]").filter(x=>x.code!==c);
-  localStorage.setItem("sx_ref",JSON.stringify(refs));
-  await kvSave("sx_ref",refs);
-  render();toast("Referral deleted");
+  try{
+    const refs=JSON.parse(localStorage.getItem("sx_ref")||"[]").filter(x=>x.code!==c);
+    await kvSave("sx_ref",refs);
+    localStorage.setItem("sx_ref",JSON.stringify(refs));
+    await addLog(`Deleted referral ${c}`);
+    render();
+    toast("Referral deleted");
+  }catch(e){
+    toast("Delete failed",1);
+  }
 }
 
 async function genRef(){
   const s=+document.getElementById("saldo").value;
-  if(isNaN(s)||s<0)return toast("Invalid amount",1);
-  const refs=JSON.parse(localStorage.getItem("sx_ref")||"[]");
-  const code=Math.random().toString(36).substring(2,8).toUpperCase();
-  refs.push({id:refs.length?Math.max(...refs.map(x=>x.id))+1:1,code,set_saldo:s,used_by:null,created_by:user.username});
-  localStorage.setItem("sx_ref",JSON.stringify(refs));
-  await kvSave("sx_ref",refs);
-  render();toast("Referral Created: "+code+" 🎁");
+  const q=Math.min(100,Math.max(1,parseInt(document.getElementById("qty").value)||1));
+  if(isNaN(s)||s<0) return toast("Invalid amount",1);
+
+  const btn=document.getElementById("genBtn");
+  btn.disabled=true;
+  btn.textContent="GENERATING...";
+
+  try{
+    await kvLoad();
+    const refs=JSON.parse(localStorage.getItem("sx_ref")||"[]");
+    const existing=new Set(refs.map(x=>x.code));
+    let nextId=refs.length?Math.max(...refs.map(x=>x.id))+1:1;
+    const created=[];
+
+    for(let i=0;i<q;i++){
+      let code;
+      do{
+        code=Math.random().toString(36).substring(2,8).toUpperCase();
+      }while(existing.has(code));
+      existing.add(code);
+      refs.push({id:nextId++,code,set_saldo:s,used_by:null,created_by:user.username});
+      created.push(code);
+    }
+
+    await kvSave("sx_ref",refs);
+    localStorage.setItem("sx_ref",JSON.stringify(refs));
+    await addLog(`Created ${q} referral(s) — ₹${s} saldo`);
+
+    lastGenerated=created;
+    document.getElementById("genBox").style.display="block";
+    document.getElementById("genCnt").textContent=created.length;
+    document.getElementById("genList").textContent=created.join("\n");
+
+    render();
+    toast(`Created ${q} referral code(s) 🎁`);
+  }catch(e){
+    toast("Server save failed, retry",1);
+  }
+
+  btn.disabled=false;
+  btn.textContent="🎁 GENERATE CODES";
 }
+
 init();
 </script>
 </body>
