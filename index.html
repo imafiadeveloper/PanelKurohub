@@ -4,63 +4,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#070b06">
-<title>Login | @Src_Leaker_Vip</title>
+<title>Login | SepaxYt Kuro Panel Vip</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{
-  --lime:#a8f000;--lime2:#8fd400;--bg:#070b06;--card:#0b110a;--inp:#090f08;
-  --txt:#eef7e6;--mut:#7c8b7c;--line:rgba(255,255,255,.08);--line2:rgba(168,240,0,.18);--red:#ff2e63;
-}
-[data-theme="white"]{
-  --bg:#f2f6ec;--card:#ffffff;--inp:#f4f7f0;--txt:#111a10;--mut:#637263;
-  --line:rgba(0,0,0,.08);--line2:rgba(120,170,0,.3);
-}
+:root{--lime:#a8f000;--lime2:#8fd400;--bg:#070b06;--card:#0b110a;--inp:#090f08;--txt:#eef7e6;--mut:#7c8b7c;--line:rgba(255,255,255,.08);--line2:rgba(168,240,0,.18);--red:#ff2e63;--kuro:#00e5ff}
+[data-theme="white"]{--bg:#f2f6ec;--card:#ffffff;--inp:#f4f7f0;--txt:#111a10;--mut:#637263;--line:rgba(0,0,0,.08);--line2:rgba(120,170,0,.3)}
 html,body{min-height:100vh;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
 body{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:70px 18px 30px;position:relative}
-.bg{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse 55% 38% at 85% 8%,rgba(168,240,0,.12),transparent 65%),radial-gradient(ellipse 50% 40% at 10% 92%,rgba(120,200,0,.08),transparent 65%),var(--bg)}
+.bg{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse 55% 38% at 85% 8%,rgba(168,240,0,.12),transparent 65%),radial-gradient(ellipse 50% 40% at 10% 92%,rgba(0,229,255,.08),transparent 65%),var(--bg)}
 .bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55;background-image:linear-gradient(rgba(168,240,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(168,240,0,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 50% 45%,#000 25%,transparent 82%)}
 .theme-chip{position:fixed;top:18px;right:16px;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:11px;cursor:pointer;background:rgba(12,18,10,.85);border:1px solid var(--line2);color:var(--txt);font-size:12.5px;font-weight:700;backdrop-filter:blur(12px)}
 [data-theme="white"] .theme-chip{background:rgba(255,255,255,.9)}
-.theme-chip .sun{color:var(--lime);font-size:13px}
-.card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:30px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(168,240,0,.05)}
-.brand-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}
+.card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:30px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(168,240,0,.05)}
+.brand-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
 .shield{width:46px;height:54px;filter:drop-shadow(0 0 14px rgba(168,240,0,.45))}
-.brand-row h1{font-family:'Orbitron',sans-serif;font-weight:800;font-size:20px;letter-spacing:.8px;color:var(--txt)}
-.sub{text-align:center;font-size:12.5px;color:var(--mut);margin-bottom:22px}
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--inp);border:1px solid var(--line);border-radius:13px;padding:5px;gap:4px;margin-bottom:22px}
-.tab{border:none;background:transparent;cursor:pointer;padding:12px 6px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;color:var(--mut);border-radius:9px;transition:.2s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.tab.active{background:linear-gradient(90deg,var(--lime),var(--lime2));color:#071000;font-weight:800;box-shadow:0 6px 18px rgba(168,240,0,.28)}
-label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--txt);margin:16px 0 8px;text-transform:uppercase}
+.brand-row h1{font-family:'Orbitron',sans-serif;font-weight:800;font-size:17px;letter-spacing:.6px;line-height:1.2}
+.brand-row h1 span{color:var(--lime);display:block;font-size:11px;letter-spacing:2px;margin-top:2px}
+.sub{text-align:center;font-size:12.5px;color:var(--mut);margin-bottom:20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--inp);border:1px solid var(--line);border-radius:13px;padding:5px;gap:4px;margin-bottom:20px}
+.tab{border:none;background:transparent;cursor:pointer;padding:12px 6px;font-size:12.5px;font-weight:700;color:var(--mut);border-radius:9px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.tab.active{background:linear-gradient(90deg,var(--lime),var(--lime2));color:#071000;font-weight:800}
+label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--txt);margin:14px 0 7px;text-transform:uppercase}
 .field{position:relative;display:flex;align-items:center}
 .field input{width:100%;padding:15px 44px;background:var(--inp);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:13.5px;outline:none}
-.field input::placeholder{color:var(--mut)}
 .field input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(168,240,0,.12)}
-.field .ic{position:absolute;left:14px;font-size:15px;color:var(--mut);pointer-events:none}
-.field .eye{position:absolute;right:8px;width:34px;height:34px;border:none;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer;font-size:15px}
-.remember{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:12.5px;color:var(--txt);cursor:pointer;user-select:none}
-.remember input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1px solid var(--line2);border-radius:4px;background:var(--inp);cursor:pointer;position:relative;flex-shrink:0}
+.field .ic{position:absolute;left:14px;color:var(--mut);pointer-events:none}
+.field .eye{position:absolute;right:8px;width:34px;height:34px;border:none;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer}
+.remember{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12.5px;cursor:pointer;user-select:none}
+.remember input{appearance:none;width:18px;height:18px;border:1px solid var(--line2);border-radius:4px;background:var(--inp);cursor:pointer;position:relative}
 .remember input:checked{background:var(--lime);border-color:var(--lime)}
 .remember input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#071000;font-weight:900;font-size:13px}
-.btn{width:100%;margin-top:22px;padding:16px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--lime),var(--lime2));color:#071000;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);box-shadow:0 12px 32px rgba(168,240,0,.3)}
+.btn{width:100%;margin-top:18px;padding:16px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--lime),var(--lime2));color:#071000;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);box-shadow:0 12px 32px rgba(168,240,0,.3)}
 .btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-bio{background:linear-gradient(90deg,#00e5ff,#00b8d4);margin-top:12px;color:#001a1f}
 .otp-box{display:none;margin-top:14px}.otp-box.show{display:block}
 .otp-input{width:100%;padding:15px;background:var(--inp);border:1px solid var(--lime);border-radius:12px;color:var(--lime);font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;text-align:center;letter-spacing:10px;outline:none}
-.divider{height:1px;background:var(--line);margin:22px 0 16px}
+.divider{height:1px;background:var(--line);margin:20px 0 14px}
 .support{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--txt);font-size:13px;font-weight:700;padding:10px;border-radius:10px}
 .support:hover{color:var(--lime)}
-.tg-ic{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--lime),var(--lime2));display:grid;place-items:center;color:#071000;box-shadow:0 0 14px rgba(168,240,0,.35)}
+.tg-ic{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--lime),var(--lime2));display:grid;place-items:center;color:#071000}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(40px);background:var(--card);color:var(--txt);padding:13px 22px;border-radius:12px;font-size:13px;font-weight:600;border:1px solid var(--line2);border-left:4px solid var(--lime);opacity:0;pointer-events:none;transition:.3s;z-index:999}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.err{border-left-color:var(--red)}
 </style>
 </head>
 <body>
 <div class="bg"></div><div class="bg-grid"></div>
-<button class="theme-chip" onclick="toggleTheme()"><span class="sun" id="themeIc">☀</span><span data-theme-label>White</span></button>
+<button class="theme-chip" onclick="toggleTheme()"><span id="themeIc">☀</span><span data-theme-label>White</span></button>
 <div class="card">
   <div class="brand-row">
     <svg class="shield" viewBox="0 0 64 76" fill="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8ff2e"/><stop offset="1" stop-color="#8fd400"/></linearGradient></defs><path d="M32 2 L60 14 V44 C60 58 46 68 32 74 C18 68 4 58 4 44 V14 Z" fill="#0d180a" stroke="url(#sg)" stroke-width="2.5"/><text x="32" y="48" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="26" fill="url(#sg)">V</text></svg>
-    <h1>@Src_Leaker_Vip</h1>
+    <h1>SepaxYt Kuro<span>PANEL VIP</span></h1>
   </div>
   <p class="sub">Secure access to your account</p>
   <div class="tabs">
@@ -73,12 +67,13 @@ label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-w
   <label>Password</label>
   <div class="field"><span class="ic">🔒</span><input id="p" type="password" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" class="eye" id="eye" onclick="toggleP()">👁</button></div>
   <div class="otp-box" id="otpBox">
-    <label>2FA Code</label>
+    <label>2FA Code (Telegram)</label>
     <input id="otpCode" class="otp-input" maxlength="6" inputmode="numeric" placeholder="000000" onkeydown="if(event.key==='Enter')verifyOtp()">
     <button type="button" class="btn" id="otpBtn" onclick="verifyOtp()"><span id="otpBtnTxt">Verify OTP</span></button>
   </div>
   <label class="remember"><input type="checkbox" id="stay"><span>Remember me for 30 days</span></label>
   <button class="btn" id="btn" onclick="doLogin()"><span id="btnTxt">Login</span></button>
+  <button class="btn btn-bio" id="bioBtn" onclick="fingerprintLogin()">🫆 Fingerprint / Biometric Login</button>
   <div class="divider"></div>
   <a class="support" href="https://t.me/luafucker" target="_blank"><span class="tg-ic">✈</span><span>Contact Support (@luafucker)</span></a>
 </div>
@@ -93,6 +88,7 @@ function toast(m,e){const t=document.getElementById("toast");t.textContent=m;t.c
 function toggleP(){const p=document.getElementById("p"),eye=document.getElementById("eye"),s=p.type==="password";p.type=s?"text":"password";eye.textContent=s?"🙈":"👁";}
 async function api(path,method="GET",body=null){const opt={method,headers:{"Content-Type":"application/json"}};if(body)opt.body=JSON.stringify(body);const r=await fetch(path,opt);let d=null;try{d=await r.json();}catch{}return{ok:r.ok,status:r.status,data:d};}
 let pendingUser=null;
+
 async function doLogin(){
   const btn=document.getElementById("btn"),txt=document.getElementById("btnTxt");btn.disabled=true;txt.textContent="Verifying...";
   const username=document.getElementById("u").value.trim(),password=document.getElementById("p").value.trim(),stay=document.getElementById("stay").checked;
@@ -123,6 +119,41 @@ function finishLogin(user,token){
   localStorage.setItem("sx_session",JSON.stringify({id:user.id,username:user.username,level:user.level,token,time:Date.now()+(document.getElementById("stay").checked?30*86400000:86400000)}));
   toast("Access granted");setTimeout(()=>location.href="/dashboard",450);
 }
+
+// === FINGERPRINT / BIOMETRIC LOGIN (WebAuthn Gate) ===
+async function fingerprintLogin(){
+  const username=document.getElementById("u").value.trim();
+  if(!username)return toast("Enter username first",1);
+  if(!window.PublicKeyCredential||!navigator.credentials){
+    return toast("Biometric not supported on this device",1);
+  }
+  try{
+    // 1. Device biometric prompt
+    const challenge=new Uint8Array(32);crypto.getRandomValues(challenge);
+    const cred=await navigator.credentials.create({
+      publicKey:{
+        challenge,
+        rp:{name:"SepaxYt Kuro Panel Vip"},
+        user:{id:new TextEncoder().encode(username),name:username,displayName:username},
+        pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+        authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},
+        timeout:60000
+      }
+    });
+    if(!cred)return toast("Fingerprint cancelled",1);
+    // 2. Save credential + login
+    const credId=btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
+    const pubKey=btoa(String.fromCharCode(...new Uint8Array(cred.response.getPublicKey?cred.response.getPublicKey():new Uint8Array())));
+    await api("/api/kv","POST",{key:"__webauthn_register",value:{username,credentialId:credId,publicKey:pubKey}});
+    const res=await api("/api/kv","POST",{key:"__webauthn_login",value:{username}});
+    if(!res.ok)return toast(res.data?.error==="NO_BIOMETRIC"?"Enroll failed":"Login failed",1);
+    toast("Biometric verified ✅");
+    finishLogin(res.data.user,res.data.token);
+  }catch(e){
+    toast("Biometric failed: "+(e.message||"error"),1);
+  }
+}
+
 const q=new URLSearchParams(location.search);if(q.get("u"))document.getElementById("u").value=q.get("u");
 </script>
 </body>

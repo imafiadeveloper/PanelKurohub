@@ -4,34 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#070b06">
-<title>Keys | @Src_Leaker_Vip</title>
+<title>Keys | SepaxYt Kuro Panel Vip</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="/nav.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--lime:#a8f000;--lime2:#8fd400;--bg:#060a06;--card:#0b110a;--card2:#0e150d;--inp:#080f08;--txt:#eef7e6;--mut:#7c8b7c;--line:rgba(255,255,255,.07);--line2:rgba(168,240,0,.18);--red:#ff2e63;--amber:#ffb800}
+:root{--lime:#a8f000;--lime2:#8fd400;--lime-glow:rgba(168,240,0,.35);--bg:#060a06;--card:#0b110a;--card2:#0e150d;--inp:#080f08;--txt:#eef7e6;--mut:#7c8b7c;--line:rgba(255,255,255,.07);--line2:rgba(168,240,0,.18);--red:#ff2e63;--amber:#ffb800;--kuro:#00e5ff}
 [data-theme="white"]{--bg:#f2f6ec;--card:#ffffff;--card2:#f7faf3;--inp:#f0f4eb;--txt:#111a10;--mut:#637263;--line:rgba(0,0,0,.07);--line2:rgba(110,160,0,.28)}
-html,body{min-height:100vh;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+html,body{min-height:100vh;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;transition:background .25s,color .25s}
 body{padding-bottom:44px}
 .bg-grid{position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.55;background-image:linear-gradient(rgba(168,240,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(168,240,0,.04) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 50% 25%,#000 28%,transparent 86%)}
 .top{position:sticky;top:0;z-index:150;padding:11px 14px;background:rgba(6,10,6,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;gap:8px}
 [data-theme="white"] .top{background:rgba(255,255,255,.95)}
 .top-left,.top-right{display:flex;align-items:center;gap:8px}
-.menu-btn,.icon-btn{width:40px;height:40px;border-radius:11px;cursor:pointer;background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:16px;display:grid;place-items:center}
-.shield{width:34px;height:40px;clip-path:polygon(50% 0,100% 18%,100% 72%,50% 100%,0 72%,0 18%);background:linear-gradient(160deg,var(--lime),var(--lime2));display:grid;place-items:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:14px;color:#061000}
-.brand{font-family:'Orbitron',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:1.4px}
+.menu-btn,.icon-btn{width:40px;height:40px;border-radius:11px;cursor:pointer;background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:16px;display:grid;place-items:center;transition:.2s}
+.menu-btn:hover,.icon-btn:hover{border-color:var(--lime);color:var(--lime)}
+.shield{width:34px;height:40px;clip-path:polygon(50% 0,100% 18%,100% 72%,50% 100%,0 72%,0 18%);background:linear-gradient(160deg,var(--lime),var(--lime2));display:grid;place-items:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:14px;color:#061000;box-shadow:0 0 16px var(--lime-glow)}
+.brand{font-family:'Orbitron',sans-serif;font-weight:800;font-size:11.5px;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .theme-chip{display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:11px;cursor:pointer;background:var(--card);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--txt)}
-.drawer{position:fixed;top:0;left:-320px;width:300px;height:100%;background:var(--card);z-index:1000;transition:left .32s;padding:18px 0 30px;border-right:1px solid var(--line2);overflow-y:auto}
-.drawer.open{left:0}.drawer-head{padding:4px 18px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);margin-bottom:10px}
-.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:12px 18px;color:var(--txt);text-decoration:none;font-size:13.5px;font-weight:600;border-left:3px solid transparent;cursor:pointer}
+.drawer{position:fixed;top:0;left:-320px;width:300px;height:100%;background:var(--card);z-index:1000;transition:left .32s cubic-bezier(.22,1,.36,1);padding:18px 0 30px;border-right:1px solid var(--line2);overflow-y:auto}
+.drawer.open{left:0;box-shadow:24px 0 70px rgba(0,0,0,.85)}
+.drawer-head{padding:4px 18px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);margin-bottom:10px}
+.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:12px 18px;color:var(--txt);text-decoration:none;font-size:13.5px;font-weight:600;border-left:3px solid transparent;cursor:pointer;transition:.18s}
 .drawer a:hover,.drawer .mi:hover{background:rgba(168,240,0,.08);color:var(--lime);border-left-color:var(--lime)}
 .drawer .lo{color:var(--red);margin-top:10px;border-top:1px solid var(--line);padding-top:14px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:900;opacity:0;pointer-events:none;transition:.25s}.ov.show{opacity:1;pointer-events:auto}
+.drawer .lo:hover{background:rgba(255,46,99,.08);color:var(--red);border-left-color:var(--red)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:900;opacity:0;pointer-events:none;transition:.25s}
+.ov.show{opacity:1;pointer-events:auto}
 
-.ctn{max-width:860px;margin:0 auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px}
+.ctn{max-width:880px;margin:0 auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px}
 .action-bar{display:flex;flex-wrap:wrap;gap:9px}
-.btn-lime{padding:11px 16px;border:none;border-radius:10px;background:linear-gradient(90deg,var(--lime),var(--lime2));color:#061000;font-weight:800;font-size:12.5px;text-decoration:none;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.btn-ghost{padding:11px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-weight:700;font-size:12.5px;cursor:pointer}
+.btn-lime{padding:11px 16px;border:none;border-radius:10px;background:linear-gradient(90deg,var(--lime),var(--lime2));color:#061000;font-weight:800;font-size:12.5px;text-decoration:none;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);box-shadow:0 6px 18px rgba(168,240,0,.28)}
+.btn-ghost{padding:11px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-weight:700;font-size:12.5px;cursor:pointer;transition:.2s}
 .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
 
 .banner{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:rgba(168,240,0,.08);border:1px solid var(--line2);font-size:12.5px}
@@ -39,12 +43,13 @@ body{padding-bottom:44px}
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .card-head h2{font-size:16px;font-weight:800}
 .ext-row{display:flex;gap:10px;flex-wrap:wrap}
-.ext-row select{height:42px;padding:0 12px;border-radius:10px;background:var(--inp);border:1px solid var(--line);color:var(--txt);font-weight:600}
+.ext-row select{height:42px;padding:0 12px;border-radius:10px;background:var(--inp);border:1px solid var(--line);color:var(--txt);font-weight:600;outline:none}
 .toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .toggle-row p{font-size:12px;color:var(--mut);margin-top:3px}
-.sw{width:46px;height:26px;border-radius:99px;border:none;cursor:pointer;background:var(--line);position:relative;flex-shrink:0}
+.sw{width:46px;height:26px;border-radius:99px;border:none;cursor:pointer;background:var(--line);position:relative;flex-shrink:0;transition:.2s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
-.sw.on{background:var(--lime)}.sw.on::after{left:23px;background:#061000}
+.sw.on{background:var(--lime)}
+.sw.on::after{left:23px;background:#061000}
 
 .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ms{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
@@ -52,9 +57,10 @@ body{padding-bottom:44px}
 .ms .vl{font-family:'Orbitron',sans-serif;font-size:20px;color:var(--lime);margin-top:3px}
 
 .search{width:100%;height:42px;padding:0 14px;border-radius:11px;background:var(--inp);border:1px solid var(--line);color:var(--txt);font-size:13px;outline:none;margin-bottom:12px}
+.search:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(168,240,0,.12)}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .filters,.exports{display:flex;gap:6px;flex-wrap:wrap}
-.fpill,.exp-btn{padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;cursor:pointer}
+.fpill,.exp-btn{padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;cursor:pointer;transition:.2s}
 .fpill.active{background:var(--lime);color:#061000;border-color:var(--lime)}
 .exp-btn{color:var(--lime);border-color:var(--line2)}
 
@@ -64,12 +70,15 @@ th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white
 th{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--lime);text-transform:uppercase}
 .k-chip{font-family:'JetBrains Mono',monospace;color:var(--lime);font-weight:700}
 .badge-s{padding:3px 8px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700}
-.active-b{background:rgba(168,240,0,.14);color:var(--lime)}.exp-b{background:rgba(255,46,99,.14);color:var(--red)}
-.btn-s{padding:5px 8px;border-radius:7px;border:1px solid var(--line2);background:var(--card2);color:var(--txt);font-size:10.5px;font-weight:700;cursor:pointer;margin-right:3px}
+.active-b{background:rgba(168,240,0,.14);color:var(--lime)}
+.exp-b{background:rgba(255,46,99,.14);color:var(--red)}
+.btn-s{padding:5px 8px;border-radius:7px;border:1px solid var(--line2);background:var(--card2);color:var(--txt);font-size:10.5px;font-weight:700;cursor:pointer;margin-right:3px;transition:.2s}
+.btn-s:hover{border-color:var(--lime);color:var(--lime)}
 .btn-s.d{border-color:rgba(255,46,99,.4);color:var(--red)}
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--card);color:var(--txt);padding:12px 20px;border-radius:12px;border:1px solid var(--line2);border-left:4px solid var(--lime);opacity:0;pointer-events:none;transition:.25s;z-index:9999}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.err{border-left-color:var(--red)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--card);color:var(--txt);padding:12px 20px;border-radius:12px;border:1px solid var(--line2);border-left:4px solid var(--lime);opacity:0;pointer-events:none;transition:.25s;z-index:9999;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-left-color:var(--red)}
 </style>
 </head>
 <body>
@@ -78,7 +87,7 @@ th{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--lime);text
   <div class="top-left">
     <button class="menu-btn" onclick="openD()">☰</button>
     <div class="shield">V</div>
-    <span class="brand">@Src_Leaker_Vip</span>
+    <span class="brand">SepaxYt Kuro Panel Vip</span>
   </div>
   <div class="top-right">
     <button class="icon-btn" onclick="refreshAll()">↻</button>
@@ -88,7 +97,7 @@ th{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--lime);text
 
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
-    <div><b style="font-family:'Orbitron',sans-serif;font-size:13px">@Src_Leaker_Vip</b><div style="font-size:10px;color:var(--mut)">VIP MOD PANEL</div></div>
+    <div><b style="font-family:'Orbitron',sans-serif;font-size:12px">SepaxYt Kuro Panel Vip</b><div style="font-size:10px;color:var(--mut)">VIP MOD PANEL</div></div>
     <button class="icon-btn" onclick="closeD()">✕</button>
   </div>
   <div id="menu"></div>
@@ -185,11 +194,22 @@ function closeD(){document.getElementById("drawer").classList.remove("open");doc
 function logout(){localStorage.removeItem("sx_session");location.href=window.sxUrl?window.sxUrl("/"):"/";}
 
 async function kvLoad(){try{const r=await fetch("/api/kv");if(!r.ok)return;const d=await r.json();if(Array.isArray(d.users)&&d.users.length)localStorage.setItem("sx_users",JSON.stringify(d.users));if(Array.isArray(d.keys))localStorage.setItem("sx_keys",JSON.stringify(d.keys));if(d.server)localStorage.setItem("sx_server",JSON.stringify(d.server));if(Array.isArray(d.logs))localStorage.setItem("sx_logs",JSON.stringify(d.logs));}catch(e){}}
-async function kvSave(k,v){const r=await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,value:v})});if(!r.ok)throw new Error("Save failed");}
+async function kvSave(k,v){const r=await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${ses?.token||""}`},body:JSON.stringify({key:k,value:v})});if(!r.ok)throw new Error("Save failed");}
 async function addLog(action){try{const logs=JSON.parse(localStorage.getItem("sx_logs")||"[]");logs.unshift({user:ses.username||"USER",action,time:Date.now()});const t=logs.slice(0,30);localStorage.setItem("sx_logs",JSON.stringify(t));await kvSave("sx_logs",t);}catch(e){}}
 
 let user,currentPage=1,activeFilter="all",lastFiltered=[],revealKeys=false;
 const PER_PAGE=10;
+
+function parseExp(k){
+  if(!k.expired_date)return 0;
+  if(typeof k.expired_date==="number")return k.expired_date;
+  const t=new Date(k.expired_date).getTime();
+  return isNaN(t)?0:t;
+}
+function isKeyActive(k){
+  const exp=parseExp(k);
+  return k.status===1 && (!exp || exp>Date.now());
+}
 
 function syncAutoUi(){
   const srv=JSON.parse(localStorage.getItem("sx_server")||"{}");
@@ -223,9 +243,13 @@ async function init(){
   if(!user){logout();return;}
   const admin=user.level===1;
   document.getElementById("menu").innerHTML=`
-    <a href="/dashboard">⊞ Dashboard</a><a href="/generate">⊕ Generate Key</a><a href="/keys">☰ Manage Keys</a>
-    <a href="/server">🖥 Online System</a><a href="/lib">📚 Online LIB</a><a href="/settings">⚙ Settings</a>
-    ${admin?`<a href="/users">👥 Manage Users</a><a href="/referral">🎁 Referrals</a>`:""}
+    <a href="/dashboard">⊞ Dashboard</a>
+    <a href="/generate">⊕ Generate Key</a>
+    <a href="/keys">☰ Manage Keys</a>
+    <a href="/server">🖥 Online System</a>
+    <a href="/lib">📚 Online LIB</a>
+    <a href="/settings">⚙ Settings</a>
+    ${admin?`<a href="/users">👥 Manage Users</a><a href="/referral">🎁 Referrals</a><a href="/logs">📜 Activity Logs</a><a href="/tier-pricing">💎 Tier Pricing</a>`:""}
     <a href="https://t.me/luafucker" target="_blank" rel="noopener">✈ Support (@luafucker)</a>
     <div class="mi lo" onclick="logout()">⏻ Logout</div>`;
   syncAutoUi();render();
@@ -234,7 +258,6 @@ async function refreshAll(){toast("Syncing...");await init();toast("Keys updated
 function toggleReveal(){revealKeys=!revealKeys;document.getElementById("showBtn").textContent=revealKeys?"🙈 Hide":"👁 Show";render();}
 function setFilter(f,el){activeFilter=f;currentPage=1;document.querySelectorAll(".fpill").forEach(b=>b.classList.remove("active"));el.classList.add("active");render();}
 function changePage(d){currentPage+=d;render();}
-function isKeyActive(k){return k.status===1&&(!k.expired_date||new Date(k.expired_date)>Date.now());}
 
 function render(){
   const q=(document.getElementById("q").value||"").toLowerCase();
@@ -259,25 +282,77 @@ function render(){
   const items=ordered.slice((currentPage-1)*PER_PAGE,currentPage*PER_PAGE);
   tb.innerHTML=items.map(k=>{
     const devs=k.devices?k.devices.split(",").filter(Boolean).length:0;
-    const exp=k.expired_date?new Date(k.expired_date).toLocaleDateString():"-";
+    const expMs=parseExp(k);
+    const exp=expMs?new Date(expMs).toLocaleDateString():"-";
     const active=isKeyActive(k),safe=String(k.user_key).replace(/'/g,"\\'");
     const label=revealKeys?k.user_key:(k.user_key.length>12?k.user_key.slice(0,8)+"••••":k.user_key);
     return `<tr><td>${k.game||"PUBG"}</td><td><span class="k-chip">${label}</span></td><td>${devs}/${k.max_devices}</td><td>${k.duration}d</td><td>${exp}</td><td><span class="badge-s ${active?"active-b":"exp-b"}">${active?"ACTIVE":"EXPIRED"}</span></td><td><button class="btn-s" onclick="copyKey('${safe}')">Copy</button><button class="btn-s" onclick="resetKey('${safe}')">Reset</button><button class="btn-s" onclick="extendKey('${safe}',7)">+7D</button><button class="btn-s d" onclick="delKey('${safe}')">Del</button></td></tr>`;
   }).join("");
   pager.style.display="flex";
   document.getElementById("pgInfo").textContent=`PAGE ${currentPage} / ${totalPages}`;
-  document.getElementById("prevBtn").disabled=currentPage<=1;document.getElementById("nextBtn").disabled=currentPage>=totalPages;
+  document.getElementById("prevBtn").disabled=currentPage<=1;
+  document.getElementById("nextBtn").disabled=currentPage>=totalPages;
 }
 
 function copyKey(k){navigator.clipboard?.writeText(k);toast("Key copied");}
 function copyAllVisible(){if(!lastFiltered.length)return toast("No keys",1);navigator.clipboard?.writeText(lastFiltered.map(k=>k.user_key).join("\n"));toast(`Copied ${lastFiltered.length} keys`);}
-function exportVisibleTxt(){if(!lastFiltered.length)return toast("No keys",1);const blob=new Blob([lastFiltered.map(k=>k.user_key).join("\n")],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`src-leaker-${activeFilter}-keys.txt`;a.click();}
-async function resetKey(k){const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");const rec=keys.find(x=>x.user_key===k);if(!rec)return;rec.devices="";await kvSave("sx_keys",keys);localStorage.setItem("sx_keys",JSON.stringify(keys));await addLog(`Reset HWID ${k}`);render();toast("Devices reset");}
-async function resetAllDevices(){const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");keys.forEach(k=>{if(user.level===1||k.registrator===user.username)k.devices="";});await kvSave("sx_keys",keys);localStorage.setItem("sx_keys",JSON.stringify(keys));render();toast("All visible HWID reset");}
-async function extendKey(k,days){const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");const rec=keys.find(x=>x.user_key===k);if(!rec)return;const base=rec.expired_date&&rec.expired_date>Date.now()?Number(rec.expired_date):Date.now();rec.expired_date=base+days*86400000;rec.duration=(Number(rec.duration)||0)+days;rec.status=1;await kvSave("sx_keys",keys);localStorage.setItem("sx_keys",JSON.stringify(keys));await addLog(`Extended ${k} +${days}D`);render();toast(`Extended +${days}D`);}
-async function extendVisible(){const days=+document.getElementById("extDur").value||1;const set=new Set(lastFiltered.map(k=>k.user_key));if(!set.size)return toast("No keys",1);const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");keys.forEach(k=>{if(set.has(k.user_key)){const base=k.expired_date&&k.expired_date>Date.now()?Number(k.expired_date):Date.now();k.expired_date=base+days*86400000;k.duration=(Number(k.duration)||0)+days;k.status=1;}});await kvSave("sx_keys",keys);localStorage.setItem("sx_keys",JSON.stringify(keys));render();toast(`Extended ${set.size} keys +${days}D`);}
-async function delKey(k){const nk=JSON.parse(localStorage.getItem("sx_keys")||"[]").filter(x=>x.user_key!==k);await kvSave("sx_keys",nk);localStorage.setItem("sx_keys",JSON.stringify(nk));await addLog(`Deleted ${k}`);render();toast("Key deleted");}
-async function deleteAllKeys(){const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");const my=user.level===1?keys:keys.filter(k=>k.registrator===user.username);if(!my.length)return toast("No keys",1);if(!confirm(`Delete ALL ${my.length} keys?`))return;const nk=user.level===1?[]:keys.filter(k=>k.registrator!==user.username);await kvSave("sx_keys",nk);localStorage.setItem("sx_keys",JSON.stringify(nk));render();toast(`Deleted ${my.length} keys`);}
+function exportVisibleTxt(){if(!lastFiltered.length)return toast("No keys",1);const blob=new Blob([lastFiltered.map(k=>k.user_key).join("\n")],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`sepaxyt-kuro-${activeFilter}-keys.txt`;a.click();}
+
+async function resetKey(k){
+  const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  const rec=keys.find(x=>x.user_key===k);if(!rec)return;
+  rec.devices="";
+  await kvSave("sx_keys",keys);localStorage.setItem("sx_keys",JSON.stringify(keys));
+  await addLog(`Reset HWID ${k}`);render();toast("Devices reset");
+}
+async function resetAllDevices(){
+  const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  keys.forEach(k=>{if(user.level===1||k.registrator===user.username)k.devices="";});
+  await kvSave("sx_keys",keys);localStorage.setItem("sx_keys",JSON.stringify(keys));
+  render();toast("All visible HWID reset");
+}
+async function extendKey(k,days){
+  const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  const rec=keys.find(x=>x.user_key===k);if(!rec)return;
+  const expMs=parseExp(rec);
+  const base=(expMs && expMs>Date.now())?expMs:Date.now();
+  rec.expired_date=base+days*86400000;
+  rec.duration=(Number(rec.duration)||0)+days;
+  rec.status=1;
+  await kvSave("sx_keys",keys);localStorage.setItem("sx_keys",JSON.stringify(keys));
+  await addLog(`Extended ${k} +${days}D`);render();toast(`Extended +${days}D`);
+}
+async function extendVisible(){
+  const days=+document.getElementById("extDur").value||1;
+  const set=new Set(lastFiltered.map(k=>k.user_key));
+  if(!set.size)return toast("No keys",1);
+  const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  keys.forEach(k=>{
+    if(set.has(k.user_key)){
+      const expMs=parseExp(k);
+      const base=(expMs && expMs>Date.now())?expMs:Date.now();
+      k.expired_date=base+days*86400000;
+      k.duration=(Number(k.duration)||0)+days;
+      k.status=1;
+    }
+  });
+  await kvSave("sx_keys",keys);localStorage.setItem("sx_keys",JSON.stringify(keys));
+  render();toast(`Extended ${set.size} keys +${days}D`);
+}
+async function delKey(k){
+  const nk=JSON.parse(localStorage.getItem("sx_keys")||"[]").filter(x=>x.user_key!==k);
+  await kvSave("sx_keys",nk);localStorage.setItem("sx_keys",JSON.stringify(nk));
+  await addLog(`Deleted ${k}`);render();toast("Key deleted");
+}
+async function deleteAllKeys(){
+  const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  const my=user.level===1?keys:keys.filter(k=>k.registrator===user.username);
+  if(!my.length)return toast("No keys",1);
+  if(!confirm(`Delete ALL ${my.length} keys?`))return;
+  const nk=user.level===1?[]:keys.filter(k=>k.registrator!==user.username);
+  await kvSave("sx_keys",nk);localStorage.setItem("sx_keys",JSON.stringify(nk));
+  render();toast(`Deleted ${my.length} keys`);
+}
 init();
 </script>
 </body>

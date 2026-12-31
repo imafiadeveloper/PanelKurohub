@@ -13,6 +13,8 @@
     { "source": "/settings", "destination": "/settings" },
     { "source": "/users", "destination": "/users" },
     { "source": "/referral", "destination": "/referral" },
+    { "source": "/logs", "destination": "/logs" },
+    { "source": "/tier-pricing", "destination": "/tier-pricing" },
     { "source": "/admin/users", "destination": "/users" },
     { "source": "/admin/referral", "destination": "/referral" },
 
@@ -28,6 +30,8 @@
     { "source": "/:owner/settings", "destination": "/settings" },
     { "source": "/:owner/users", "destination": "/users" },
     { "source": "/:owner/referral", "destination": "/referral" },
+    { "source": "/:owner/logs", "destination": "/logs" },
+    { "source": "/:owner/tier-pricing", "destination": "/tier-pricing" },
     { "source": "/:owner", "destination": "/" }
   ]
 }
