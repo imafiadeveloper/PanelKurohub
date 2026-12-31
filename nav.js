@@ -1,7 +1,7 @@
 // nav.js — Keeps /:owner prefix on all panel links (e.g. /kaaldino/dashboard)
 (function () {
   const RESERVED = new Set([
-    "", "login", "register", "dashboard", "server", "lib",
+    "", "login", "register", "reset", "dashboard", "server", "lib",
     "keys", "generate", "settings", "users", "referral",
     "admin", "api", "connect"
   ]);
@@ -10,7 +10,6 @@
   const first = (parts[0] || "").toLowerCase();
   const owner = first && !RESERVED.has(first) ? parts[0] : "";
 
-  // Global helper for JS redirects (e.g. location.href = sxUrl('/dashboard'))
   window.sxOwner = owner;
   window.sxUrl = function (path) {
     if (!path || !path.startsWith("/") || path.startsWith("/api/") || path.startsWith("/connect")) {
@@ -36,7 +35,6 @@
     });
   }
 
-  // Click par bhi prefix safe rakho (dynamic links ke liye)
   document.addEventListener("click", function (e) {
     if (!owner) return;
     const a = e.target.closest('a[href^="/"]');

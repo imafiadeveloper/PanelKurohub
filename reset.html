@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#070b06">
+<title>Reset Password | @Src_Leaker_Vip</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--lime:#a8f000;--lime2:#8fd400;--bg:#070b06;--card:#0b110a;--inp:#090f08;--txt:#eef7e6;--mut:#7c8b7c;--line:rgba(255,255,255,.08);--line2:rgba(168,240,0,.18);--red:#ff2e63}
+[data-theme="white"]{--bg:#f2f6ec;--card:#ffffff;--inp:#f4f7f0;--txt:#111a10;--mut:#637263;--line:rgba(0,0,0,.08);--line2:rgba(120,170,0,.3)}
+html,body{min-height:100vh;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+body{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:70px 18px 30px;position:relative}
+.bg{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse 55% 38% at 85% 8%,rgba(168,240,0,.12),transparent 65%),var(--bg)}
+.bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55;background-image:linear-gradient(rgba(168,240,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(168,240,0,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 50% 45%,#000 25%,transparent 82%)}
+.theme-chip{position:fixed;top:18px;right:16px;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:11px;cursor:pointer;background:rgba(12,18,10,.85);border:1px solid var(--line2);color:var(--txt);font-size:12.5px;font-weight:700}
+[data-theme="white"] .theme-chip{background:rgba(255,255,255,.9)}
+.card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:30px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.brand-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}
+.shield{width:46px;height:54px;filter:drop-shadow(0 0 14px rgba(168,240,0,.45))}
+.brand-row h1{font-family:'Orbitron',sans-serif;font-weight:800;font-size:20px}
+.sub{text-align:center;font-size:12.5px;color:var(--mut);margin-bottom:22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--inp);border:1px solid var(--line);border-radius:13px;padding:5px;gap:4px;margin-bottom:22px}
+.tab{border:none;background:transparent;cursor:pointer;padding:12px 6px;font-size:12.5px;font-weight:700;color:var(--mut);border-radius:9px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.tab.active{background:linear-gradient(90deg,var(--lime),var(--lime2));color:#071000;font-weight:800}
+label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--txt);margin:14px 0 7px;text-transform:uppercase}
+.field{position:relative;display:flex;align-items:center}
+.field input{width:100%;padding:14px 42px;background:var(--inp);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:13.5px;outline:none}
+.field input:focus{border-color:var(--lime)}
+.field .ic{position:absolute;left:14px;color:var(--mut);pointer-events:none}
+.btn{width:100%;margin-top:20px;padding:16px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--lime),var(--lime2));color:#071000;font-weight:800;font-size:14px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.ok-box{display:none;margin-top:14px;padding:12px;border-radius:11px;background:var(--inp);border:1px dashed var(--lime);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--lime);word-break:break-all}
+.divider{height:1px;background:var(--line);margin:20px 0 14px}
+.support{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--txt);font-size:13px;font-weight:700}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(40px);background:var(--card);color:var(--txt);padding:13px 22px;border-radius:12px;border:1px solid var(--line2);border-left:4px solid var(--lime);opacity:0;pointer-events:none;transition:.3s;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.err{border-left-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="bg-grid"></div>
+<button class="theme-chip" onclick="toggleTheme()"><span id="themeIc">☀</span><span data-theme-label>White</span></button>
+<div class="card">
+  <div class="brand-row">
+    <svg class="shield" viewBox="0 0 64 76" fill="none"><path d="M32 2 L60 14 V44 C60 58 46 68 32 74 C18 68 4 58 4 44 V14 Z" fill="#0d180a" stroke="#a8f000" stroke-width="2.5"/><text x="32" y="48" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="26" fill="#a8f000">V</text></svg>
+    <h1>@Src_Leaker_Vip</h1>
+  </div>
+  <p class="sub">Reset account password</p>
+  <div class="tabs">
+    <button class="tab" onclick="location.href='/'">Login</button>
+    <button class="tab" onclick="location.href='/register'">Register</button>
+    <button class="tab active" onclick="location.href='/reset'">Reset</button>
+  </div>
+  <label>Username</label>
+  <div class="field"><span class="ic">👤</span><input id="u" placeholder="Registered username"></div>
+  <label>Used Referral Code</label>
+  <div class="field"><span class="ic">🎟</span><input id="r" placeholder="Referral used at signup" oninput="this.value=this.value.toUpperCase().trim()"></div>
+  <label>New Password</label>
+  <div class="field"><span class="ic">🔒</span><input id="p" type="password" placeholder="Min 6 chars"></div>
+  <label>Confirm New Password</label>
+  <div class="field"><span class="ic">🔑</span><input id="p2" type="password" placeholder="Retype new password"></div>
+  <button class="btn" id="btn" onclick="doReset()">Reset Password</button>
+  <div class="ok-box" id="okBox"></div>
+  <div class="divider"></div>
+  <a class="support" href="https://t.me/luafucker" target="_blank">✈ Contact Support (@luafucker)</a>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const THEME_KEY="slv_theme";
+function getTheme(){return localStorage.getItem(THEME_KEY)==="white"?"white":"dark";}
+function applyTheme(m){const n=m==="white"?"white":"dark";localStorage.setItem(THEME_KEY,n);document.documentElement.setAttribute("data-theme",n);document.querySelectorAll("[data-theme-label]").forEach(e=>e.textContent=n==="white"?"Dark":"White");const ic=document.getElementById("themeIc");if(ic)ic.textContent=n==="white"?"🌙":"☀";}
+function toggleTheme(){applyTheme(getTheme()==="dark"?"white":"dark");}
+applyTheme(getTheme());
+function toast(m,e){const t=document.getElementById("toast");t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2600);}
+function cleanUser(v){return v.trim().toLowerCase().replace(/[^a-z0-9_-]/g,"");}
+async function kvLoad(){const r=await fetch("/api/kv");if(!r.ok)return;const d=await r.json();if(Array.isArray(d.users)&&d.users.length)localStorage.setItem("sx_users",JSON.stringify(d.users));if(Array.isArray(d.refs))localStorage.setItem("sx_ref",JSON.stringify(d.refs));}
+async function kvSave(k,v){const r=await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,value:v})});if(!r.ok)throw new Error(r.status);}
+async function doReset(){
+  const b=document.getElementById("btn");b.disabled=true;b.textContent="Resetting...";await kvLoad();
+  const u=cleanUser(document.getElementById("u").value),code=document.getElementById("r").value.trim().toUpperCase(),p=document.getElementById("p").value.trim(),p2=document.getElementById("p2").value.trim();
+  if(!u||!code||!p||!p2){b.disabled=false;b.textContent="Reset Password";return toast("Fill all fields",1);}
+  if(p.length<6||p!==p2){b.disabled=false;b.textContent="Reset Password";return toast("Password invalid or mismatch",1);}
+  const users=JSON.parse(localStorage.getItem("sx_users")||"[]"),refs=JSON.parse(localStorage.getItem("sx_ref")||"[]");
+  const user=users.find(x=>(x.username||"").trim().toLowerCase()===u);
+  const okRef=refs.some(x=>(x.code||"").trim().toUpperCase()===code&&(x.used_by||"").toLowerCase()===u)||(user&&user.ref_code===code);
+  if(!user||!okRef){b.disabled=false;b.textContent="Reset Password";return toast("User or referral verification failed",1);}
+  user.password=p;
+  try{await kvSave("sx_users",users);}catch(e){b.disabled=false;b.textContent="Reset Password";return toast("KV save failed",1);}
+  localStorage.setItem("sx_users",JSON.stringify(users));
+  const ok=document.getElementById("okBox");ok.style.display="block";ok.textContent=`Password updated for ${user.username}. Go to Login.`;
+  b.disabled=false;b.textContent="Reset Password";toast("Password Reset Done");
+}
+kvLoad();
+</script>
+</body>
+</html>

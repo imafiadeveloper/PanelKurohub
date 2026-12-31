@@ -1,329 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#02050a">
-<title>SepaxYt — Generate Keys</title>
+<meta name="theme-color" content="#070b06">
+<title>Generate Keys | @Src_Leaker_Vip</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="/nav.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --neon:#00ff9d;
-  --cyan:#00e5ff;
-  --purple:#b066ff;
-  --amber:#ffb800;
+  --lime:#a8f000;--lime2:#8fd400;--lime-glow:rgba(168,240,0,.35);
+  --bg:#060a06;--card:#0b110a;--card2:#0e150d;--inp:#080f08;
+  --txt:#eef7e6;--mut:#7c8b7c;--line:rgba(255,255,255,.07);--line2:rgba(168,240,0,.18);
   --red:#ff2e63;
-  --bg:#020408;
-  --surface:rgba(8,14,24,.7);
-  --inp:rgba(4,9,16,.88);
-  --txt:#f4fffb;
-  --mut:#7d95a5;
-  --line:rgba(255,255,255,.075);
 }
+[data-theme="white"]{
+  --bg:#f2f6ec;--card:#ffffff;--card2:#f7faf3;--inp:#f0f4eb;
+  --txt:#111a10;--mut:#637263;--line:rgba(0,0,0,.07);--line2:rgba(110,160,0,.28);
+}
+html,body{min-height:100vh;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;transition:background .25s,color .25s}
+body{padding-bottom:44px}
+.bg-grid{position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.55;background-image:linear-gradient(rgba(168,240,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(168,240,0,.04) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 50% 25%,#000 28%,transparent 86%)}
+.top{position:sticky;top:0;z-index:150;padding:11px 14px;background:rgba(6,10,6,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;gap:8px}
+[data-theme="white"] .top{background:rgba(255,255,255,.95)}
+.top-left,.top-right{display:flex;align-items:center;gap:8px}
+.menu-btn,.icon-btn{width:40px;height:40px;border-radius:11px;cursor:pointer;background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:16px;display:grid;place-items:center}
+.menu-btn:hover,.icon-btn:hover{border-color:var(--lime);color:var(--lime)}
+.shield{width:34px;height:40px;clip-path:polygon(50% 0,100% 18%,100% 72%,50% 100%,0 72%,0 18%);background:linear-gradient(160deg,var(--lime),var(--lime2));display:grid;place-items:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:14px;color:#061000}
+.brand{font-family:'Orbitron',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:1.4px}
+.theme-chip{display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:11px;cursor:pointer;background:var(--card);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--txt)}
+.bal-chip{padding:8px 11px;border-radius:10px;background:rgba(168,240,0,.1);border:1px solid var(--line2);font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;color:var(--lime)}
 
-html,body{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  background:var(--bg);
-  color:var(--txt);
-  min-height:100vh;
-  overflow-x:hidden;
-}
-body{padding-bottom:108px}
+.drawer{position:fixed;top:0;left:-320px;width:300px;height:100%;background:var(--card);z-index:1000;transition:left .32s cubic-bezier(.22,1,.36,1);padding:18px 0 30px;border-right:1px solid var(--line2);overflow-y:auto}
+.drawer.open{left:0;box-shadow:24px 0 70px rgba(0,0,0,.85)}
+.drawer-head{padding:4px 18px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);margin-bottom:10px}
+.drawer a,.drawer .mi{display:flex;align-items:center;gap:12px;padding:12px 18px;color:var(--txt);text-decoration:none;font-size:13.5px;font-weight:600;border-left:3px solid transparent;cursor:pointer}
+.drawer a:hover,.drawer .mi:hover{background:rgba(168,240,0,.08);color:var(--lime);border-left-color:var(--lime)}
+.drawer .lo{color:var(--red);margin-top:10px;border-top:1px solid var(--line);padding-top:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:900;opacity:0;pointer-events:none;transition:.25s}.ov.show{opacity:1;pointer-events:auto}
 
-/* === BACKGROUND SYSTEM === */
-.bg-canvas{
-  position:fixed;inset:0;z-index:-5;
-  background:
-    radial-gradient(ellipse 70% 45% at 15% 0%,rgba(0,255,157,.13),transparent 65%),
-    radial-gradient(ellipse 60% 45% at 90% 10%,rgba(0,229,255,.12),transparent 60%),
-    radial-gradient(ellipse 70% 50% at 50% 100%,rgba(176,102,255,.1),transparent 65%),
-    #020408;
-}
-.bg-grid{
-  position:fixed;inset:0;z-index:-4;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(0,255,157,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);
-  background-size:38px 38px;
-  mask-image:radial-gradient(ellipse at 50% 25%,#000 30%,transparent 85%);
-  animation:gridMove 22s linear infinite;
-}
-@keyframes gridMove{from{background-position:0 0}to{background-position:38px 38px}}
-.noise{
-  position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.035;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-2;pointer-events:none;opacity:.32;animation:drift 14s ease-in-out infinite alternate}
-.orb-1{width:280px;height:280px;background:var(--neon);top:-110px;left:-90px}
-.orb-2{width:260px;height:260px;background:var(--cyan);bottom:40px;right:-110px;animation-delay:-5s}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(28px,24px) scale(1.14)}}
+.ctn{max-width:740px;margin:0 auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:18px 16px}
+.head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.4px;color:var(--lime);text-transform:uppercase}
+.card h1,.card h2{font-size:20px;font-weight:800;margin-top:2px}
+.pill-btn{padding:9px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:var(--txt);text-decoration:none;font-size:12px;font-weight:700}
+.pill-btn:hover{border-color:var(--lime);color:var(--lime)}
 
-/* === HEADER === */
-.top{
-  position:sticky;top:0;z-index:120;padding:12px 16px;
-  background:rgba(3,7,14,.76);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
-  border-bottom:1px solid rgba(0,255,157,.16);
-  display:flex;justify-content:space-between;align-items:center;
-}
-.top-left{display:flex;align-items:center;gap:10px}
-.logo-mark{
-  width:34px;height:34px;border-radius:11px;
-  background:linear-gradient(135deg,var(--neon),var(--cyan));
-  display:grid;place-items:center;color:#02100a;font-family:'Orbitron',sans-serif;font-weight:900;font-size:15px;
-  box-shadow:0 0 20px rgba(0,255,157,.4);
-}
-.brand{
-  font-family:'Orbitron',sans-serif;font-weight:900;font-size:17px;letter-spacing:3.5px;
-  background:linear-gradient(90deg,#fff,var(--neon),var(--cyan));background-size:200% auto;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;
-}
-@keyframes shine{to{background-position:200% center}}
-.top-right{display:flex;align-items:center;gap:8px}
-.icon-btn{
-  width:40px;height:40px;border-radius:12px;cursor:pointer;
-  background:rgba(255,255,255,.04);border:1px solid var(--line);
-  color:var(--txt);font-size:17px;display:grid;place-items:center;transition:.22s;
-}
-.icon-btn:hover{border-color:rgba(0,255,157,.45);color:var(--neon);background:rgba(0,255,157,.08)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--inp);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+.tab{border:none;background:transparent;padding:11px 6px;border-radius:9px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.tab.active{background:linear-gradient(90deg,var(--lime),var(--lime2));color:#061000;font-weight:800}
 
-/* === DRAWER === */
-.drawer{
-  position:fixed;top:0;left:-310px;width:296px;height:100%;
-  background:rgba(4,8,16,.97);backdrop-filter:blur(30px);
-  z-index:1000;transition:.36s cubic-bezier(.22,1,.36,1);
-  padding:20px 0 30px;border-right:1px solid rgba(0,255,157,.22);overflow-y:auto;
-}
-.drawer.open{left:0;box-shadow:26px 0 80px rgba(0,0,0,.92)}
-.drawer-head{
-  padding:4px 22px 18px;display:flex;justify-content:space-between;align-items:center;
-  border-bottom:1px solid var(--line);margin-bottom:10px;
-}
-.drawer .db{
-  font-family:'Orbitron',sans-serif;font-weight:900;font-size:20px;letter-spacing:4px;
-  background:linear-gradient(90deg,var(--neon),var(--cyan));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.drawer-sub{font-size:10px;color:var(--mut);letter-spacing:1.4px;text-transform:uppercase;margin-top:2px;font-family:'JetBrains Mono',monospace}
-.drawer a,.drawer .mi{
-  display:flex;align-items:center;gap:13px;padding:13px 22px;color:#dbeee6;
-  text-decoration:none;font-size:13.5px;font-weight:600;
-  border-left:3px solid transparent;cursor:pointer;transition:.2s;
-}
-.drawer a:hover,.drawer .mi:hover{
-  background:linear-gradient(90deg,rgba(0,255,157,.12),transparent);
-  color:var(--neon);border-left-color:var(--neon);padding-left:26px;
-}
-.drawer .lo{color:var(--red);margin-top:8px;border-top:1px solid var(--line);padding-top:16px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.76);backdrop-filter:blur(6px);z-index:900;opacity:0;pointer-events:none;transition:.3s}
-.ov.show{opacity:1;pointer-events:auto}
-
-/* === CONTAINER === */
-.ctn{max-width:780px;margin:0 auto;padding:16px 15px;display:flex;flex-direction:column;gap:16px;animation:rise .6s cubic-bezier(.22,1,.36,1)}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-
-/* === PANEL === */
-.panel{
-  border-radius:22px;padding:1.2px;
-  background:linear-gradient(145deg,rgba(0,255,157,.42),rgba(0,229,255,.14),rgba(255,255,255,.06));
-  box-shadow:0 18px 46px rgba(0,0,0,.55);
-}
-.panel-in{
-  background:var(--surface);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border-radius:20.8px;overflow:hidden;
-}
-.ph{
-  padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;
-  border-bottom:1px solid var(--line);
-  background:linear-gradient(90deg,rgba(0,255,157,.08),transparent);
-}
-.ph-title{
-  display:flex;align-items:center;gap:8px;
-  font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:2.2px;color:#eafff6;
-}
-.ph-title::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--neon);box-shadow:0 0 10px var(--neon)}
-.ph-tag{
-  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.8px;
-  padding:4px 10px;border-radius:8px;color:var(--neon);
-  background:rgba(0,255,157,.12);border:1px solid rgba(0,255,157,.35);white-space:nowrap;
-}
-.pb{padding:18px}
-
-/* === MODE TABS === */
-.tabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;
-  border-radius:15px;background:rgba(0,0,0,.4);border:1px solid var(--line);margin-bottom:6px;
-}
-.tab{
-  padding:11px 10px;border-radius:11px;border:none;background:transparent;color:var(--mut);
-  font-family:'Orbitron',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:1.2px;
-  cursor:pointer;transition:.22s;
-}
-.tab.active{
-  color:#02100a;background:linear-gradient(135deg,var(--neon),var(--cyan));
-  box-shadow:0 6px 20px rgba(0,255,157,.32);
-}
-
-/* === FORM === */
-label{
-  display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mut);
-  margin:14px 0 6px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;
-}
-input,select{
-  width:100%;padding:13px 14px;background:var(--inp);
-  border:1.5px solid rgba(255,255,255,.09);border-radius:13px;
-  color:var(--txt);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;
-  outline:none;transition:.22s;
-}
-input:focus,select:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,157,.14)}
+label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.4px;color:var(--mut);margin:14px 0 6px;text-transform:uppercase}
+label:first-child{margin-top:0}
+input,select{width:100%;height:46px;padding:0 14px;background:var(--inp);border:1px solid var(--line);border-radius:11px;color:var(--txt);font-size:13.5px;font-weight:600;outline:none}
+input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(168,240,0,.12)}
 select:disabled{opacity:.55;cursor:not-allowed}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 
-.est-box{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-top:14px;padding:13px 15px;border-radius:14px;
-  background:linear-gradient(90deg,rgba(0,255,157,.1),rgba(0,229,255,.07));
-  border:1px solid rgba(0,255,157,.3);
-}
-.est-box span{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#b8d6c9;letter-spacing:1px;text-transform:uppercase}
-.est-box b{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:900;color:var(--neon);text-shadow:0 0 14px rgba(0,255,157,.4)}
+.slider-box{background:var(--inp);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:6px}
+.slider-box input[type="range"]{height:auto;padding:0;accent-color:var(--lime);cursor:pointer}
+.slider-marks{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mut);margin-top:6px}
 
-/* === BUTTONS === */
-.btn{
-  width:100%;padding:14px;border:none;border-radius:14px;color:#02100a;
-  font-weight:900;font-size:12.5px;font-family:'Orbitron',sans-serif;letter-spacing:2px;
-  cursor:pointer;margin-top:16px;background:linear-gradient(90deg,var(--neon),var(--cyan));
-  box-shadow:0 10px 28px rgba(0,255,157,.3);transition:.2s;
-}
-.btn:active{transform:scale(.97)}
+.est-box{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:14px 16px;border-radius:13px;background:var(--card2);border:1px solid var(--line2)}
+.est-box span{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--mut);text-transform:uppercase}
+.est-box b{font-family:'Orbitron',sans-serif;font-size:19px;color:var(--lime)}
+
+.btn{width:100%;margin-top:16px;padding:15px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--lime),var(--lime2));color:#061000;font-weight:800;font-size:13.5px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);box-shadow:0 10px 28px var(--lime-glow)}
 .btn:disabled{opacity:.6;cursor:not-allowed}
-.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.btn-sec{
-  padding:12px 10px;border-radius:12px;font-family:'Orbitron',sans-serif;font-size:10.5px;
-  font-weight:800;letter-spacing:1.2px;cursor:pointer;transition:.2s;
-  background:rgba(0,255,157,.09);border:1px solid rgba(0,255,157,.38);color:var(--neon);
-}
-.btn-sec.cyan{background:rgba(0,229,255,.09);border-color:rgba(0,229,255,.38);color:var(--cyan)}
-.btn-sec:active{transform:scale(.97)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.btn-sec{padding:11px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);color:var(--lime);font-size:11.5px;font-weight:800;cursor:pointer}
+.summary{background:var(--inp);border:1px solid var(--line2);border-radius:13px;padding:14px;font-size:13px}
+.summary .line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.summary .line:last-child{border-bottom:none}
+.summary .line b{font-family:'JetBrains Mono',monospace;color:var(--lime);word-break:break-all;text-align:right}
+pre{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--lime);max-height:220px;overflow-y:auto;background:var(--inp);border:1px solid var(--line2);padding:12px;border-radius:11px;margin-top:12px;line-height:1.8}
 
-/* === RESULT SUMMARY === */
-.summary{
-  background:rgba(0,0,0,.42);border:1px solid rgba(0,255,157,.28);
-  border-radius:15px;padding:15px;line-height:1.95;font-size:13px;
-}
-.summary .hd{font-family:'Orbitron',sans-serif;font-weight:800;color:var(--neon);font-size:12.5px;margin-bottom:8px;text-align:center;letter-spacing:1px}
-.summary .line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.05);padding:3px 0}
-.summary .line:last-child{border-bottom:none}
-.summary .line b{color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:12px;word-break:break-all;text-align:right}
-pre{
-  white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--neon);
-  max-height:210px;overflow-y:auto;background:var(--inp);
-  border:1px solid rgba(0,255,157,.22);padding:12px;border-radius:12px;margin-top:12px;line-height:1.8;
-}
-
-/* === FLOATING DOCK NAV === */
-.bnav{
-  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
-  width:calc(100% - 26px);max-width:460px;z-index:200;
-  background:rgba(6,12,22,.84);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
-  border:1px solid rgba(0,255,157,.22);border-radius:22px;
-  display:flex;justify-content:space-around;align-items:center;padding:8px;
-  box-shadow:0 18px 46px rgba(0,0,0,.85),0 0 26px rgba(0,255,157,.1);
-}
-.bnav a{
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  text-decoration:none;color:var(--mut);font-size:9.5px;font-weight:700;letter-spacing:.4px;
-  padding:7px 13px;border-radius:14px;transition:.2s;
-}
-.bnav a .bi{font-size:18px;line-height:1}
-.bnav a.active{
-  color:#02100a;background:linear-gradient(135deg,var(--neon),var(--cyan));
-  box-shadow:0 6px 20px rgba(0,255,157,.38);
-}
-.bnav a:not(.active):hover{color:var(--neon);background:rgba(0,255,157,.09)}
-
-/* === TOAST === */
-.toast{
-  position:fixed;bottom:98px;left:50%;transform:translateX(-50%) translateY(34px);
-  background:rgba(7,14,24,.96);padding:12px 20px;border-radius:13px;font-size:13px;font-weight:600;
-  border:1px solid rgba(0,255,157,.35);border-left:4px solid var(--neon);
-  box-shadow:0 14px 36px rgba(0,0,0,.7);
-  opacity:0;pointer-events:none;transition:.32s;z-index:9999;white-space:nowrap;
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.err{border-left-color:var(--red)}
+.footer{text-align:center;padding:10px 0;font-size:11.5px;color:var(--mut)}.footer a{color:var(--lime);text-decoration:none;font-weight:700}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--card);color:var(--txt);padding:12px 20px;border-radius:12px;border:1px solid var(--line2);border-left:4px solid var(--lime);opacity:0;pointer-events:none;transition:.25s;z-index:9999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.err{border-left-color:var(--red)}
+@media (max-width:520px){.grid-2,.btn-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="bg-canvas"></div>
 <div class="bg-grid"></div>
-<div class="noise"></div>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-
 <header class="top">
   <div class="top-left">
-    <div class="logo-mark">S</div>
-    <div class="brand">SEPAXYT</div>
+    <button class="menu-btn" onclick="openD()" aria-label="Menu">☰</button>
+    <div class="shield">V</div>
+    <span class="brand">@Src_Leaker_Vip</span>
   </div>
   <div class="top-right">
-    <button class="icon-btn" onclick="openD()" aria-label="Menu">☰</button>
+    <span class="bal-chip" id="balBadge">₹0</span>
+    <button class="theme-chip" onclick="toggleTheme()"><span id="themeIc">☀</span><span data-theme-label>White</span></button>
   </div>
 </header>
 
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
-    <div>
-      <div class="db">SEPAXYT</div>
-      <div class="drawer-sub">Command Suite v4.5</div>
-    </div>
-    <button class="icon-btn" onclick="closeD()" aria-label="Close">✕</button>
+    <div><b style="font-family:'Orbitron',sans-serif;font-size:13px">@Src_Leaker_Vip</b><div style="font-size:10px;color:var(--mut)">VIP MOD PANEL</div></div>
+    <button class="icon-btn" onclick="closeD()">✕</button>
   </div>
   <div id="menu"></div>
 </aside>
 <div class="ov" id="ov" onclick="closeD()"></div>
 
 <main class="ctn">
-  <section class="panel">
-    <div class="panel-in">
-      <div class="ph">
-        <span class="ph-title">GENERATE KEYS</span>
-        <span class="ph-tag" id="balBadge">₹0</span>
+  <section class="card">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">License Builder</div>
+        <h1>Generate License Key</h1>
       </div>
-      <div class="pb">
-        <div class="tabs">
-          <button type="button" class="tab active" id="tRand" onclick="setMode('random')">🎲 RANDOM KEY</button>
-          <button type="button" class="tab" id="tCust" onclick="setMode('custom')">✨ CUSTOM KEY</button>
-        </div>
+      <a href="/keys" class="pill-btn">☰ Key List</a>
+    </div>
 
-        <label>Game</label>
-        <select id="game"><option value="PUBG">PUBG Mobile</option></select>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tSingle" onclick="setMode('single')">Single Key</button>
+      <button type="button" class="tab" id="tBulk" onclick="setMode('bulk')">Bulk Key</button>
+      <button type="button" class="tab" id="tCustom" onclick="setMode('custom')">Custom</button>
+    </div>
 
-        <div id="customWrap" style="display:none;">
-          <label>Custom Key Name</label>
-          <input id="custom_key" placeholder="e.g. FREEVIPLOADER" oninput="this.value=this.value.toUpperCase().replace(/\s+/g,'')">
-        </div>
+    <label for="prefix">Key Prefix (Optional)</label>
+    <input id="prefix" placeholder="e.g. OWNER" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9_-]/g,'')">
 
-        <div class="grid-2">
-          <div>
-            <label>Max Devices</label>
-            <input id="max_devices" type="number" value="1" min="1">
-          </div>
-          <div>
-            <label>Bulk Keys</label>
-            <select id="bulk">
-              <option value="1">1 Key</option>
-              <option value="5">5 Keys</option>
-              <option value="10">10 Keys</option>
-              <option value="25">25 Keys</option>
-              <option value="50">50 Keys</option>
-              <option value="100">100 Keys</option>
-            </select>
-          </div>
-        </div>
+    <div id="customWrap" style="display:none">
+      <label for="custom_key">Custom Key Name</label>
+      <input id="custom_key" placeholder="e.g. FREEVIPLOADER" oninput="this.value=this.value.toUpperCase().replace(/\s+/g,'')">
+    </div>
 
-        <label>Duration (INR Rate)</label>
+    <div class="grid-2">
+      <div>
+        <label for="duration">Duration (INR Rate)</label>
         <select id="duration">
           <option value="1">1 Day — ₹80 / Device</option>
           <option value="3">3 Days — ₹240 / Device</option>
@@ -331,303 +139,194 @@ pre{
           <option value="30">30 Days — ₹2,400 / Device</option>
           <option value="60">60 Days — ₹4,800 / Device</option>
         </select>
-
-        <div class="est-box">
-          <span>Estimated Total</span>
-          <b id="est">₹80</b>
-        </div>
-
-        <button class="btn" id="genBtn" onclick="genKeys()">⚡ GENERATE NOW</button>
+      </div>
+      <div>
+        <label for="max_devices">Device Limit</label>
+        <input id="max_devices" type="number" value="1" min="1">
       </div>
     </div>
-  </section>
 
-  <!-- GENERATED SUCCESS CARD -->
-  <section class="panel" id="resCard" style="display:none;">
-    <div class="panel-in">
-      <div class="ph">
-        <span class="ph-title">KEY GENERATED</span>
-        <span class="ph-tag" id="rcnt">1</span>
+    <div class="grid-2">
+      <div>
+        <label for="game">Select Game / Server</label>
+        <select id="game"><option value="PUBG">PUBG Mobile</option></select>
       </div>
-      <div class="pb">
-        <div class="summary" id="summaryBox"></div>
-
-        <div class="btn-row">
-          <button type="button" class="btn-sec" onclick="copyFirst()">📋 COPY KEY</button>
-          <button type="button" class="btn-sec cyan" onclick="copyMsg()">📨 COPY MSG</button>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn-sec cyan" onclick="toggleEdit()">✏️ EDIT KEY</button>
-          <button type="button" class="btn-sec" onclick="dlKeys()">📥 DOWNLOAD</button>
-        </div>
-
-        <div id="editBox" style="display:none;margin-top:12px;">
-          <label>Edit Key Value</label>
-          <input id="editKeyInp" placeholder="Enter new key name">
-          <button type="button" class="btn" style="margin-top:10px" onclick="saveEditedKey()">💾 SAVE EDIT</button>
-        </div>
-
-        <pre id="resKeys" style="display:none;"></pre>
+      <div id="bulkWrap">
+        <label for="bulk">Bulk Keys</label>
+        <select id="bulk">
+          <option value="1">1 Key</option>
+          <option value="5">5 Keys</option>
+          <option value="10">10 Keys</option>
+          <option value="25">25 Keys</option>
+          <option value="50">50 Keys</option>
+          <option value="100">100 Keys</option>
+        </select>
       </div>
     </div>
+
+    <label for="keyLen">Random Key Length: <span id="lenVal" style="color:var(--lime)">9</span> Chars</label>
+    <div class="slider-box">
+      <input id="keyLen" type="range" min="5" max="15" value="9" oninput="document.getElementById('lenVal').textContent=this.value">
+      <div class="slider-marks"><span>5 chars</span><span>10 chars</span><span>15 chars</span></div>
+    </div>
+
+    <div class="est-box">
+      <span>Base Price / Total</span>
+      <b id="est">₹80</b>
+    </div>
+
+    <button class="btn" id="genBtn" onclick="genKeys()">⚡ Generate Now</button>
   </section>
+
+  <section class="card" id="resCard" style="display:none">
+    <div class="head-row">
+      <h2>Generated Output</h2>
+      <span class="bal-chip" id="rcnt">1</span>
+    </div>
+    <div class="summary" id="summaryBox"></div>
+    <div class="btn-row">
+      <button type="button" class="btn-sec" onclick="copyFirst()">Copy Key</button>
+      <button type="button" class="btn-sec" onclick="copyMsg()">Copy Message</button>
+      <button type="button" class="btn-sec" onclick="toggleEdit()">Edit Key</button>
+      <button type="button" class="btn-sec" onclick="dlKeys()">Download .txt</button>
+    </div>
+    <div id="editBox" style="display:none;margin-top:12px">
+      <label for="editKeyInp">Edit Key Value</label>
+      <input id="editKeyInp" placeholder="Enter new key name">
+      <button type="button" class="btn" onclick="saveEditedKey()">Save Edit</button>
+    </div>
+    <pre id="resKeys" style="display:none"></pre>
+  </section>
+
+  <footer class="footer">Support: <a href="https://t.me/luafucker" target="_blank" rel="noopener">@luafucker</a> · @Src_Leaker_Vip</footer>
 </main>
-
-<!-- FLOATING DOCK -->
-<nav class="bnav">
-  <a href="/dashboard"><span class="bi">🏠</span><span>Home</span></a>
-  <a href="/generate" class="active"><span class="bi">⚡</span><span>Gen</span></a>
-  <a href="/keys"><span class="bi">🔑</span><span>Keys</span></a>
-  <a href="/server"><span class="bi">🎮</span><span>Server</span></a>
-  <a href="/settings"><span class="bi">⚙️</span><span>More</span></a>
-</nav>
+<div class="toast" id="toast"></div>
 
 <script>
-function toast(m,e){
-  let t=document.querySelector(".toast")||Object.assign(document.body.appendChild(document.createElement("div")),{className:"toast"});
-  t.textContent=m;
-  t.classList.toggle("err",!!e);
-  t.classList.add("show");
-  clearTimeout(t._x);
-  t._x=setTimeout(()=>t.classList.remove("show"),2500);
-}
+const THEME_KEY="slv_theme";
+function getTheme(){return localStorage.getItem(THEME_KEY)==="white"?"white":"dark";}
+function applyTheme(m){const n=m==="white"?"white":"dark";localStorage.setItem(THEME_KEY,n);document.documentElement.setAttribute("data-theme",n);document.querySelectorAll("[data-theme-label]").forEach(e=>e.textContent=n==="white"?"Dark":"White");const ic=document.getElementById("themeIc");if(ic)ic.textContent=n==="white"?"🌙":"☀";}
+function toggleTheme(){applyTheme(getTheme()==="dark"?"white":"dark");}
+applyTheme(getTheme());
 
+function toast(m,e){const t=document.getElementById("toast");t.textContent=m;t.classList.toggle("err",!!e);t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2500);}
 const ses=JSON.parse(localStorage.getItem("sx_session")||"null");
-if(!ses) location.href=window.sxUrl?window.sxUrl("/"):"/";
-
+if(!ses)location.href=window.sxUrl?window.sxUrl("/"):"/";
 function openD(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("show");}
 function closeD(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("show");}
 function logout(){localStorage.removeItem("sx_session");location.href=window.sxUrl?window.sxUrl("/"):"/";}
 
-async function kvLoad(){
-  try{
-    const r=await fetch("/api/kv");
-    if(!r.ok) return;
-    const d=await r.json();
-    if(Array.isArray(d.users)&&d.users.length) localStorage.setItem("sx_users",JSON.stringify(d.users));
-    if(Array.isArray(d.keys)) localStorage.setItem("sx_keys",JSON.stringify(d.keys));
-    if(Array.isArray(d.logs)) localStorage.setItem("sx_logs",JSON.stringify(d.logs));
-  }catch(e){}
-}
+async function kvLoad(){try{const r=await fetch("/api/kv");if(!r.ok)return;const d=await r.json();if(Array.isArray(d.users)&&d.users.length)localStorage.setItem("sx_users",JSON.stringify(d.users));if(Array.isArray(d.keys))localStorage.setItem("sx_keys",JSON.stringify(d.keys));if(Array.isArray(d.logs))localStorage.setItem("sx_logs",JSON.stringify(d.logs));}catch(e){}}
+async function kvSave(k,v){const r=await fetch("/api/kv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,value:v})});if(!r.ok)throw new Error("Save failed");}
+async function addLog(action){try{const logs=JSON.parse(localStorage.getItem("sx_logs")||"[]");logs.unshift({user:ses.username||"USER",action,time:Date.now()});const t=logs.slice(0,30);localStorage.setItem("sx_logs",JSON.stringify(t));await kvSave("sx_logs",t);}catch(e){}}
 
-async function kvSave(k,v){
-  const r=await fetch("/api/kv",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({key:k,value:v})
-  });
-  if(!r.ok) throw new Error("Save failed: "+r.status);
-}
-
-async function addLog(action){
-  try{
-    const logs=JSON.parse(localStorage.getItem("sx_logs")||"[]");
-    logs.unshift({user:ses.username||"USER",action,time:Date.now()});
-    const trimmed=logs.slice(0,30);
-    localStorage.setItem("sx_logs",JSON.stringify(trimmed));
-    await kvSave("sx_logs",trimmed);
-  }catch(e){}
-}
-
-let user, mode="random", lastKeys=[], lastMeta=null;
+let user,mode="single",lastKeys=[],lastMeta=null;
 const PRICES={1:80,3:240,7:560,30:2400,60:4800};
 
 function setMode(m){
   mode=m;
-  document.getElementById("tRand").classList.toggle("active",m==="random");
-  document.getElementById("tCust").classList.toggle("active",m==="custom");
+  document.getElementById("tSingle").classList.toggle("active",m==="single");
+  document.getElementById("tBulk").classList.toggle("active",m==="bulk");
+  document.getElementById("tCustom").classList.toggle("active",m==="custom");
   document.getElementById("customWrap").style.display=m==="custom"?"block":"none";
-  document.getElementById("bulk").disabled=m==="custom";
-  if(m==="custom") document.getElementById("bulk").value="1";
+  const bulk=document.getElementById("bulk");
+  if(m==="single"){bulk.value="1";bulk.disabled=true;}
+  else if(m==="custom"){bulk.value="1";bulk.disabled=true;}
+  else{bulk.disabled=false;if(bulk.value==="1")bulk.value="5";}
   calc();
 }
-
-function fmtDateTime(ms){
-  const dt=new Date(ms);
-  const pad=n=>String(n).padStart(2,"0");
-  return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}:${pad(dt.getSeconds())}`;
-}
+function fmtDateTime(ms){const dt=new Date(ms),p=n=>String(n).padStart(2,"0");return `${dt.getFullYear()}-${p(dt.getMonth()+1)}-${p(dt.getDate())} ${p(dt.getHours())}:${p(dt.getMinutes())}:${p(dt.getSeconds())}`;}
 
 async function init(){
   await kvLoad();
   const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
   user=users.find(x=>x.id===ses.id);
-  if(!user){location.href=window.sxUrl?window.sxUrl("/"):"/";return;}
+  if(!user){logout();return;}
   const admin=user.level===1;
-  document.getElementById("balBadge").textContent=admin?"UNLIMITED":"₹"+(user.saldo||0).toLocaleString("en-IN");
+  document.getElementById("balBadge").textContent=admin?"Balance: Unlimited":"₹"+(user.saldo||0).toLocaleString("en-IN");
+  document.getElementById("prefix").value=(user.username||"VIP").toUpperCase();
   document.getElementById("menu").innerHTML=`
-    <a href="/dashboard">🏠 Dashboard</a>
-    <a href="/keys">🔑 Keys</a>
-    <a href="/generate">⚡ Generate</a>
-    <a href="/server">🎮 Online System</a>
+    <a href="/dashboard">⊞ Dashboard</a>
+    <a href="/generate">⊕ Generate Key</a>
+    <a href="/keys">☰ Manage Keys</a>
+    <a href="/server">🖥 Online System</a>
     <a href="/lib">📚 Online LIB</a>
-    <a href="/settings">⚙️ Settings</a>
-    ${admin?`<a href="/users">👥 Manage Users</a><a href="/referral">🤝 Create Referral</a>`:""}
-    <a href="https://t.me/SepaxYt" target="_blank">💬 Get Support</a>
-    <div class="mi lo" onclick="logout()">🚪 Logout</div>`;
-  calc();
+    <a href="/settings">⚙ Settings</a>
+    ${admin?`<a href="/users">👥 Manage Users</a><a href="/referral">🎁 Referrals</a>`:""}
+    <a href="https://t.me/luafucker" target="_blank" rel="noopener">✈ Support (@luafucker)</a>
+    <div class="mi lo" onclick="logout()">⏻ Logout</div>`;
+  setMode("single");
 }
-
 function calc(){
   const d=+document.getElementById("duration").value;
   const m=Math.max(1,+document.getElementById("max_devices").value||1);
-  const b=Math.max(1,+document.getElementById("bulk").value||1);
+  const b=mode==="bulk"?Math.max(1,+document.getElementById("bulk").value||1):1;
   document.getElementById("est").textContent="₹"+(PRICES[d]*m*b).toLocaleString("en-IN");
 }
 ["duration","max_devices","bulk"].forEach(i=>document.getElementById(i).addEventListener("input",calc));
 
 function randKey(){
-  const c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-  let s="";
-  for(let i=0;i<20;i++) s+=c[Math.floor(Math.random()*c.length)];
-  return s;
+  const len=Math.min(15,Math.max(5,+document.getElementById("keyLen").value||9));
+  const prefix=document.getElementById("prefix").value.trim();
+  const c="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let s="";for(let i=0;i<len;i++)s+=c[Math.floor(Math.random()*c.length)];
+  return prefix?`${prefix}-${s}`:s;
 }
-
 function renderSummary(){
-  if(!lastMeta) return;
-  const title=mode==="custom"?"🎉 Custom Key Generated!":"🎉 Keys Generated!";
+  if(!lastMeta)return;
   document.getElementById("summaryBox").innerHTML=`
-    <div class="hd">${title}</div>
-    <div class="line"><span>Custom Name</span><b>${lastMeta.custom_name}</b></div>
+    <div class="line"><span>Prefix / Name</span><b>${lastMeta.custom_name}</b></div>
     <div class="line"><span>Your Key</span><b>${lastMeta.user_key}</b></div>
     <div class="line"><span>Expires</span><b>${lastMeta.expires_str}</b></div>
-    <div class="line"><span>Devices</span><b>${lastMeta.max_devices}</b></div>
-  `;
+    <div class="line"><span>Devices</span><b>${lastMeta.max_devices}</b></div>`;
 }
-
 async function genKeys(){
-  if(!user) return;
-  if(user.status!==1) return toast("Account banned",1);
-  if(user.level!==1 && user.expiry && user.expiry<=Date.now()) return toast("Panel expired! Renew first",1);
-
-  const d=+document.getElementById("duration").value;
-  const m=Math.max(1,+document.getElementById("max_devices").value||1);
-  const b=mode==="custom"?1:(+document.getElementById("bulk").value||1);
+  if(!user)return;
+  if(user.status!==1)return toast("Account banned",1);
+  if(user.level!==1&&user.expiry&&user.expiry<=Date.now())return toast("Panel expired",1);
+  const d=+document.getElementById("duration").value,m=Math.max(1,+document.getElementById("max_devices").value||1);
+  const b=mode==="bulk"?(+document.getElementById("bulk").value||1):1;
   const customName=document.getElementById("custom_key").value.trim().toUpperCase();
-
-  if(mode==="custom"&&customName.length<3) return toast("Custom key min 3 chars",1);
-
+  if(mode==="custom"&&customName.length<3)return toast("Custom key min 3 chars",1);
   const total=PRICES[d]*m*b;
-  if(user.level!==1 && (user.saldo||0)<total) return toast("Insufficient balance (₹)",1);
-
-  const btn=document.getElementById("genBtn");
-  btn.disabled=true;
-  btn.textContent="GENERATING...";
-
+  if(user.level!==1&&(user.saldo||0)<total)return toast("Insufficient balance",1);
+  const btn=document.getElementById("genBtn");btn.disabled=true;btn.textContent="Generating...";
   try{
     await kvLoad();
     const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
-    if(mode==="custom" && keys.some(x=>x.user_key===customName)){
-      btn.disabled=false;btn.textContent="⚡ GENERATE NOW";
-      return toast("Key name already exists",1);
-    }
-
-    const users=JSON.parse(localStorage.getItem("sx_users")||"[]");
-    const uRef=users.find(x=>x.id===user.id);
-    const newKeys=[];
-    const expMs=Date.now()+d*86400000;
-    const expStr=fmtDateTime(expMs);
-
+    if(mode==="custom"&&keys.some(x=>x.user_key===customName)){btn.disabled=false;btn.textContent="⚡ Generate Now";return toast("Key already exists",1);}
+    const users=JSON.parse(localStorage.getItem("sx_users")||"[]"),uRef=users.find(x=>x.id===user.id);
+    const newKeys=[],expMs=Date.now()+d*86400000,expStr=fmtDateTime(expMs);
     for(let i=0;i<b;i++){
       const keyVal=mode==="custom"?customName:randKey();
-      keys.push({
-        id:Date.now()+i,
-        game:"PUBG",
-        user_key:keyVal,
-        custom_name:mode==="custom"?customName:"RANDOM",
-        duration:d,
-        max_devices:m,
-        devices:"",
-        expired_date:expMs,
-        status:1,
-        registrator:user.username
-      });
+      keys.push({id:Date.now()+i,game:document.getElementById("game").value||"PUBG",user_key:keyVal,custom_name:mode==="custom"?customName:(document.getElementById("prefix").value||"RANDOM"),duration:d,max_devices:m,devices:"",expired_date:expMs,created_at:Date.now(),status:1,registrator:user.username});
       newKeys.push(keyVal);
     }
-
-    if(user.level!==1){
-      user.saldo=(user.saldo||0)-total;
-      if(uRef) uRef.saldo=user.saldo;
-      document.getElementById("balBadge").textContent="₹"+user.saldo.toLocaleString("en-IN");
-    }
-
-    await kvSave("sx_keys",keys);
-    await kvSave("sx_users",users);
-    localStorage.setItem("sx_keys",JSON.stringify(keys));
-    localStorage.setItem("sx_users",JSON.stringify(users));
+    if(user.level!==1){user.saldo=(user.saldo||0)-total;if(uRef)uRef.saldo=user.saldo;document.getElementById("balBadge").textContent="₹"+user.saldo.toLocaleString("en-IN");}
+    await kvSave("sx_keys",keys);await kvSave("sx_users",users);
+    localStorage.setItem("sx_keys",JSON.stringify(keys));localStorage.setItem("sx_users",JSON.stringify(users));
     await addLog(`Generated ${b} ${mode} key(s) — ${d}D, ${m} dev`);
-
-    lastKeys=newKeys;
-    lastMeta={custom_name:mode==="custom"?customName:"RANDOM",user_key:newKeys[0],expires_str:expStr,max_devices:m};
-
-    document.getElementById("resCard").style.display="block";
-    document.getElementById("rcnt").textContent=newKeys.length;
-    renderSummary();
-
-    const pre=document.getElementById("resKeys");
-    if(newKeys.length>1){pre.style.display="block";pre.textContent=newKeys.join("\n");}
-    else{pre.style.display="none";}
-
-    document.getElementById("editBox").style.display="none";
-    toast(mode==="custom"?"Custom Key Generated 🎉":`Generated ${b} keys 🎉`);
-  }catch(e){
-    toast("Server save failed, retry",1);
-  }
-  btn.disabled=false;
-  btn.textContent="⚡ GENERATE NOW";
+    lastKeys=newKeys;lastMeta={custom_name:mode==="custom"?customName:(document.getElementById("prefix").value||"RANDOM"),user_key:newKeys[0],expires_str:expStr,max_devices:m};
+    document.getElementById("resCard").style.display="block";document.getElementById("rcnt").textContent=newKeys.length;renderSummary();
+    const pre=document.getElementById("resKeys");pre.style.display=newKeys.length>1?"block":"none";pre.textContent=newKeys.join("\n");
+    document.getElementById("editBox").style.display="none";toast(`Generated ${b} key(s)`);
+  }catch(e){toast("Server save failed",1);}
+  btn.disabled=false;btn.textContent="⚡ Generate Now";
 }
-
-function copyFirst(){
-  if(!lastKeys.length) return;
-  navigator.clipboard?.writeText(lastKeys.length>1?lastKeys.join("\n"):lastKeys[0]);
-  toast("Key copied ✅");
-}
-
-function copyMsg(){
-  if(!lastMeta) return;
-  const msg=`🎉 Custom Key Generated Successfully! 🎊\n\n👤 Custom Name: ${lastMeta.custom_name}\n🔑 Your Key: ${lastMeta.user_key}\n⏳ Expires: ${lastMeta.expires_str}\n📱 Devices: ${lastMeta.max_devices}`;
-  navigator.clipboard?.writeText(msg);
-  toast("Full message copied ✅");
-}
-
-function toggleEdit(){
-  if(!lastMeta) return;
-  const box=document.getElementById("editBox");
-  box.style.display=box.style.display==="none"?"block":"none";
-  document.getElementById("editKeyInp").value=lastMeta.user_key;
-}
-
+function copyFirst(){if(!lastKeys.length)return;navigator.clipboard?.writeText(lastKeys.length>1?lastKeys.join("\n"):lastKeys[0]);toast("Key copied");}
+function copyMsg(){if(!lastMeta)return;navigator.clipboard?.writeText(`Key: ${lastMeta.user_key}\nExpires: ${lastMeta.expires_str}\nDevices: ${lastMeta.max_devices}`);toast("Message copied");}
+function toggleEdit(){if(!lastMeta)return;const b=document.getElementById("editBox");b.style.display=b.style.display==="none"?"block":"none";document.getElementById("editKeyInp").value=lastMeta.user_key;}
 async function saveEditedKey(){
   const nk=document.getElementById("editKeyInp").value.trim().toUpperCase().replace(/\s+/g,"");
-  if(nk.length<3) return toast("Min 3 chars",1);
-  try{
-    const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
-    if(nk!==lastMeta.user_key && keys.some(x=>x.user_key===nk)) return toast("Key already exists",1);
-    const rec=keys.find(x=>x.user_key===lastMeta.user_key);
-    if(rec){rec.user_key=nk;rec.custom_name=nk;}
-    await kvSave("sx_keys",keys);
-    localStorage.setItem("sx_keys",JSON.stringify(keys));
-    await addLog(`Renamed key ${lastMeta.user_key} → ${nk}`);
-    lastKeys[0]=nk;
-    lastMeta.user_key=nk;
-    lastMeta.custom_name=nk;
-    renderSummary();
-    document.getElementById("editBox").style.display="none";
-    toast("Key updated ✅");
-  }catch(e){
-    toast("Save failed",1);
-  }
+  if(nk.length<3)return toast("Min 3 chars",1);
+  const keys=JSON.parse(localStorage.getItem("sx_keys")||"[]");
+  const rec=keys.find(x=>x.user_key===lastMeta.user_key);
+  if(rec){rec.user_key=nk;rec.custom_name=nk;}
+  await kvSave("sx_keys",keys);localStorage.setItem("sx_keys",JSON.stringify(keys));
+  lastKeys[0]=nk;lastMeta.user_key=nk;lastMeta.custom_name=nk;renderSummary();
+  document.getElementById("editBox").style.display="none";toast("Key updated");
 }
-
-function dlKeys(){
-  if(!lastKeys.length) return;
-  const blob=new Blob([lastKeys.join("\n")],{type:"text/plain"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="sepaxyt-keys.txt";
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
+function dlKeys(){if(!lastKeys.length)return;const blob=new Blob([lastKeys.join("\n")],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="src-leaker-keys.txt";a.click();}
 init();
 </script>
 </body>
