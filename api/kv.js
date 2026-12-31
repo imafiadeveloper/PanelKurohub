@@ -58,14 +58,16 @@ function maskToken(t) {
 function resolveActor(req, value, users) {
   const auth = req.headers?.authorization || "";
   const bearer = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
-  const payload = verifyToken(bearer);
+  const cleanBearer = bearer && bearer !== "undefined" && bearer !== "null" ? bearer : "";
+  const payload = cleanBearer ? verifyToken(cleanBearer) : null;
+
   if (payload && payload.username) {
     const u = normUser(payload.username);
     const dbUser = users.find(x => normUser(x.username) === u);
     const level = Number(dbUser?.level ?? payload.level ?? 2);
     return { username: u, level, isOwner: level === 1 };
   }
-  // Backward-compatible fallback if client doesn't send Bearer token yet
+
   const uFallback = normUser(value?.actorUsername || value?.username);
   if (!uFallback) return null;
   const dbUser = users.find(x => normUser(x.username) === uFallback);
@@ -82,13 +84,12 @@ async function getBotsStore(server) {
   let store = parseJson((await redis(["GET", "sx_bots"]))?.result, null);
   if (!store || typeof store !== "object") {
     store = { owner: null, admins: {} };
-    // Migrate legacy single botToken into owner slot once without losing it
     if (server && server.botToken) {
       store.owner = {
         scope: "owner",
         username: "CHAUDHARY",
         botToken: String(server.botToken),
-        chatId: String(server.botChatId || ""),
+        chatId: String(server.botChatId || server.adminChatId || ""),
         enabled: true,
         updatedAt: Date.now()
       };
@@ -202,7 +203,6 @@ module.exports = async function handler(req, res) {
       const { key, value } = req.body || {};
       if (!key) return res.status(400).json({ error: "Missing key" });
 
-      // === LOGIN ===
       if (key === "__login") {
         const uRaw = String(value?.username || "").trim().toLowerCase();
         const pRaw = String(value?.password || "").trim();
@@ -228,7 +228,6 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true, user: safeUser, token });
       }
 
-      // === MULTI-BOT GET ===
       if (key === "__bot_get") {
         const { users, server } = await ensureSeed();
         const actor = resolveActor(req, value, users);
@@ -252,16 +251,10 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      // === MULTI-BOT SAVE (Owner & Every Admin Isolated) ===
       if (key === "__bot_save") {
         const { users, server } = await ensureSeed();
         const actor = resolveActor(req, value, users);
         if (!actor) return res.status(401).json({ error: "UNAUTHORIZED" });
-
-        const botToken = String(value?.botToken || "").trim();
-        if (!botToken || !botToken.includes(":")) {
-          return res.status(400).json({ error: "INVALID_BOT_TOKEN" });
-        }
 
         const botsStore = await getBotsStore(server);
         let saveOwnerSlot = actor.isOwner;
@@ -275,20 +268,23 @@ module.exports = async function handler(req, res) {
           saveOwnerSlot = true;
         }
 
+        const existing = saveOwnerSlot ? botsStore.owner : botsStore.admins[targetAdmin];
+        const botToken = String(value?.botToken || existing?.botToken || "").trim();
+        if (!botToken || !botToken.includes(":")) {
+          return res.status(400).json({ error: "INVALID_BOT_TOKEN" });
+        }
+
         const record = {
           scope: saveOwnerSlot ? "owner" : "admin",
           username: saveOwnerSlot ? actor.username : targetAdmin,
           botToken,
-          chatId: String(value?.chatId || "").trim(),
-          enabled: value?.enabled !== false,
+          chatId: String(value?.chatId ?? existing?.chatId ?? "").trim(),
+          enabled: value?.enabled !== undefined ? Boolean(value.enabled) : true,
           updatedAt: Date.now()
         };
 
-        if (saveOwnerSlot) {
-          botsStore.owner = record;
-        } else {
-          botsStore.admins[targetAdmin] = record;
-        }
+        if (saveOwnerSlot) botsStore.owner = record;
+        else botsStore.admins[targetAdmin] = record;
 
         await redis(["SET", "sx_bots", JSON.stringify(botsStore)]);
         return res.status(200).json({
@@ -298,7 +294,6 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      // === MULTI-BOT DELETE ===
       if (key === "__bot_delete") {
         const { users, server } = await ensureSeed();
         const actor = resolveActor(req, value, users);
@@ -306,8 +301,7 @@ module.exports = async function handler(req, res) {
         const botsStore = await getBotsStore(server);
 
         if (actor.isOwner && value?.targetScope === "admin") {
-          const targetAdmin = normUser(value?.targetAdmin);
-          delete botsStore.admins[targetAdmin];
+          delete botsStore.admins[normUser(value?.targetAdmin)];
         } else if (actor.isOwner) {
           botsStore.owner = null;
         } else {
@@ -318,7 +312,6 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true, bots: sanitizeBotsForClient(botsStore, actor) });
       }
 
-      // === MULTI-BOT TEST MESSAGE ===
       if (key === "__bot_test") {
         const { users, server } = await ensureSeed();
         const actor = resolveActor(req, value, users);
@@ -344,7 +337,6 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      // === REAL TELEGRAM OTP SEND (Scoped Per User -> Owner -> Env) ===
       if (key === "__otp_send") {
         const uRaw = normUser(value?.username);
         const { users, server } = await ensureSeed();
@@ -375,7 +367,6 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      // === WEBAUTHN (FINGERPRINT) REGISTER CHALLENGE/SAVE ===
       if (key === "__webauthn_register") {
         const { username, credentialId, publicKey } = value || {};
         const { users } = await ensureSeed();
@@ -386,7 +377,6 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      // === WEBAUTHN LOGIN VERIFY ===
       if (key === "__webauthn_login") {
         const { username } = value || {};
         const { users } = await ensureSeed();
@@ -397,7 +387,6 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true, user: safeUser, token });
       }
 
-      // === REGISTER (server-side) ===
       if (key === "__register") {
         const { username, password, refCode } = value || {};
         const uRaw = String(username || "").trim().toLowerCase();
@@ -423,7 +412,6 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true, user: safe });
       }
 
-      // === PASSWORD RESET (server-side) ===
       if (key === "__reset_password") {
         const { username, refCode, newPassword } = value || {};
         const uRaw = String(username || "").trim().toLowerCase();
@@ -440,7 +428,6 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      // === GENERIC SAVE (preserve existing botToken if sx_server is saved) ===
       if (key === "sx_server" && value && typeof value === "object") {
         const existingServer = parseJson((await redis(["GET", "sx_server"]))?.result, {});
         const merged = { ...existingServer, ...value };
