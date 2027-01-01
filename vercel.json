@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/api/1.0/", "destination": "/api/1.0" },
+    { "source": "/api/1.0", "destination": "/api/1.0" },
+    { "source": "/:owner/api/1.0/", "destination": "/api/1.0?owner=:owner" },
+    { "source": "/:owner/api/1.0", "destination": "/api/1.0?owner=:owner" },
+
     { "source": "/connect", "destination": "/api/connect" },
     { "source": "/login", "destination": "/" },
     { "source": "/register", "destination": "/register" },
