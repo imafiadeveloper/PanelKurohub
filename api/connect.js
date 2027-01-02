@@ -2,9 +2,10 @@ const crypto = require("crypto");
 
 const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const SW = "Vm8Lk7Uj2msjCPVPVjrLa7zgfx3uz9E";
+const SW = "Vm8Lk7Uj2JmsjCPVPVjrLa7zgfx3uz9E";
 
 async function redis(cmd) {
+  if (!KV_URL || !KV_TOKEN) return null;
   const r = await fetch(KV_URL, {
     method: "POST",
     headers: {
@@ -49,7 +50,17 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const { game, user_key, serial } = req.body || {};
+  const body = typeof req.body === "string" ? parseJson(req.body, {}) : (req.body || {});
+  const { game, user_key, serial } = body;
+
+  console.log("[CONNECT_REQ]", JSON.stringify({
+    path: req.url,
+    query: req.query || {},
+    game,
+    user_key,
+    serial,
+  }));
+
   if (!game || !user_key || !serial) {
     return res.status(200).json({ status: false, reason: "PASTE YOUR KEY!!" });
   }
