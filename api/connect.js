@@ -2,7 +2,7 @@ const crypto = require("crypto");
 
 const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const SW = "Vm8Lk7Uj2JmsjCPVPVjrLa7zgfx3uz9E";
+const SW = "Vm8Lk7Uj2msjCPVPVjrLa7zgfx3uz9E";
 
 async function redis(cmd) {
   if (!KV_URL || !KV_TOKEN) return null;
@@ -14,7 +14,7 @@ async function redis(cmd) {
     },
     body: JSON.stringify(cmd),
   });
-  return r.json();
+  return r.json().catch(() => null);
 }
 
 function parseJson(v, fb) {
@@ -35,6 +35,72 @@ function fmtExp(input) {
   return `${dt.getUTCFullYear()}-${p(dt.getUTCMonth() + 1)}-${p(dt.getUTCDate())} ${p(dt.getUTCHours())}:${p(dt.getUTCMinutes())}:${p(dt.getUTCSeconds())}`;
 }
 
+function renderBlockHtml() {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Access Denied</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #12121a;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 24px;
+      color: #fff;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #1b1726;
+      border-radius: 18px;
+      padding: 36px 24px 30px;
+      text-align: center;
+      border-top: 4px solid #ff2e63;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+    .icon {
+      font-size: 56px;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+    .title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #f4e8ff;
+      text-shadow: 0 0 18px rgba(186, 85, 255, 0.75);
+      margin-bottom: 12px;
+    }
+    .sub {
+      font-size: 22px;
+      font-weight: 700;
+      color: #e2c6ff;
+      text-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+      margin-bottom: 26px;
+    }
+    .footer {
+      font-size: 14px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">&#9888;&#65039;</div>
+    <div class="title">Access Restricted</div>
+    <div class="sub">Direct browser access blocked</div>
+    <div class="footer">Panel developer :- @luafucker</div>
+  </div>
+</body>
+</html>`;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
@@ -42,24 +108,14 @@ module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0, no-cache");
 
   if (req.method === "OPTIONS") return res.status(200).end();
+
   if (req.method !== "POST") {
-    return res.status(200).json({
-      status: true,
-      online: true,
-      message: "SepaxYt Kuro API online. POST game, user_key, serial.",
-    });
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    return res.status(403).send(renderBlockHtml());
   }
 
   const body = typeof req.body === "string" ? parseJson(req.body, {}) : (req.body || {});
   const { game, user_key, serial } = body;
-
-  console.log("[CONNECT_REQ]", JSON.stringify({
-    path: req.url,
-    query: req.query || {},
-    game,
-    user_key,
-    serial,
-  }));
 
   if (!game || !user_key || !serial) {
     return res.status(200).json({ status: false, reason: "PASTE YOUR KEY!!" });
